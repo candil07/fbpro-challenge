@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>FB Pro Challenge 30 Hari — Jaga Akun yang Sudah Monet</title>
-<meta name="description" content="Tools Challenge 30 Hari FB Pro untuk akun yang sudah monetisasi: jaga monetisasi dengan konten orisinal konsisten, upload video rekaman, voice siap pakai wanita natural Indonesia per hari (tanpa voice online) otomatis digabung, render HD 1080x1920 dengan backsound, plus hook, caption, komentar isi lengkap, dan checklist hari 1-30.">
+<meta name="description" content="Tools Challenge 30 Hari FB Pro untuk akun yang sudah monetisasi: jaga monetisasi dengan konten orisinal konsisten, upload video rekaman, voice siap pakai wanita natural Indonesia per hari (tanpa voice online) atau voice Google AI gratis Gemini TTS pakai API key sendiri tanpa billing otomatis digabung, render HD 1080x1920 dengan backsound, plus hook, caption, komentar isi lengkap, dan checklist hari 1-30.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -95,6 +95,17 @@ textarea:focus{outline:2px solid #bcd8fb;border-color:var(--blue)}
 .importBtns .btn{flex:1;min-width:140px;padding:12px 8px}
 #importInfo{font-weight:700;color:var(--ink)}
 #importAudio{width:100%;margin-top:10px}
+.geminiDrop{border:2px dashed #a9d8c2;background:var(--green-soft);border-radius:14px;padding:14px;margin-top:11px}
+.geminiDrop b{font-size:15px}
+.geminiDrop p{margin:5px 0 9px;color:#33544a;font-size:13px;line-height:1.55}
+.geminiDrop ol{margin:6px 0 9px;padding-left:20px;color:#33544a;font-size:13px;line-height:1.6}
+.geminiDrop a{color:var(--blue2);font-weight:800}
+.gemWarn{background:#fff;border:1px solid #f0e2b6;border-radius:10px;padding:9px 11px;color:#6b5410!important;font-weight:600}
+.geminiKeyRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.geminiKeyRow input{flex:1;min-width:200px;font:inherit;font-size:14.5px;color:var(--ink);background:#fff;
+  border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;min-height:44px}
+.geminiKeyRow input:focus{outline:2px solid #bcd8fb;border-color:var(--blue)}
+#geminiKeyStatus{font-weight:700;color:var(--ink);margin-bottom:0}
 .layarList{list-style:none;margin:0;padding:0}
 .layarList li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #eef2f7}
 .layarList li:first-child{border-top:0;padding-top:2px}
@@ -179,7 +190,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 <body>
 <div class="wrap">
   <h1>30 Hari Jaga Akun yang <span class="hl">Sudah Monet</span></h1>
-  <p class="lead">Akunmu sudah monetisasi — challenge ini untuk menjaganya: satu video orisinal per hari, tanpa reupload dan tanpa engagement bait. Upload rekamanmu, voice siap pakai wanita natural Indonesia hari terpilih otomatis digabung dan di-render HD siap download — tanpa bergantung voice online.</p>
+  <p class="lead">Akunmu sudah monetisasi — challenge ini untuk menjaganya: satu video orisinal per hari, tanpa reupload dan tanpa engagement bait. Upload rekamanmu, voice siap pakai wanita natural Indonesia hari terpilih — atau voice Google AI gratis (Gemini) pakai API key sendiri tanpa billing — otomatis digabung dan di-render HD siap download.</p>
 
   <section class="card" aria-label="Pilih hari">
     <div class="progressTop">
@@ -233,6 +244,15 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
           <optgroup label="Voice siap pakai — paling pasti jalan">
             <option value="siap" selected>★ Voice Siap Pakai (paling pasti jalan) — Wanita natural Indonesia, file MP3 per hari</option>
           </optgroup>
+          <optgroup label="Google AI gratis — Gemini TTS (API key sendiri, tanpa billing)">
+            <option value="gemini-kore">Kore — Wanita, jelas &amp; natural (rekomendasi Google AI)</option>
+            <option value="gemini-aoede">Aoede — Wanita, ringan &amp; natural</option>
+            <option value="gemini-sulafat">Sulafat — Wanita, hangat</option>
+            <option value="gemini-leda">Leda — Wanita, muda &amp; ceria</option>
+            <option value="gemini-charon">Charon — Pria, jelas &amp; informatif</option>
+            <option value="gemini-puck">Puck — Pria, ceria &amp; hidup</option>
+            <option value="gemini-algieba">Algieba — Pria, halus &amp; tenang</option>
+          </optgroup>
           <optgroup label="Voice online — multilingual (butuh koneksi)">
             <option value="ava-natural">Ava Multilingual — Wanita, natural &amp; ekspresif</option>
             <option value="emma-natural">Emma Multilingual — Wanita, ceria dan ringan</option>
@@ -263,7 +283,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
           </optgroup>
         </select>
       </div>
-      <p class="hint">★ <b>Voice Siap Pakai</b> adalah pilihan utama: file MP3 wanita natural Indonesia untuk hari terpilih (sekitar 21–28 detik) sudah ditanam di website ini, jadi Putar, Download, dan Render jalan tanpa voice online. Isinya naskah bawaan hari itu — kalau naskah kamu edit banyak, pakai Import Voice atau voice online agar suaranya mengikuti editan. Pilihan lain tetap ada: <b>Ava, Emma, Andrew, Brian, William</b> (multilingual), <b>Gadis dan Ardi</b> (Indonesia Microsoft), dan suara serumpun — semuanya dibuat lewat jalur online gratis tidak resmi dari browser (bukan layanan resmi berbayar, tidak ada jaminan selalu tersedia), jadi bisa gagal; kalau gagal, otomatis diganti Voice Siap Pakai hari ini. <b>Import Voice</b> untuk file suaramu sendiri.</p>
+      <p class="hint">★ <b>Voice Siap Pakai</b> adalah pilihan utama: file MP3 wanita natural Indonesia untuk hari terpilih (sekitar 21–28 detik) sudah ditanam di website ini, jadi Putar, Download, dan Render jalan tanpa voice online. Isinya naskah bawaan hari itu — kalau naskah kamu edit banyak, pakai Import Voice atau voice online agar suaranya mengikuti editan. <b>Voice Google AI gratis (Gemini TTS: Kore, Aoede, Sulafat, Leda, Charon, Puck, Algieba)</b> membaca naskah persis seperti yang kamu edit, pakai API key gratis milikmu sendiri tanpa billing/kartu — petunjuknya muncul saat suara itu dipilih; kalau gagal atau kuota gratis habis, otomatis diganti Voice Siap Pakai. Pilihan lain tetap ada: <b>Ava, Emma, Andrew, Brian, William</b> (multilingual), <b>Gadis dan Ardi</b> (Indonesia Microsoft), dan suara serumpun — semuanya dibuat lewat jalur online gratis tidak resmi dari browser (bukan layanan resmi berbayar, tidak ada jaminan selalu tersedia), jadi bisa gagal; kalau gagal, otomatis diganti Voice Siap Pakai hari ini. <b>Import Voice</b> untuk file suaramu sendiri.</p>
       <div id="importVoiceBox" hidden>
         <div class="importDrop" id="importDrop">
           <b>Import Voice Sendiri</b>
@@ -275,6 +295,24 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
           <input type="file" id="importFile" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" hidden>
           <p id="importInfo">Belum ada file. Tarik file ke kotak ini atau tekan Upload. File hanya di browser ini, tidak disimpan — upload ulang kalau halaman dibuka lagi.</p>
           <audio id="importAudio" controls preload="metadata" hidden></audio>
+        </div>
+      </div>
+      <div id="geminiBox" hidden>
+        <div class="geminiDrop">
+          <b>Voice Google AI Gratis (Gemini TTS)</b>
+          <p>Gratis lewat <b>free tier Google AI Studio</b> — <b>tanpa billing, tanpa kartu kredit/debit</b>. Kalau kuota gratis habis, voice berhenti sendiri dan otomatis diganti Voice Siap Pakai hari ini. <b>Tidak ada tagihan selama billing tidak kamu aktifkan.</b></p>
+          <ol>
+            <li>Buka <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, login akun Google kamu.</li>
+            <li>Tekan <b>Create API key</b>, lalu copy key-nya. <b>Kalau diminta kartu atau billing, berhenti</b> — itu bukan jalur gratis ini, jangan dilanjutkan.</li>
+            <li>Tempel key di bawah, tekan <b>Simpan Key</b>, lalu tekan <b>Putar Voice</b>. Suaranya mengikuti naskah yang kamu edit.</li>
+          </ol>
+          <p class="gemWarn">⚠ Jangan aktifkan billing dan jangan hubungkan kartu ke project ini agar tidak ada tagihan. API key hanya disimpan di browser ini (localStorage), tidak ditanam di website, dan hanya dikirim ke Google saat voice dibuat. Jangan kirim key ke siapa pun, termasuk ke saya.</p>
+          <div class="geminiKeyRow">
+            <input type="password" id="geminiKeyInput" placeholder="Tempel API key Gemini di sini" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="API key Gemini">
+            <button class="btn green" id="btnSaveGeminiKey" type="button">Simpan Key</button>
+            <button class="btn" id="btnRemoveGeminiKey" type="button">Hapus Key</button>
+          </div>
+          <p id="geminiKeyStatus" role="status" aria-live="polite"></p>
         </div>
       </div>
       <div class="voiceBtns">
@@ -1341,14 +1379,40 @@ var VOICE_PRESETS={
   'tuti':{name:'Tuti',voice:'su-ID-TutiNeural',lang:'su-ID',rate:'-4%',pitch:'+1Hz',desc:'wanita Sunda — logat Sunda'},
   'jajang':{name:'Jajang',voice:'su-ID-JajangNeural',lang:'su-ID',rate:'-4%',pitch:'-2Hz',desc:'pria Sunda — logat Sunda'}
 };
+/* Voice Google AI gratis: Gemini TTS free tier Google AI Studio.
+   API key milik Jalur sendiri, disimpan HANYA di localStorage browser ini,
+   tidak ditanam di kode website, dan hanya dikirim ke Google
+   (generativelanguage.googleapis.com) saat voice dibuat. Tanpa billing:
+   kuota gratis habis = berhenti, otomatis fallback Voice Siap Pakai. */
+var GEMINI_PRESETS={
+  'gemini-kore':{name:'Kore',voice:'Kore',desc:'wanita Google AI, jelas dan natural membaca Bahasa Indonesia'},
+  'gemini-aoede':{name:'Aoede',voice:'Aoede',desc:'wanita Google AI, ringan dan natural'},
+  'gemini-sulafat':{name:'Sulafat',voice:'Sulafat',desc:'wanita Google AI, hangat'},
+  'gemini-leda':{name:'Leda',voice:'Leda',desc:'wanita Google AI, muda dan ceria'},
+  'gemini-charon':{name:'Charon',voice:'Charon',desc:'pria Google AI, jelas dan informatif'},
+  'gemini-puck':{name:'Puck',voice:'Puck',desc:'pria Google AI, ceria dan hidup'},
+  'gemini-algieba':{name:'Algieba',voice:'Algieba',desc:'pria Google AI, halus dan tenang'}
+};
+var LS_GEMINI_KEY='fbpro30-gemini-key-v1';
+function getGeminiKey(){try{return (localStorage.getItem(LS_GEMINI_KEY)||'').trim();}catch(e){return '';}}
+function updateGeminiKeyUI(){
+  var has=!!getGeminiKey();
+  $('geminiKeyInput').placeholder=has?'Key sudah tersimpan — tempel key baru untuk mengganti':'Tempel API key Gemini di sini';
+  $('btnRemoveGeminiKey').disabled=!has;
+  $('geminiKeyStatus').textContent=has
+    ?'\u2713 API key tersimpan di browser ini saja. Tinggal Putar Voice, Download, atau Render.'
+    :'Belum ada API key. Buat gratis tanpa billing di aistudio.google.com/apikey, lalu tempel di atas.';
+}
 var LS_VOICE='fbpro30-voice-v3';
 var voiceCache={},voiceBusy=false,importVoice=null,readyTried={},readyLoading={};
 try{var savedVoice=localStorage.getItem(LS_VOICE);
-  if(savedVoice&&(VOICE_PRESETS[savedVoice]||savedVoice==='import'||savedVoice==='siap'))$('voiceSel').value=savedVoice;}catch(e){}
+  if(savedVoice&&(VOICE_PRESETS[savedVoice]||GEMINI_PRESETS[savedVoice]||savedVoice==='import'||savedVoice==='siap'))$('voiceSel').value=savedVoice;}catch(e){}
 function isImportVoice(){return $('voiceSel').value==='import';}
 function isSiapVoice(){return $('voiceSel').value==='siap';}
+function isGeminiVoice(){return !!GEMINI_PRESETS[$('voiceSel').value];}
+function geminiPreset(){return GEMINI_PRESETS[$('voiceSel').value]||GEMINI_PRESETS['gemini-kore'];}
 function currentPreset(){return VOICE_PRESETS[$('voiceSel').value]||VOICE_PRESETS['ava-natural'];}
-function voiceName(){return isSiapVoice()?'Siap Pakai':(isImportVoice()?'Import Sendiri':currentPreset().name);}
+function voiceName(){return isSiapVoice()?'Siap Pakai':(isImportVoice()?'Import Sendiri':(isGeminiVoice()?'Google AI '+geminiPreset().name:currentPreset().name));}
 function voiceKey(){
   if(isImportVoice())return 'import|'+(importVoice?importVoice.id:'none');
   if(isSiapVoice())return 'siap|'+day;
@@ -1387,6 +1451,77 @@ function fetchReadyVoice(d){
   },function(e){delete readyLoading[key];throw e;});
   return readyLoading[key];
 }
+function pcmToWavBlob(pcm,rate){
+  var out=new DataView(new ArrayBuffer(44+pcm.length));
+  function wstr(off,str){for(var j=0;j<str.length;j++)out.setUint8(off+j,str.charCodeAt(j));}
+  wstr(0,'RIFF');out.setUint32(4,36+pcm.length,true);wstr(8,'WAVEfmt ');
+  out.setUint32(16,16,true);out.setUint16(20,1,true);out.setUint16(22,1,true);
+  out.setUint32(24,rate,true);out.setUint32(28,rate*2,true);
+  out.setUint16(32,2,true);out.setUint16(34,16,true);
+  wstr(36,'data');out.setUint32(40,pcm.length,true);
+  new Uint8Array(out.buffer).set(pcm,44);
+  return new Blob([out.buffer],{type:'audio/wav'});
+}
+function geminiSynthesize(text,preset){
+  var key=getGeminiKey();
+  if(!key)return Promise.reject(new Error('gemini-key-kosong'));
+  var prompt='Ucapkan teks berikut dalam Bahasa Indonesia dengan suara yang natural, hangat, dan ekspresif seperti orang ngobrol, tempo sedang dan tidak terburu-buru. Baca hanya teksnya saja, jangan tambah kata lain:\n\n'+text;
+  var models=['gemini-2.5-flash-preview-tts','gemini-2.5-pro-preview-tts'];
+  function attempt(i){
+    var model=models[i];
+    var ctl=('AbortController' in window)?new AbortController():null;
+    var timer=ctl?setTimeout(function(){ctl.abort();},60000):null;
+    return fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-goog-api-key':key},
+      body:JSON.stringify({
+        contents:[{parts:[{text:prompt}]}],
+        generationConfig:{responseModalities:['AUDIO'],
+          speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:preset.voice}}}}
+      }),
+      signal:ctl?ctl.signal:undefined
+    }).then(function(r){
+      if(timer)clearTimeout(timer);
+      return r.json().catch(function(){return {};}).then(function(j){
+        if(!r.ok){
+          var msg=(j&&j.error&&j.error.message)?j.error.message:'';
+          var err;
+          if(r.status===429)err=new Error('kuota gratis Gemini habis atau terlalu cepat (HTTP 429)');
+          else if(r.status===400||r.status===401||r.status===403)
+            err=new Error('API key Gemini tidak diterima Google (HTTP '+r.status+') — cek lagi key-nya, atau buat key baru gratis di aistudio.google.com/apikey');
+          else err=new Error('Google AI menolak permintaan (HTTP '+r.status+(msg?': '+msg.slice(0,120):'')+')');
+          err.status=r.status;throw err;
+        }
+        var parts=(j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];
+        var inline=null;
+        for(var k=0;k<parts.length;k++){
+          inline=parts[k].inlineData||parts[k].inline_data;
+          if(inline&&inline.data)break;
+        }
+        if(!inline||!inline.data)throw new Error('Google AI tidak mengembalikan audio');
+        var bin=atob(inline.data),bytes=new Uint8Array(bin.length);
+        for(var b=0;b<bin.length;b++)bytes[b]=bin.charCodeAt(b);
+        var mime=inline.mimeType||inline.mime_type||'';
+        var blob;
+        if(/wav/i.test(mime))blob=new Blob([bytes],{type:'audio/wav'});
+        else if(/mpeg|mp3/i.test(mime))blob=new Blob([bytes],{type:'audio/mpeg'});
+        else{
+          var rateMatch=/rate=(\d+)/.exec(mime);
+          blob=pcmToWavBlob(bytes,rateMatch?parseInt(rateMatch[1],10):24000);
+        }
+        if(!blob.size)throw new Error('audio Google AI kosong');
+        return{blob:blob,words:[],via:'Google AI Gemini TTS gratis ('+preset.name+')'};
+      });
+    },function(e){
+      if(timer)clearTimeout(timer);
+      throw new Error('koneksi ke Google AI gagal'+(e&&e.name==='AbortError'?' (timeout 60 detik)':''));
+    }).catch(function(e){
+      if(i+1<models.length&&e&&(e.status===429||e.status===404||e.status>=500))return attempt(i+1);
+      throw e;
+    });
+  }
+  return attempt(0);
+}
 function cleanVoiceText(t){
   var hadBracket=/\[[^\]]*\]/.test(t);
   var out=String(t).replace(/\[[^\]]*\]/g,' ')
@@ -1403,6 +1538,9 @@ function setVoiceBusy(busy,label){
   $('btnImportVoice').disabled=busy;
   $('btnPickImport').disabled=busy;
   $('voiceSel').disabled=busy;
+  $('geminiKeyInput').disabled=busy;
+  $('btnSaveGeminiKey').disabled=busy;
+  if(busy)$('btnRemoveGeminiKey').disabled=true;else updateGeminiKeyUI();
   if(busy)$('btnPlayVoice').textContent=label||'Membuat voice…';
   else $('btnPlayVoice').textContent='▶ Putar Voice';
 }
@@ -1410,7 +1548,9 @@ function updateVoiceUI(){
   if(voiceBusy)return;
   var audio=$('voiceAudio');
   $('importVoiceBox').hidden=!isImportVoice();
-  $('btnDownloadVoice').textContent=isImportVoice()?'Download File Voice':'Download MP3';
+  $('geminiBox').hidden=!isGeminiVoice();
+  if(isGeminiVoice())updateGeminiKeyUI();
+  $('btnDownloadVoice').textContent=isImportVoice()?'Download File Voice':(isGeminiVoice()?'Download WAV':'Download MP3');
   if(isImportVoice()){
     audio.hidden=true;audio.removeAttribute('data-key');
     if(importVoice){
@@ -1442,6 +1582,21 @@ function updateVoiceUI(){
         readyTried[d0]=true;
         if(isSiapVoice()&&day===d0)updateVoiceUI();
       });
+    }
+    return;
+  }
+  if(isGeminiVoice()){
+    if(hit){
+      if(audio.getAttribute('data-key')!==voiceKey()){
+        audio.src=hit.url;audio.setAttribute('data-key',voiceKey());
+      }
+      audio.hidden=false;
+      setVoiceStatus('Voice '+voiceName()+' siap'+(hit.dur?' \u2022 durasi '+fmtSec(hit.dur)+' detik':'')+' \u2022 '+geminiPreset().desc+'. Siap Putar, Download WAV, dan Render.');
+    }else{
+      audio.hidden=true;audio.removeAttribute('data-key');
+      setVoiceStatus(getGeminiKey()
+        ?'Voice '+voiceName()+' \u2014 '+geminiPreset().desc+'. API key tersimpan \u2713, estimasi durasi \u00b1'+Math.round(voEstSec())+' detik. Tekan Putar Voice untuk membuat suaranya gratis.'
+        :'Voice '+voiceName()+' \u2014 '+geminiPreset().desc+'. Tempel API key gratis dulu di kotak hijau di atas (tanpa billing/kartu), lalu tekan Putar Voice.');
     }
     return;
   }
@@ -1497,16 +1652,23 @@ function generateVoice(){
       throw e;
     });
   }
+  if(isGeminiVoice()&&!getGeminiKey()){
+    $('geminiBox').hidden=false;updateGeminiKeyUI();
+    setVoiceStatus('Tempel API key Gemini gratis dulu di kotak hijau di atas (tanpa billing/kartu), tekan Simpan Key, lalu Putar Voice lagi. Atau pilih Voice Siap Pakai kalau tidak mau pakai key.');
+    return Promise.reject(new Error('gemini-key-kosong'));
+  }
   var key=voiceKey(),hit=voiceCache[key];
   if(hit)return Promise.resolve(hit);
   var clean=cleanVoiceText(current().vo);
   if(!clean.text)return Promise.reject(new Error('naskah kosong'));
   if(clean.hadBracket)toast('Bagian [kurung] dilewati voice — isi dulu kalau mau disebut.');
   setVoiceBusy(true,'Membuat voice '+voiceName()+'…');
-  setVoiceStatus('Membuat voice '+voiceName()+' ('+currentPreset().desc+')… biasanya beberapa detik.');
-  var synthP=currentPreset().kind==='google'
-    ? googleSynthesize(clean.text)
-    : edgeSynthesize(clean.text,currentPreset(),function(msg){setVoiceStatus(msg);});
+  setVoiceStatus('Membuat voice '+voiceName()+' ('+(isGeminiVoice()?geminiPreset().desc:currentPreset().desc)+')… biasanya beberapa detik.');
+  var synthP=isGeminiVoice()
+    ? geminiSynthesize(clean.text,geminiPreset())
+    : (currentPreset().kind==='google'
+      ? googleSynthesize(clean.text)
+      : edgeSynthesize(clean.text,currentPreset(),function(msg){setVoiceStatus(msg);}));
   return synthP.then(function(res){
     var blob=res.blob||res;
     var entry={blob:blob,words:res.words||[],url:URL.createObjectURL(blob),dur:0,via:res.via||''};
@@ -1519,8 +1681,11 @@ function generateVoice(){
     setVoiceBusy(false);
     /* Voice online gagal: pakai Voice Siap Pakai hari ini, render tetap jalan. */
     return fetchReadyVoice(day).then(function(entry){
-      setVoiceStatus('Voice online gagal di semua jalur, jadi memakai Voice Siap Pakai Hari '+day+' (wanita natural Indonesia) agar render tetap jalan.');
-      toast('Voice online gagal — memakai Voice Siap Pakai Hari '+day+'.');
+      setVoiceStatus(isGeminiVoice()
+        ?'Voice Google AI Gemini gagal ('+(e&&e.message?e.message:e)+'), jadi memakai Voice Siap Pakai Hari '+day+' (wanita natural Indonesia) agar Putar, Download, dan Render tetap jalan. Cek API key/kuota gratisnya, lalu coba lagi.'
+        :'Voice online gagal di semua jalur, jadi memakai Voice Siap Pakai Hari '+day+' (wanita natural Indonesia) agar render tetap jalan.');
+      toast(isGeminiVoice()?'Voice Google AI gagal — memakai Voice Siap Pakai Hari '+day+'.'
+        :'Voice online gagal — memakai Voice Siap Pakai Hari '+day+'.');
       return entry;
     }).catch(function(){
       /* File siap pakai juga tidak ada: voice import kalau sudah upload. */
@@ -1535,6 +1700,13 @@ function generateVoice(){
   });
 }
 function speakFallback(){
+  if(isGeminiVoice()&&!getGeminiKey()){
+    $('geminiBox').hidden=false;updateGeminiKeyUI();
+    setVoiceStatus('Tempel API key Gemini gratis dulu di kotak hijau di atas (tanpa billing/kartu), tekan Simpan Key, lalu Putar Voice lagi. Atau pilih Voice Siap Pakai kalau tidak mau pakai key.');
+    toast('Isi API key Gemini gratis dulu, atau pilih Voice Siap Pakai.');
+    $('geminiBox').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
   if(isSiapVoice()){
     setVoiceStatus('File Voice Siap Pakai Hari '+day+' tidak ditemukan — ini terjadi kalau halaman dibuka sebagai file lokal tanpa folder voice-nya. Buka dari website-nya, atau pilih Import Voice / voice online di daftar Suara, lalu tekan Putar Voice lagi.');
     toast('File voice siap pakai tidak ada — pakai Import Voice atau voice online.');
@@ -1668,12 +1840,14 @@ $('btnDownloadVoice').onclick=function(){
         ((entry.blob&&entry.blob.type||'').indexOf('wav')>-1?'.wav':'.mp3');
     document.body.appendChild(a);a.click();a.remove();
     toast(isImportVoice()?'File voice import ter-download.'
-      :'MP3 voice Hari '+day+' ('+voiceName()+') ter-download.');
+      :'Voice Hari '+day+' ('+voiceName()+') ter-download.');
   }).catch(function(e){
     setVoiceStatus(isSiapVoice()
       ?'Download gagal: file Voice Siap Pakai Hari '+day+' tidak ditemukan — ini terjadi kalau halaman dibuka sebagai file lokal tanpa folder voice-nya. Buka dari website-nya, atau pilih Import Voice / voice online di daftar Suara.'
-      :'Download MP3 gagal: suara online tidak terhubung ('+(e&&e.message?e.message:e)+'). Pilih Voice Siap Pakai di daftar Suara, pakai Import Voice, atau coba download lagi.');
-    toast('Download MP3 gagal, coba lagi.');
+      :(isGeminiVoice()&&!getGeminiKey()
+        ?'Download belum jalan: tempel API key Gemini gratis dulu di kotak hijau di atas (tanpa billing/kartu), tekan Simpan Key, lalu Download lagi. Atau pilih Voice Siap Pakai.'
+        :'Download voice gagal: '+(e&&e.message?e.message:e)+'. Pilih Voice Siap Pakai di daftar Suara, pakai Import Voice, atau coba download lagi.'));
+    toast('Download voice gagal, coba lagi.');
   });
 };
 $('voiceSel').addEventListener('change',function(){
@@ -1681,6 +1855,26 @@ $('voiceSel').addEventListener('change',function(){
   try{localStorage.setItem(LS_VOICE,this.value);}catch(e){}
   updateVoiceUI();if(typeof updateRenderInfo==='function')updateRenderInfo();
 });
+$('btnSaveGeminiKey').onclick=function(){
+  var k=$('geminiKeyInput').value.trim();
+  if(k.length<20){toast('Key terlalu pendek — copy API key lengkap dari aistudio.google.com/apikey.');$('geminiKeyInput').focus();return;}
+  try{localStorage.setItem(LS_GEMINI_KEY,k);}catch(e){
+    toast('Browser ini menolak menyimpan key. Coba matikan mode privat/incognito.');return;
+  }
+  $('geminiKeyInput').value='';
+  updateGeminiKeyUI();updateVoiceUI();if(typeof updateRenderInfo==='function')updateRenderInfo();
+  toast('API key tersimpan di browser ini saja. Tekan Putar Voice.');
+};
+$('btnRemoveGeminiKey').onclick=function(){
+  try{localStorage.removeItem(LS_GEMINI_KEY);}catch(e){}
+  $('geminiKeyInput').value='';
+  updateGeminiKeyUI();updateVoiceUI();if(typeof updateRenderInfo==='function')updateRenderInfo();
+  toast('API key dihapus dari browser ini.');
+};
+$('geminiKeyInput').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){e.preventDefault();$('btnSaveGeminiKey').click();}
+});
+updateGeminiKeyUI();
 if('speechSynthesis' in window)speechSynthesis.getVoices();
 
 
@@ -1713,6 +1907,8 @@ function updateRenderInfo(){
   }
   if(isImportVoice()&&!importVoice){
     btn.disabled=true;btn.textContent='Import Voice Dulu, Baru Render HD';
+  }else if(isGeminiVoice()&&!getGeminiKey()){
+    btn.disabled=true;btn.textContent='Isi API Key Gemini Dulu, Baru Render HD';
   }else{
     btn.disabled=false;
     btn.textContent='Render Video HD Hari '+day+' ('+voiceName()+')';
@@ -2186,6 +2382,12 @@ $('btnRender').onclick=function(){
     $('importVoiceBox').scrollIntoView({behavior:'smooth',block:'center'});
     return;
   }
+  if(isGeminiVoice()&&!getGeminiKey()){
+    toast('Isi API key Gemini gratis dulu, atau pilih Voice Siap Pakai.');
+    $('geminiBox').hidden=false;updateGeminiKeyUI();
+    $('geminiBox').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
   if(bsType==='upload'&&!bsUploadBuf&&!bsMuted){
     toast('Upload backsound sendiri dulu, atau pilih backsound bawaan.');
     $('bsUploadRow').style.display='flex';return;
@@ -2197,7 +2399,9 @@ $('btnRender').onclick=function(){
     ?'Menyiapkan voice import sendiri…'
     :(isSiapVoice()
       ?'Memuat Voice Siap Pakai Hari '+snap.day+' dari website ini (tanpa voice online)…'
-      :'Membuat voice AI '+snap.voice+' Hari '+snap.day+'… kalau koneksi terputus, otomatis dicoba lagi lewat jalur lain, terakhir diganti Voice Siap Pakai.'));
+      :(isGeminiVoice()
+        ?'Membuat voice '+snap.voice+' gratis Hari '+snap.day+'… kalau gagal atau kuota gratis habis, otomatis diganti Voice Siap Pakai.'
+        :'Membuat voice AI '+snap.voice+' Hari '+snap.day+'… kalau koneksi terputus, otomatis dicoba lagi lewat jalur lain, terakhir diganti Voice Siap Pakai.')));
 
   var actx=new AC();
   var vid=document.createElement('video');
