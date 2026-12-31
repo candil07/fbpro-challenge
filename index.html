@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>FB Pro Challenge 30 Hari — Tools Konten Harian</title>
-<meta name="description" content="Tools Challenge 30 Hari FB Pro akun pribadi: upload video rekaman, voice AI natural Bahasa Indonesia otomatis digabung, render HD 1080x1920 dengan backsound, plus hook, caption, komentar isi lengkap, dan checklist hari 1-30.">
+<title>FB Pro Challenge 30 Hari — Jaga Akun yang Sudah Monet</title>
+<meta name="description" content="Tools Challenge 30 Hari FB Pro untuk akun yang sudah monetisasi: jaga monetisasi dengan konten orisinal konsisten, upload video rekaman, voice AI natural Bahasa Indonesia (rekomendasi Ava Multilingual, Gadis tetap ada) otomatis digabung, render HD 1080x1920 dengan backsound, plus hook, caption, komentar isi lengkap, dan checklist hari 1-30.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -177,8 +177,8 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 </head>
 <body>
 <div class="wrap">
-  <h1>30 Hari Bangun Akun Pribadi <span class="hl">dari Nol</span></h1>
-  <p class="lead">Pilih hari, upload video rekamanmu, voice AI naturalnya (atau voice import sendiri) otomatis digabung dan di-render HD vertikal siap download. Naskah pendek saja: 20–30 detik, isi lengkapnya tetap di komentar.</p>
+  <h1>30 Hari Jaga Akun yang <span class="hl">Sudah Monet</span></h1>
+  <p class="lead">Akunmu sudah monetisasi — challenge ini untuk menjaganya: satu video orisinal per hari, tanpa reupload dan tanpa engagement bait. Upload rekamanmu, voice AI natural (rekomendasi Ava Multilingual, Gadis tetap ada) otomatis digabung dan di-render HD siap download.</p>
 
   <section class="card" aria-label="Pilih hari">
     <div class="progressTop">
@@ -200,7 +200,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
     <div class="dayHead">
       <div>
         <p class="kicker" id="dayKicker">Hari 1 dari 30</p>
-        <h2 id="dayTitle">Mulai dari Nol</h2>
+        <h2 id="dayTitle">Sudah Monet, Sekarang Menjaga</h2>
       </div>
       <div class="navRow">
         <button class="btn" id="btnPrev" type="button">← Kemarin</button>
@@ -229,16 +229,24 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
       <div class="voiceRow">
         <label for="voiceSel">Suara</label>
         <select id="voiceSel" aria-label="Pilihan suara">
-          <optgroup label="Paling natural — Indonesia">
-            <option value="gadis-natural" selected>★ Gadis Natural Hangat — Wanita, paling natural</option>
-            <option value="ardi-natural">★ Ardi Natural Santai — Pria, paling natural</option>
+          <optgroup label="Rekomendasi paling natural — multilingual">
+            <option value="ava-natural" selected>★ Ava Multilingual — Wanita, paling natural &amp; ekspresif</option>
+            <option value="emma-natural">Emma Multilingual — Wanita, ceria dan ringan</option>
+            <option value="andrew-natural">Andrew Multilingual — Pria, hangat dan santai</option>
+            <option value="brian-natural">Brian Multilingual — Pria, tenang dan jelas</option>
+            <option value="william-natural">William Multilingual — Pria, logat Australia</option>
+          </optgroup>
+          <optgroup label="Suara Indonesia Microsoft">
+            <option value="gadis-natural">Gadis Natural Hangat — Wanita Indonesia</option>
+            <option value="ardi-natural">Ardi Natural Santai — Pria Indonesia</option>
             <option value="gadis-lembut">Gadis Lembut Pelan — Wanita, tenang</option>
             <option value="ardi-tegas">Ardi Tegas Jelas — Pria, tegas</option>
             <option value="gadis-ceria">Gadis Ceria — Wanita, lebih hidup</option>
             <option value="gadis-asli">Gadis Tempo Asli — Wanita</option>
             <option value="ardi-asli">Ardi Tempo Asli — Pria</option>
           </optgroup>
-          <optgroup label="Suara serumpun — coba dengar dulu">
+          <optgroup label="Suara serumpun &amp; publik — coba dengar dulu">
+            <option value="google-id">Google Indonesia — Wanita, TTS publik</option>
             <option value="yasmin">Yasmin — Wanita Melayu, lembut</option>
             <option value="osman">Osman — Pria Melayu</option>
             <option value="siti">Siti — Wanita Jawa, logat halus</option>
@@ -251,7 +259,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
           </optgroup>
         </select>
       </div>
-      <p class="hint">★ Paling natural: <b>Gadis Natural Hangat</b> dan <b>Ardi Natural Santai</b> — suara neural Indonesia dengan tempo sedikit lebih pelan dan jeda antar kalimat, jadi tidak terdengar buru-buru. Suara serumpun logatnya beda dari Bahasa Indonesia baku, dengarkan dulu sebelum render. Suara AI dibuat lewat jalur online gratis dari browser. Kalau koneksi terputus, otomatis dicoba lagi lewat server/format lain dan terakhir TTS publik cadangan (naskah dikirim ke layanan suara itu untuk dibacakan); kalau semua gagal, pakai Import Voice.</p>
+      <p class="hint">★ Rekomendasi utama: <b>Ava Multilingual</b> — suara neural multilingual Microsoft yang membaca Bahasa Indonesia dengan intonasi percakapan, terasa lebih natural dan ekspresif daripada Gadis. <b>Emma, Andrew, Brian, William</b> dari keluarga yang sama, ada wanita dan pria. <b>Gadis dan Ardi</b> tetap ada sebagai suara Indonesia asli Microsoft. Jujur soal sumbernya: semua suara AI ini dibuat lewat jalur online gratis tidak resmi dari browser (bukan layanan resmi berbayar, tidak ada jaminan selalu tersedia), jadi dengarkan dulu sebelum render — suara multilingual logatnya bisa terasa sedikit beda. Kalau koneksi terputus, otomatis dicoba lagi lewat server/format lain, lalu suara pengganti Gadis Natural, terakhir TTS publik cadangan (naskah dikirim ke layanan suara itu untuk dibacakan); kalau semua gagal, pakai Import Voice.</p>
       <div id="importVoiceBox" hidden>
         <div class="importDrop" id="importDrop">
           <b>Import Voice Sendiri</b>
@@ -378,10 +386,10 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
   </section>
 
   <section class="card factCard">
-    <div class="secHead"><h3>Fakta Aman Seri Ini</h3></div>
-    <p><b>Monetisasi Konten Facebook bersifat khusus undangan.</b> Tidak ada angka pengikut atau jam tayang yang otomatis membukanya; yang dinilai antara lain kepatuhan dan orisinalitas konten.</p>
-    <p><b>Stars</b> bisa dibuka setelah 500 pengikut selama 30 hari berturut-turut, selain syarat kepatuhan lainnya.</p>
-    <p>Tanpa reupload, tanpa engagement bait, tanpa janji FYP atau penghasilan. Yang dikendalikan: konsistensi, hook jujur, dan proses yang apa adanya.</p>
+    <div class="secHead"><h3>Fakta Aman Akun yang Sudah Monet</h3></div>
+    <p><b>Sudah monetisasi bukan berarti aman selamanya.</b> Status monetisasi bisa dibatasi kalau konten tidak orisinal atau akun melanggar kebijakan. Rutin cek status akun dan kepatuhan di dashboard profesionalmu sendiri.</p>
+    <p>Yang menjaga monetisasi: rekaman dan naskah sendiri, hook yang jujur, posting konsisten, dan laporan hasil apa adanya dari dashboard — tanpa angka karangan.</p>
+    <p>Tanpa reupload, tanpa engagement bait, tanpa janji FYP atau penghasilan. Hasil tiap akun berbeda; yang dikendalikan adalah proses dan kepatuhannya.</p>
   </section>
 </div>
 
@@ -401,9 +409,9 @@ var $=function(id){return document.getElementById(id);};
    v = kalimat inti naskah, k = poin komentar isi lengkap,
    l = teks layar (hook, tengah, inti), g = hashtag tambahan, c = checklist khusus. */
 var DAYS=[
-{t:'Mulai dari Nol',h:'Hari pertama. Akun ini masih kecil, dan saya tidak akan bohong soal itu.',
- l:['HARI 1 — MULAI DARI NOL','30 hari • rekaman sendiri • tanpa reupload','Monetisasi konten = undangan, bukan angka ajaib'],
- v:[],k:[],g:'#KontenOrisinal #KreatorPemula',c:'Sebut hari pertama dengan semangat penuh.'},
+{t:'Sudah Monet, Sekarang Menjaga',h:'Akun saya sudah monetisasi. Sekarang tantangannya bukan membuka, tapi menjaga.',
+ l:['HARI 1 — SUDAH MONET','30 hari • orisinal • konsisten','Menjaga monetisasi, bukan mengejarnya'],
+ v:[],k:[],g:'#KontenOrisinal #MonetisasiFacebook',c:'Sebut status sudah monet dengan jujur, tanpa menyebut angka penghasilan.'},
 {t:'Hook 3 Detik Pertama',h:'Video kamu bukan jelek. Tiga detik pertamanya saja yang tidak menahan orang.',
  l:['VIDEO BUKAN JELEK','3 detik pertama menentukan','Satu janji jelas di awal'],
  v:['Banyak video bagus dilewati bukan karena isinya buruk, tapi karena awalnya terlalu lama basa-basi.',
@@ -412,9 +420,9 @@ var DAYS=[
  k:['Hook adalah kalimat pertama yang diucapkan di tiga detik pertama. Tugasnya satu: memberi alasan untuk berhenti scroll. Bukan berteriak, bukan menipu, cukup jelas dan menimbulkan penasaran yang jujur.',
     'Pola yang aman ada tiga: sebut masalahnya, sebut fakta yang mengejutkan tapi benar, atau ajukan pertanyaan yang jawabannya memang ada di video. Hindari janji berlebihan yang tidak ditepati isi.',
     'Praktik saya: hook ditulis sebelum rekam, lalu dibaca keras-keras. Kalau lewat dari tiga detik atau terdengar bertele-tele, saya potong sampai tinggal intinya.'],
- g:'#BelajarKonten #KreatorPemula',c:'Hook sudah tertulis sebelum rekam, bukan improvisasi.'},
-{t:'Kenapa Harus Rekaman Sendiri',h:'Reupload itu cepat naik, tapi akunnya yang jadi taruhan.',
- l:['REUPLOAD = TARUHAN AKUN','Rekaman & naskah sendiri','Orisinal lebih aman'],
+ g:'#BelajarKonten #KreatorFBPro',c:'Hook sudah tertulis sebelum rekam, bukan improvisasi.'},
+{t:'Kenapa Harus Rekaman Sendiri',h:'Reupload itu cepat naik, tapi monetisasi akunnya yang jadi taruhan.',
+ l:['REUPLOAD = TARUHAN MONETISASI','Rekaman & naskah sendiri','Orisinal lebih aman'],
  v:['Video reupload memang bisa ramai sesaat, tapi itu bukan karya kita, dan risikonya ditanggung akun kita sendiri.',
     'Rekaman sendiri memang lebih lambat di awal. Tapi penonton jadi kenal orangnya, dan akun ini punya identitas yang jelas.',
     'Mulainya tidak perlu mewah: HP yang ada, cahaya dari jendela, dan naskah sendiri. Itu sudah cukup untuk hari ini.'],
@@ -422,24 +430,24 @@ var DAYS=[
     'Reupload video orang lain dan konten comotan bisa membuat akun bermasalah. Sekali akun kena masalah, perjalanan membangunnya jauh lebih berat daripada mulai pelan-pelan dengan karya sendiri.',
     'Bonusnya, wajah dan cerita sendiri membuat penonton percaya. Orang mengikuti orang, bukan sekadar video yang lewat. Identitas itu yang dibangun selama 30 hari ini.'],
  g:'#KontenOrisinal #AkunPribadi',c:'Wajah terlihat dan suara asli terdengar jelas.'},
-{t:'Monetisasi Itu Undangan',h:'Tidak ada angka ajaib untuk monetisasi konten. Ini faktanya.',
- l:['TIDAK ADA ANGKA AJAIB','Monetisasi konten = undangan','Fokus: patuh + orisinal'],
- v:['Banyak yang mengejar angka seolah-olah setelah sekian pengikut, monetisasi otomatis terbuka.',
-    'Faktanya, Monetisasi Konten Facebook bersifat khusus undangan. Yang dinilai antara lain kepatuhan akun dan keaslian kontennya.',
-    'Jadi yang saya kejar bukan angka ajaib, tapi akun yang sehat dan konten asli yang terbit setiap hari.'],
- k:['Ini fakta yang perlu diluruskan sejak awal: Monetisasi Konten Facebook saat ini bersifat khusus undangan. Tidak ada ambang pengikut atau jam tayang yang otomatis membuka monetisasi konten.',
-    'Yang dinilai antara lain kepatuhan akun pada kebijakan monetisasi dan apakah kontennya benar-benar orisinal. Karena itu jalan pintas seperti reupload atau memaksa interaksi justru menjauhkan dari undangan itu.',
-    'Kesimpulan saya sederhana: bangun akun yang sehat dulu. Kalau undangan datang, itu bonus dari konsistensi, bukan hasil mengejar angka ajaib.'],
- g:'#MonetisasiFacebook #KontenOrisinal',c:'Tidak menyebut janji penghasilan sama sekali.'},
-{t:'Target 500 Pengikut untuk Stars',h:'Target pertama saya bukan uang. Targetnya 500 pengikut yang betah 30 hari.',
- l:['TARGET: 500 PENGIKUT','Betah 30 hari berturut-turut','Bukan janji penghasilan'],
- v:['Stars adalah salah satu fitur yang syarat angkanya jelas: lima ratus pengikut selama tiga puluh hari berturut-turut, selain syarat kepatuhan lainnya.',
-    'Pengikut yang betah tidak datang karena iming-iming. Mereka datang karena kontennya jujur dan serinya jelas mau ke mana.',
-    'Target saya membangun alasan orang mengikuti perjalanan ini sampai hari ketiga puluh.'],
- k:['Berbeda dengan Monetisasi Konten yang bersifat undangan, Stars punya syarat angka yang jelas: akun perlu 500 pengikut selama 30 hari berturut-turut, selain syarat kepatuhan lainnya.',
-    'Kata kuncinya "betah". Pengikut yang datang lalu pergi tidak membantu. Yang dibutuhkan adalah orang yang benar-benar mengikuti kontennya dari hari ke hari.',
-    'Cara sehatnya: seri yang jelas, posting konsisten, dan isi yang ditepati sesuai hook. Target ini masuk akal dikejar pelan-pelan, tapi tetap bukan jaminan penghasilan.'],
- g:'#StarsFacebook #KreatorPemula',c:'Syarat Stars disebut apa adanya, tanpa dilebihkan.'},
+{t:'Jaga Status Monetisasi',h:'Sudah monetisasi bukan berarti aman selamanya. Ini yang saya jaga setiap hari.',
+ l:['SUDAH MONET ≠ AMAN SELAMANYA','Cek status di dashboard','Patuh + orisinal'],
+ v:['Sudah monetisasi bukan berarti aman selamanya. Statusnya bisa bermasalah kalau kontennya tidak orisinal atau akun melanggar kebijakan.',
+    'Karena itu saya rutin cek status akun di dashboard profesional, dan setiap video dibuat dari rekaman serta naskah sendiri.',
+    'Menjaga jauh lebih ringan daripada memulihkan. Itu prinsip tiga puluh hari ini.'],
+ k:['Banyak yang mengira setelah monetisasi terbuka, urusannya selesai. Kenyataannya status monetisasi tetap dinilai dari kepatuhan akun dan keaslian kontennya, hari demi hari.',
+    'Rutinitas saya sederhana: cek status akun dan kepatuhan di dashboard profesional secara berkala, perhatikan peringatan apa pun sejak awal, dan jangan biarkan satu konten berisiko merusak akun yang sudah monetisasi.',
+    'Prinsipnya: menjaga jauh lebih ringan daripada memulihkan. Konten orisinal dan konsisten adalah cara menjaganya yang paling masuk akal.'],
+ g:'#MonetisasiFacebook #KontenOrisinal',c:'Status monetisasi di dashboard sudah dicek hari ini.'},
+{t:'Rawat Penonton Setia',h:'Monetisasi dijaga bukan cuma oleh sistem, tapi juga oleh penonton yang percaya.',
+ l:['PENONTON SETIA = PENJAGA AKUN','Kepercayaan dibangun harian','Bukan iming-iming'],
+ v:['Akun yang sudah monetisasi hidup dari penonton yang kembali menonton karena percaya isinya.',
+    'Kepercayaan itu dibangun dari janji hook yang ditepati, isi yang jujur, dan seri yang jelas mau ke mana.',
+    'Bukan iming-iming, bukan paksaan interaksi. Alasan untuk kembali besok, itu yang saya rawat.'],
+ k:['Setelah monetisasi terbuka, aset terpenting akun adalah penonton yang percaya dan kembali menonton. Mereka datang karena isi yang ditepati, bukan karena iming-iming atau paksaan interaksi.',
+    'Merawatnya berarti konsisten: tema yang jelas, hook yang jujur, komentar dijawab wajar, dan laporan hasil yang apa adanya tanpa angka karangan.',
+    'Penonton setia membuat akun sehat dalam jangka panjang. Itu jauh lebih berharga daripada satu video yang ramai sesaat lalu penontonnya pergi.'],
+ g:'#MonetisasiFacebook #AkunPribadi',c:'Tidak ada iming-iming atau paksaan interaksi di naskah.'},
 {t:'Satu Video Sehari, Tanpa Drama',h:'Konsisten itu bukan soal semangat. Ini soal sistem yang kecil.',
  l:['KONSISTEN = SISTEM KECIL','Satu video, 20–30 detik','Naskah disiapkan sebelumnya'],
  v:['Semangat itu naik turun. Kalau menunggu semangat, video tidak akan pernah terbit.',
@@ -458,15 +466,15 @@ var DAYS=[
     'Dari tujuh video itu saya bandingkan hook mana yang paling menahan penonton dan topik mana yang paling banyak ditanggapi. Itu bahan belajar, bukan bahan pamer.',
     'Video yang sepi tidak saya hapus. Data minggu pertama adalah titik nol pembanding untuk minggu-minggu berikutnya. Minggu kedua, satu hal saja yang diperbaiki.'],
  g:'#LaporanKreator #KonsistenPosting',c:'Angka yang disebut sesuai data asli akun.'},
-{t:'Kesalahan Pemula yang Saya Hindari',h:'Tiga kesalahan ini yang paling sering bikin akun pemula kena masalah.',
- l:['3 KESALAHAN PEMULA','Reupload • bait • janji berlebihan','Hindari sejak awal'],
+{t:'Kesalahan yang Mengancam Monetisasi',h:'Tiga kesalahan ini yang paling sering bikin monetisasi akun bermasalah.',
+ l:['3 KESALAHAN FATAL','Reupload • bait • janji berlebihan','Hindari, akun sudah monet'],
  v:['Pertama, reupload video orang. Cepat ramai, tapi akunnya yang jadi taruhan.',
     'Kedua, engagement bait: memaksa orang like, komentar, atau share dengan iming-iming.',
     'Ketiga, janji berlebihan soal penghasilan atau FYP. Itu menipu penonton dan merusak kepercayaan sejak awal.'],
  k:['Kesalahan pertama: reupload dan konten comotan. Konten yang bukan karya sendiri berisiko untuk akun dan tidak membangun identitas apa pun.',
     'Kesalahan kedua: engagement bait, yaitu memaksa interaksi dengan iming-iming atau tekanan. Interaksi yang dipaksa bukan tanda kontennya bagus.',
     'Kesalahan ketiga: janji penghasilan atau FYP. Tidak ada yang bisa menjanjikan itu. Alternatif sehatnya sederhana: konten orisinal, hook jujur, dan konsistensi.'],
- g:'#KreatorPemula #KontenOrisinal',c:'Naskah bebas janji berlebihan.'},
+ g:'#KreatorFBPro #KontenOrisinal',c:'Naskah bebas janji berlebihan.'},
 {t:'Engagement Bait Itu Apa',h:'Kalimat "wajib komen" bisa jadi bumerang buat akun kamu.',
  l:['"WAJIB KOMEN" = BUMERANG','Jangan paksa interaksi','Ajak diskusi yang wajar'],
  v:['Engagement bait itu memaksa orang like, komentar, atau share, biasanya dengan iming-iming atau tekanan.',
@@ -502,7 +510,7 @@ var DAYS=[
  k:['Banyak orang menonton video tanpa suara, jadi teks layar yang ringkas membantu mereka menangkap inti. Hook tampil sejak detik pertama, sama dengan yang diucapkan.',
     'Batasnya jelas: maksimal dua baris per tampilan, huruf besar dan kontras, dan jangan menutupi wajah. Taruh di sepertiga bawah layar, di atas area caption Facebook.',
     'Satu tampilan teks untuk satu poin. Kalau poinnya berganti, teksnya ikut berganti. Sederhana, terbaca, dan tidak mengganggu.'],
- g:'#BelajarKonten #KreatorPemula',c:'Teks layar tidak tertutup caption Facebook.'},
+ g:'#BelajarKonten #KreatorFBPro',c:'Teks layar tidak tertutup caption Facebook.'},
 {t:'Jam Posting: Mitos dan Data Sendiri',h:'Jam posting terbaik itu bukan kata orang. Ini cara saya mengujinya.',
  l:['JAM POSTING TERBAIK?','Uji dengan data sendiri','Catat, jangan menebak'],
  v:['Tidak ada jam ajaib yang berlaku untuk semua akun. Penonton tiap akun punya kebiasaan sendiri.',
@@ -556,14 +564,14 @@ var DAYS=[
  k:['Video sepi adalah data. Dari situ kita belajar hook mana yang lemah, topik mana yang kurang dicari, dan jam mana yang kurang tepat untuk penonton kita.',
     'Menghapus video sepi menghilangkan bahan belajar itu. Selama kontennya orisinal dan tidak melanggar, biarkan ia tetap ada; video lama kadang ditemukan penonton baru belakangan.',
     'Yang menentukan akun bertumbuh adalah rangkaian video yang terus terbit dan terus diperbaiki, bukan satu video yang kebetulan ramai.'],
- g:'#KreatorPemula #KonsistenPosting',c:'Video sepi dicatat, tidak dihapus.'},
+ g:'#KreatorFBPro #KonsistenPosting',c:'Video sepi dicatat, tidak dihapus.'},
 {t:'Kebijakan Monetisasi, Bahasa Manusia',h:'Aturan monetisasi itu panjang, tapi intinya cuma beberapa hal ini.',
  l:['ATURAN, BAHASA MANUSIA','Orisinal • patuh • jujur','Hindari jalan pintas'],
  v:['Intinya tiga: kontennya asli buatan kita, tidak melanggar aturan, dan tidak menipu penonton.',
     'Reupload, engagement bait, dan janji palsu adalah jalan pintas yang berisiko untuk akun.',
     'Kalau ragu soal satu ide konten, saya pilih jalan yang aman. Akun ini dibangun untuk jangka panjang.'],
  k:['Kebijakan monetisasi memang panjang, tapi intinya bisa diringkas: konten harus orisinal, akun harus patuh pada kebijakan, dan penonton tidak boleh ditipu dengan janji atau pancingan.',
-    'Monetisasi Konten bersifat undangan, jadi kepatuhan dan orisinalitas adalah modal utamanya. Stars pun mensyaratkan kepatuhan selain 500 pengikut selama 30 hari berturut-turut.',
+    'Untuk akun yang sudah monetisasi, kepatuhan dan orisinalitas adalah modal yang menjaga statusnya tetap sehat. Satu konten berisiko tidak sebanding dengan akun yang sudah dibangun.',
     'Untuk detail resminya, selalu cek kebijakan dan status akun di dasbor profesional akunmu sendiri, karena aturan bisa diperbarui. Kalau ragu, pilih yang aman.'],
  g:'#MonetisasiFacebook #KontenOrisinal',c:'Tidak ada klaim kebijakan di luar fakta aman.'},
 {t:'Membangun Pengikut yang Betah',h:'Pengikut yang betah lebih berharga daripada pengikut yang cuma lewat.',
@@ -571,14 +579,14 @@ var DAYS=[
  v:['Angka pengikut yang naik cepat tapi pergi lagi tidak membangun apa-apa untuk akun ini.',
     'Pengikut betah karena serinya jelas, dan janji di hook selalu ditepati isinya.',
     'Fokus saya: satu tema yang konsisten, komentar dijawab wajar, dan video terbit setiap hari.'],
- k:['Pengikut yang betah adalah orang yang kembali menonton karena percaya isinya. Mereka juga yang membuat syarat Stars masuk akal: 500 pengikut selama 30 hari berturut-turut.',
+ k:['Pengikut yang betah adalah orang yang kembali menonton karena percaya isinya. Untuk akun yang sudah monetisasi, merekalah penonton yang menjaga akun tetap hidup dari hari ke hari.',
     'Betah dibangun dari janji yang ditepati. Hook menjanjikan satu hal, isi video dan komentar lengkapnya memberikan hal itu. Sekali penonton merasa ditipu, mereka sulit kembali.',
     'Seri 30 hari ini memberi alasan untuk kembali besok: ada kelanjutannya. Konsistensi tema dan jadwal membuat penonton tahu apa yang mereka ikuti.'],
  g:'#AkunPribadi #KonsistenPosting',c:'Janji isi di hook ditepati di video dan komentar.'},
-{t:'Laporan Minggu Ketiga',h:'Dua puluh satu hari. Akun ini belum besar, tapi sudah punya arah.',
- l:['21 HARI','Belum besar, sudah punya arah','Satu minggu terakhir'],
+{t:'Laporan Minggu Ketiga',h:'Dua puluh satu hari menjaga monetisasi. Ini laporan apa adanya.',
+ l:['21 HARI MENJAGA MONETISASI','Laporan apa adanya','Satu minggu terakhir'],
  v:['Tiga minggu selesai. Datanya apa adanya: [sebutkan tayangan dan pengikut baru minggu ini, sesuai data aslimu].',
-    'Akun ini memang belum besar. Tapi arahnya sudah jelas: tema apa yang jalan, hook apa yang menahan, jam apa yang pas.',
+    'Arah akun ini makin jelas: tema apa yang jalan, hook apa yang menahan, jam apa yang pas, dan status monetisasi tetap terjaga.',
     'Satu minggu terakhir saya pakai untuk menguatkan yang sudah terbukti bekerja.'],
  k:['Laporan minggu ketiga saya sampaikan dengan data asli akun: tayangan, komentar, dan pengikut baru, dibandingkan dengan dua minggu sebelumnya.',
     'Arah akun mulai terbentuk dari pola tiga minggu: topik yang paling ditanggapi, gaya hook yang paling menahan, dan jam posting yang paling masuk akal.',
@@ -592,7 +600,7 @@ var DAYS=[
  k:['Peralatan seri ini memang sederhana: HP yang sudah ada, cahaya alami dari jendela atau lampu di depan wajah, dan penopang kamera supaya gambar tidak goyang.',
     'Urutan prioritasnya: suara jelas dulu, lalu cahaya, baru kualitas gambar. Penonton lebih cepat pergi karena suara tidak terdengar daripada karena gambar kurang tajam.',
     'Menunggu alat mahal adalah cara paling halus untuk tidak pernah mulai. Mulai dari yang ada, naik kelas dari hasil dan kebiasaan yang sudah terbentuk.'],
- g:'#KreatorPemula #BelajarKonten',c:'Alat yang disebut memang yang dipakai merekam.'},
+ g:'#KreatorFBPro #BelajarKonten',c:'Alat yang disebut memang yang dipakai merekam.'},
 {t:'Menghindari Konten Comotan',h:'Konten comotan itu utang. Suatu hari ditagih platform.',
  l:['KONTEN COMOTAN = UTANG','Cepat naik, berisiko','Buat versi sendiri'],
  v:['Konten comotan adalah memakai karya orang lain seolah-olah itu karya kita.',
@@ -600,7 +608,7 @@ var DAYS=[
     'Lebih lambat memang, tapi aman untuk akun dan jujur kepada penonton.'],
  k:['Bedanya inspirasi dan comotan ada di eksekusinya. Terinspirasi itu wajar; mengambil video, suara, atau naskah orang lalu mengunggahnya sebagai karya sendiri itu comotan.',
     'Menyebut sumber tidak sama dengan punya izin. Kredit tidak mengubah karya orang menjadi karya kita, dan risikonya tetap ditanggung akun yang mengunggah.',
-    'Jalan amannya: rekam sendiri, tulis sendiri, ceritakan dari pengalaman sendiri. Itulah yang dinilai untuk monetisasi yang bersifat undangan.'],
+    'Jalan amannya: rekam sendiri, tulis sendiri, ceritakan dari pengalaman sendiri. Itulah yang menjaga monetisasi akun tetap sehat.'],
  g:'#KontenOrisinal #MonetisasiFacebook',c:'Semua visual dan suara adalah rekaman sendiri.'},
 {t:'Hook yang Jujur vs Hook Menipu',h:'Hook boleh menarik, tapi jangan menipu. Ini bedanya.',
  l:['HOOK BOLEH MENARIK','Tapi jangan menipu','Janji hook = isi video'],
@@ -641,39 +649,39 @@ var DAYS=[
 {t:'Apa yang Berubah dari Hari Pertama',h:'Bandingkan video hari pertama dan hari ini. Bedanya terasa di sini.',
  l:['HARI 1 vs HARI INI','Bedanya terasa di sini','Prosesnya nyata'],
  v:['Kalau dibandingkan dengan hari pertama, bedanya terasa di [sebutkan perubahan paling terasa: keberanian kamera, hook, atau tempo bicara].',
-    'Angkanya mungkin belum besar, tapi keterampilannya berubah. Dan itu tidak bisa dicomot dari siapa pun.',
+    'Angkanya saya laporkan apa adanya, dan keterampilannya berubah nyata. Itu tidak bisa dicomot dari siapa pun.',
     'Inilah hasil yang tidak terlihat di statistik, tapi terasa setiap kali menekan tombol rekam.'],
  k:['Perbandingan hari pertama dan hari ini saya lakukan apa adanya: cara membuka video, tempo bicara, keberanian menatap kamera, dan kecepatan menulis naskah.',
     'Data akun juga dibandingkan dari titik nol hari pertama. Berapa pun angkanya, itu hasil proses yang nyata, bukan hasil comotan atau jalan pintas.',
     'Keterampilan yang terbentuk selama 28 hari ini adalah modal yang tetap tinggal, apa pun yang terjadi dengan angka. Itu alasan seri ini layak dijalani.'],
- g:'#AkunPribadi #KreatorPemula',c:'Perbandingan disampaikan jujur, tidak dilebihkan.'},
+ g:'#AkunPribadi #KreatorFBPro',c:'Perbandingan disampaikan jujur, tidak dilebihkan.'},
 {t:'Pelajaran Terbesar Selama Challenge',h:'Pelajaran terbesarnya bukan soal algoritma. Ini soal kebiasaan.',
  l:['PELAJARAN TERBESAR','Bukan algoritma','Soal kebiasaan'],
  v:['Algoritma bisa berubah kapan saja. Kebiasaan membuat konten orisinal adalah milik kita sendiri.',
     'Tiga hal yang bisa dikendalikan: hook yang jujur, konten yang asli, dan konsistensi setiap hari.',
     'Akun yang sehat dibangun harian, bukan dari satu video yang kebetulan ramai.'],
- k:['Pelajaran terbesar 29 hari ini: yang bisa dikendalikan kreator pemula adalah prosesnya. Hook yang jujur, konten orisinal, dan konsistensi adalah tiga hal yang selalu di tangan kita.',
-    'Faktanya tetap sama sejak hari pertama: Monetisasi Konten bersifat undangan, Stars mensyaratkan 500 pengikut selama 30 hari berturut-turut plus kepatuhan, dan tidak ada janji FYP atau penghasilan.',
+ k:['Pelajaran terbesar 29 hari ini: yang bisa dikendalikan kreator adalah prosesnya. Hook yang jujur, konten orisinal, dan konsistensi adalah tiga hal yang selalu di tangan kita.',
+    'Faktanya tetap sama sejak hari pertama: akun ini sudah monetisasi dan tugasnya menjaga — konten orisinal, akun patuh, laporan jujur, dan tidak ada janji FYP atau penghasilan.',
     'Di dalam fakta itu, kebiasaan harian adalah strategi yang paling masuk akal. Akun sehat dulu, hasil mengikuti belakangan.'],
  g:'#BelajarKonten #KontenOrisinal',c:'Pelajaran diambil dari pengalaman sendiri.'},
 {t:'Penutup dan Hasil Akhir',h:'Tiga puluh hari selesai. Ini hasil akhirnya, apa adanya.',
  l:['30 HARI SELESAI','Hasil akhir, apa adanya','Pelan tapi jalan'],
  v:['Hasil akhirnya apa adanya: [sebutkan jumlah video, pengikut, dan tayangan selama 30 hari, sesuai data aslimu].',
-    'Monetisasi konten itu undangan, jadi tidak saya janjikan apa-apa. Yang terbangun adalah kebiasaan dan akun yang orisinal.',
+    'Akun ini sudah monetisasi dan selama tiga puluh hari statusnya saya jaga dengan konten orisinal. Tidak ada janji penghasilan untuk siapa pun.',
     'Besok lanjut seri berikutnya: [sebutkan tema seri berikutnya]. Terima kasih sudah mengikuti perjalanan ini.'],
  k:['Laporan akhir 30 hari saya sampaikan apa adanya di video: jumlah video yang terbit, pengikut yang terkumpul, dan tayangan selama challenge, semuanya dari data asli akun.',
-    'Sejak hari pertama seri ini tidak menjanjikan FYP atau penghasilan. Monetisasi Konten Facebook bersifat undangan, Stars mensyaratkan 500 pengikut selama 30 hari berturut-turut selain kepatuhan, dan kontennya harus orisinal.',
+    'Sejak hari pertama seri ini tidak menjanjikan FYP atau penghasilan. Akun ini sudah monetisasi, dan selama 30 hari yang dijaga adalah kepatuhan serta keaslian kontennya, dengan hasil dilaporkan apa adanya dari dashboard.',
     'Yang terbangun selama 30 hari adalah kebiasaan, keterampilan, dan akun yang sehat. Besok seri berikutnya dimulai dengan fondasi yang sama: rekaman sendiri, hook jujur, isi lengkap di komentar.'],
- g:'#KreatorPemula #KonsistenPosting',c:'Angka akhir sesuai data asli akun.'}
+ g:'#KreatorFBPro #KonsistenPosting',c:'Angka akhir sesuai data asli akun.'}
 ];
 
 /* Paket Hari 1 persis dari file paket */
 var DAY1={
-vo:"Hari pertama. Akun ini masih kecil, dan saya tidak akan bohong soal itu. Selama tiga puluh hari, saya bangun akun pribadi ini pakai rekaman sendiri dan naskah yang saya tulis sendiri, tanpa reupload video orang. Monetisasi konten itu undangan, bukan angka ajaib. Jadi target saya cuma konsisten dan orisinal. Isi lengkapnya ada di komentar pertama. Besok hari kedua, pelan tapi jalan.",
-layar:[['0–3 dtk','HARI 1 — MULAI DARI NOL'],['4–11 dtk','30 hari • rekaman sendiri • tanpa reupload'],['12–20 dtk','Monetisasi konten = undangan, bukan angka ajaib'],['21–28 dtk','Isi lengkap di komentar pertama • Besok hari ke-2']],
-caption:'Hari 1 dari 30.\n\nAkun ini masih kecil, dan saya mulai dari nol, pakai rekaman sendiri dan naskah yang saya tulis sendiri. Tanpa reupload, tanpa janji penghasilan.\n\nIsi lengkap hari ini saya tulis di komentar pertama.\n\nBesok lanjut hari ke-2. Pelan tapi jalan.\n\n#FBPro #KontenOrisinal #Challenge30Hari #KreatorPemula',
-komentar:'ISI LENGKAP HARI 1 — Kenapa saya mulai dari konten orisinal\n\nBanyak yang mengira monetisasi Facebook itu tinggal kejar angka: sekian pengikut, sekian jam tayang, lalu uang masuk. Kenyataannya tidak sesederhana itu.\n\nMonetisasi Konten Facebook saat ini bersifat khusus undangan. Artinya, tidak ada ambang angka yang otomatis membuka monetisasi. Facebook menilai antara lain kepatuhan akun pada kebijakan monetisasi dan apakah kontennya benar-benar orisinal.\n\nYang masih punya syarat angka yang jelas salah satunya Stars: akun perlu 500 pengikut selama 30 hari berturut-turut, selain syarat kepatuhan lainnya. Itu target yang masuk akal untuk dikejar pelan-pelan, tapi tetap bukan jaminan penghasilan.\n\nKarena itu, selama 30 hari ini saya memilih jalan yang aman: rekaman pribadi, naskah yang saya tulis sendiri, dan voice AI natural yang membacakannya. Tanpa reupload video orang, tanpa konten comotan, dan tanpa engagement bait seperti memaksa orang like, komentar, atau share dengan iming-iming.\n\nTarget 30 hari ini bukan FYP dan bukan angka penghasilan. Targetnya kebiasaan: satu video orisinal setiap hari, hook yang jujur di awal, dan isi lengkap di komentar seperti ini.\n\nKalau kamu juga sedang membangun akun dari nol, kita jalan bareng. Besok hari ke-2: saya bahas kenapa hook 3 detik pertama menentukan orang lanjut nonton atau scroll lewat.\n\n— Hari 1 selesai. Pelan tapi jalan.',
-tags:'#FBPro #KontenOrisinal #Challenge30Hari #KreatorPemula'
+vo:"Akun saya sudah monetisasi. Sekarang tantangannya bukan lagi membuka monetisasi, tapi menjaganya. Selama tiga puluh hari, saya posting satu video orisinal setiap hari: rekaman sendiri, naskah yang saya tulis sendiri, tanpa reupload dan tanpa engagement bait. Hasilnya saya laporkan apa adanya dari dashboard, tanpa angka karangan. Isi lengkapnya ada di komentar pertama. Besok hari kedua, pelan tapi jalan.",
+layar:[['0–3 dtk','HARI 1 — SUDAH MONET'],['4–11 dtk','30 hari • orisinal • konsisten'],['12–20 dtk','Menjaga monetisasi, bukan mengejarnya'],['21–28 dtk','Isi lengkap di komentar pertama • Besok hari ke-2']],
+caption:'Hari 1 dari 30 — Sudah Monet, Sekarang Menjaga.\n\nAkun ini sudah monetisasi. Challenge 30 hari ini bukan untuk mengejar monetisasi, tapi menjaganya: satu video orisinal per hari, rekaman sendiri, naskah sendiri, tanpa reupload dan tanpa engagement bait.\n\nHasilnya saya laporkan apa adanya dari dashboard, tanpa janji penghasilan.\n\nIsi lengkap hari ini saya tulis di komentar pertama.\n\nBesok lanjut hari ke-2. Pelan tapi jalan.\n\n#FBPro #KontenOrisinal #Challenge30Hari #MonetisasiFacebook',
+komentar:'ISI LENGKAP HARI 1 — Sudah monetisasi, sekarang tugasnya menjaga\n\nAkun ini sudah monetisasi. Jadi seri 30 hari ini bukan cerita mengejar monetisasi, melainkan cerita menjaganya — dan itu ternyata pekerjaan yang tidak kalah serius.\n\nStatus monetisasi bisa dibatasi kalau konten tidak orisinal atau akun melanggar kebijakan. Karena itu saya rutin mengecek status akun dan kepatuhan di dashboard profesional, dan setiap video dibuat dari rekaman pribadi serta naskah yang saya tulis sendiri, dibacakan voice AI natural.\n\nSelama 30 hari ini aturannya jelas: satu video orisinal setiap hari, hook yang jujur di tiga detik pertama, isi lengkap di komentar seperti ini, tanpa reupload video orang, tanpa konten comotan, dan tanpa engagement bait seperti memaksa orang like, komentar, atau share dengan iming-iming.\n\nHasilnya akan saya laporkan apa adanya dari dashboard — tayangan, pengikut, dan hasil monetisasi sesuai data asli, tanpa angka karangan dan tanpa janji penghasilan untuk siapa pun. Hasil tiap akun berbeda; yang bisa dikendalikan adalah proses dan kepatuhannya.\n\nKalau akunmu juga sudah monetisasi, kita jaga bareng-bareng. Besok hari ke-2: kenapa hook 3 detik pertama menentukan orang lanjut nonton atau scroll lewat.\n\n— Hari 1 selesai. Pelan tapi jalan.',
+tags:'#FBPro #KontenOrisinal #Challenge30Hari #MonetisasiFacebook'
 };
 
 var ANGKA={'3':'tiga','7':'tujuh','14':'empat belas','15':'lima belas','21':'dua puluh satu','28':'dua puluh delapan','29':'dua puluh sembilan','30':'tiga puluh','45':'empat puluh lima','60':'enam puluh','500':'lima ratus'};
@@ -684,42 +692,42 @@ function tagsFor(d){
   return base.slice(0,5).join(' ');
 }
 var SHORT_VO=[
-"Hari pertama. Akun ini masih kecil, dan saya tidak akan bohong soal itu. Selama tiga puluh hari, saya bangun akun pribadi ini pakai rekaman sendiri dan naskah yang saya tulis sendiri, tanpa reupload video orang. Monetisasi konten itu undangan, bukan angka ajaib. Jadi target saya cuma konsisten dan orisinal. Isi lengkapnya ada di komentar pertama. Besok hari kedua, pelan tapi jalan.",
+"Akun saya sudah monetisasi. Sekarang tantangannya bukan lagi membuka monetisasi, tapi menjaganya. Selama tiga puluh hari, saya posting satu video orisinal setiap hari: rekaman sendiri, naskah yang saya tulis sendiri, tanpa reupload dan tanpa engagement bait. Hasilnya saya laporkan apa adanya dari dashboard, tanpa angka karangan. Isi lengkapnya ada di komentar pertama. Besok hari kedua, pelan tapi jalan.",
 "Video kamu bukan jelek. Tiga detik pertamanya saja yang tidak menahan orang. Hook yang baik langsung menyebut masalahnya, tanpa salam panjang dan tanpa basa-basi. Satu kalimat yang jelas di awal, lalu isi videonya menepati janji itu. Ini hari kedua dari challenge tiga puluh hari saya. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
-"Reupload itu cepat naik, tapi akunnya yang jadi taruhan. Rekaman sendiri memang lebih lambat di awal, tapi penonton jadi kenal orangnya, dan akun ini punya identitas yang jelas. Mulainya cukup pakai HP yang ada dan cahaya dari jendela. Penonton mengikuti orangnya, bukan cuma videonya yang lewat. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
-"Tidak ada angka ajaib untuk monetisasi konten. Ini faktanya. Monetisasi Konten Facebook bersifat khusus undangan, dan yang dinilai antara lain kepatuhan akun serta keaslian kontennya. Jadi yang saya kejar bukan angka ajaib, tapi akun yang sehat dan konten asli setiap hari. Akun sehat dulu, hasil mengikuti belakangan. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
-"Target pertama saya bukan uang. Targetnya lima ratus pengikut yang betah tiga puluh hari. Stars mensyaratkan lima ratus pengikut selama tiga puluh hari berturut-turut, selain syarat kepatuhan lainnya. Pengikut yang betah datang karena kontennya jujur dan serinya jelas. Bukan iming-iming, tapi alasan untuk kembali besok. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Reupload itu cepat naik, tapi monetisasi akunnya yang jadi taruhan. Rekaman sendiri memang lebih lambat di awal, tapi penonton jadi kenal orangnya, dan akun ini punya identitas yang jelas. Mulainya cukup pakai HP yang ada dan cahaya dari jendela. Penonton mengikuti orangnya, bukan cuma videonya yang lewat. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Sudah monetisasi bukan berarti aman selamanya. Statusnya bisa bermasalah kalau kontennya tidak orisinal atau akun melanggar kebijakan. Karena itu saya rutin cek status akun di dashboard profesional, dan setiap video dibuat dari rekaman serta naskah sendiri. Menjaga jauh lebih ringan daripada memulihkan. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Monetisasi dijaga bukan cuma oleh sistem, tapi juga oleh penonton yang percaya. Akun yang sudah monetisasi hidup dari penonton yang kembali menonton karena isinya ditepati. Bukan iming-iming, bukan paksaan interaksi. Yang saya rawat adalah alasan untuk kembali besok. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
 "Konsisten itu bukan soal semangat. Ini soal sistem yang kecil. Daftar ide tiga puluh hari sudah ada, naskah disiapkan sebelum rekam, dan checklist-nya sama setiap hari. Di hari yang sibuk, versinya dibuat lebih sederhana. Yang penting tetap terbit. Kecil, tapi jalan terus setiap hari. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
-"Tujuh hari, tujuh video. Ini hasil jujurnya, tanpa dibagus-baguskan. Angka tayangan dan pengikut barunya saya tampilkan apa adanya di layar, sesuai data akun saya sendiri. Yang paling terasa berubah adalah keberanian tampil dan hook yang makin singkat. Minggu kedua saya perbaiki satu hal saja. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
-"Tiga kesalahan ini yang paling sering bikin akun pemula kena masalah. Pertama, reupload video orang. Kedua, engagement bait, memaksa orang like dan komentar dengan iming-iming. Ketiga, janji berlebihan soal penghasilan atau FYP. Tiga-tiganya saya hindari sejak awal. Jalan aman memang pelan, tapi akunnya tenang. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Tujuh hari, tujuh video. Ini laporan minggu pertama akun yang sudah monetisasi, apa adanya: [isi dari dashboard: tayangan tertinggi dan terendah, pengikut baru, dan hasil monetisasi minggu ini]. Yang paling terasa berubah adalah keberanian tampil dan hook yang makin singkat. Minggu kedua saya perbaiki satu hal saja. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Tiga kesalahan ini yang paling sering bikin monetisasi akun bermasalah. Pertama, reupload video orang. Kedua, engagement bait, memaksa orang like dan komentar dengan iming-iming. Ketiga, janji berlebihan soal penghasilan atau FYP. Akun ini sudah monetisasi, tiga-tiganya saya hindari. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
 "Kalimat wajib komen bisa jadi bumerang buat akun kamu. Engagement bait itu memaksa orang like, komentar, atau share dengan iming-iming dan tekanan. Beda dengan pertanyaan diskusi yang tulus. Saya memilih komentar isi lengkap, dibaca karena butuh isinya. Penonton membuka komentar karena penasaran dengan isinya. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
 "Naskah dua puluh sampai tiga puluh detik itu cukup tiga bagian. Hook satu kalimat, isi dua poin saja, lalu penutup yang menyebut besok bahas apa. Totalnya sekitar lima puluh sampai tujuh puluh kata. Pendek, padat, dan tidak bertele-tele. Yang penting hook-nya kuat dan isinya jelas. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
-"Voice AI bisa terdengar natural, asal naskahnya ditulis seperti orang ngobrol. Kalimatnya pendek, bahasanya sehari-hari, dan ada jeda di tiap poin. Jangan dipercepat demi mengejar durasi. Pendekkan naskahnya, bukan temponya. Suara Ardi dan Gadis sama-sama bisa dipakai, pilih yang cocok dengan akunmu. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Voice AI bisa terdengar natural, asal naskahnya ditulis seperti orang ngobrol. Kalimatnya pendek, bahasanya sehari-hari, dan ada jeda di tiap poin. Jangan dipercepat demi mengejar durasi. Pendekkan naskahnya, bukan temponya. Satu suara yang konsisten membuat akun ini mudah dikenali penonton. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
 "Teks layar yang kebanyakan justru bikin orang pergi. Teks membantu penonton tanpa suara memahami inti video, tapi kalau memenuhi layar, wajah kita tertutup. Aturan saya: hook besar di awal, poin pendek di tengah, maksimal dua baris. Satu tampilan teks untuk satu poin saja. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
 "Jam posting terbaik itu bukan kata orang. Ini cara saya mengujinya. Beberapa hari saya posting di jam berbeda dengan format yang sama, lalu hasilnya saya catat setelah dua puluh empat jam. Yang dicari pola penonton akun ini sendiri. Data sendiri lebih berguna daripada mitos jam posting. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
-"Empat belas hari jalan. Yang berubah bukan cuma angka, tapi cara saya bikin konten. Datanya saya tampilkan apa adanya di layar. Naskah lebih cepat ditulis, hook lebih berani, dan rekaman lebih sedikit mengulang. Itu modal besar untuk minggu ketiga dan seterusnya. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Empat belas hari menjaga monetisasi. Yang berubah bukan cuma angka, tapi cara saya bikin konten. Laporannya apa adanya: [isi dari dashboard: tayangan, pengikut baru, dan hasil monetisasi minggu ini]. Naskah lebih cepat ditulis, hook lebih berani, dan rekaman lebih sedikit mengulang. Itu modal besar untuk minggu ketiga dan seterusnya. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
 "Setengah challenge selesai. Ini yang berhasil dan yang gagal. Saya evaluasi tiga hal: hook, topik, dan durasi. Mana yang menahan penonton, mana yang membuat mereka pergi. Sisa lima belas hari, saya perbaiki satu hal dulu. Bukan semuanya diganti sekaligus tanpa arah yang jelas. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
 "Tidak punya ide? Kegiatan harianmu itu bahan konten yang paling aman. Pekerjaan, perjalanan, dan hal baru yang sedang dipelajari, semuanya bisa diceritakan. Yang membuatnya orisinal adalah sudut pandang kita sendiri. Satu kejadian sederhana cukup untuk satu video pendek setiap hari. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
 "Komentar penonton itu naskah gratis, kalau kamu mau membacanya. Pertanyaan yang muncul berulang adalah tanda topik itu memang dibutuhkan. Jawabannya saya buat jadi video berikutnya, tetap dengan rekaman sendiri. Penonton merasa didengar, seri ini terasa hidup, bukan monolog satu arah saja. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
 "Video sepi hari ini bisa jadi video yang dicari orang bulan depan. Sepi bisa karena hook-nya lemah, topiknya kurang tepat, atau jamnya kurang pas. Bukan karena kita gagal. Saya catat, lalu perbaiki satu hal berikutnya. Akun dibangun dari rangkaian video, bukan satu video ramai. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
-"Aturan monetisasi itu panjang, tapi intinya cuma beberapa hal ini. Kontennya asli buatan kita, tidak melanggar aturan, dan tidak menipu penonton. Reupload, engagement bait, dan janji palsu adalah jalan pintas yang berisiko. Kalau ragu, saya selalu pilih jalan yang aman. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Aturan monetisasi itu panjang, tapi intinya cuma beberapa hal ini. Kontennya asli buatan kita, tidak melanggar aturan, dan tidak menipu penonton. Reupload, engagement bait, dan janji palsu adalah jalan pintas yang mengancam akun yang sudah monetisasi. Kalau ragu, saya selalu pilih jalan yang aman. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
 "Pengikut yang betah lebih berharga daripada pengikut yang cuma lewat. Angka yang naik cepat tapi pergi lagi tidak membangun apa-apa. Pengikut betah karena serinya jelas dan janji di hook selalu ditepati isinya. Kepercayaan itu dibangun dari janji yang ditepati setiap hari. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
-"Dua puluh satu hari. Akun ini belum besar, tapi sudah punya arah. Datanya saya tampilkan apa adanya di layar. Tema apa yang jalan, hook apa yang menahan, dan jam apa yang pas, mulai terlihat polanya. Minggu terakhir saya kuatkan yang sudah terbukti bekerja. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Dua puluh satu hari menjaga monetisasi. Ini laporan minggu ketiga, apa adanya: [isi dari dashboard: tayangan, pengikut baru, dan hasil monetisasi minggu ini]. Tema apa yang jalan, hook apa yang menahan, dan jam apa yang pas, mulai terlihat polanya. Minggu terakhir saya kuatkan yang terbukti bekerja. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
 "Semua video ini direkam pakai alat yang mungkin sudah kamu punya. HP biasa, cahaya dari jendela, dan penopang kamera seadanya. Yang paling penting suara yang jelas dan wajah yang terang, bukan kameranya. Alat bisa naik kelas belakangan, kebiasaan jalan duluan. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
 "Konten comotan itu utang. Suatu hari ditagih platform. Kalau terinspirasi dari konten orang, buat ulang dengan rekaman, naskah, dan sudut pandang sendiri. Lebih lambat memang, tapi aman untuk akun dan jujur kepada penonton. Menyebut sumber tidak sama dengan punya izin. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
 "Hook boleh menarik, tapi jangan menipu. Ini bedanya. Hook yang jujur membuat orang penasaran, lalu isi videonya menepati penasaran itu. Hook yang menipu judulnya heboh, isinya kosong, penonton pun pergi. Kepercayaan penonton jauh lebih berharga daripada video ramai sesaat saja. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
 "Angka tayangan itu informasi, bukan vonis. Yang saya catat sederhana saja: tayangan, komentar, dan pengikut baru, lalu saya lihat polanya seminggu sekali. Satu video yang turun bukan berarti harus berhenti. Dari pola itu saya pilih satu perbaikan berikutnya untuk minggu depan. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
 "Hari ini saya hampir tidak posting. Ini alasan saya tetap lanjut. Di hari yang berat, saya turunkan standarnya: satu video sederhana, tetap rekaman sendiri, tetap jujur. Yang dijaga rantai kebiasaannya, bukan kesempurnaannya. Istirahat itu perlu, tapi jangan sampai berhenti total di tengah jalan. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
 "Challenge selesai bukan berarti berhenti. Ini rencana lanjutannya. Tema berikutnya saya pilih dari data, topik yang paling ditanggapi selama challenge ini. Lalu satu kualitas saya naikkan, bukan semuanya sekaligus. Targetnya tetap proses, bukan janji penghasilan apa pun kepada penonton. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
-"Bandingkan video hari pertama dan hari ini. Bedanya terasa di sini. Hook lebih singkat, tempo bicara lebih tenang, dan naskah lebih cepat ditulis. Angkanya mungkin belum besar, tapi keterampilannya berubah nyata. Itu hasil proses nyata, bukan jalan pintas yang berisiko untuk akun. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
-"Pelajaran terbesarnya bukan soal algoritma. Ini soal kebiasaan. Algoritma bisa berubah kapan saja, tapi kebiasaan membuat konten orisinal adalah milik kita sendiri. Hook jujur, konten asli, dan konsistensi setiap hari. Akun yang sehat dibangun harian, pelan tapi pasti dari hari pertama. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
-"Tiga puluh hari selesai. Ini hasil akhirnya, apa adanya. Jumlah video, pengikut, dan tayangannya saya tampilkan di layar sesuai data asli akun ini. Monetisasi itu undangan, jadi tidak saya janjikan apa-apa. Yang terbangun adalah kebiasaan dan akun yang orisinal selama tiga puluh hari ini. Besok lanjut seri berikutnya. Terima kasih sudah mengikuti. Pelan tapi jalan."
+"Bandingkan video hari pertama dan hari ini. Bedanya terasa di sini. Hook lebih singkat, tempo bicara lebih tenang, dan naskah lebih cepat ditulis. Angkanya saya laporkan apa adanya, dan keterampilannya berubah nyata. Itu hasil proses nyata, bukan jalan pintas yang berisiko untuk akun. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Pelajaran terbesarnya bukan soal algoritma. Ini soal kebiasaan. Algoritma bisa berubah kapan saja, tapi kebiasaan membuat konten orisinal adalah milik kita sendiri. Hook jujur, konten asli, akun patuh, dan konsistensi setiap hari. Begitu cara monetisasi dijaga, pelan tapi pasti. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Tiga puluh hari selesai. Ini hasil akhirnya, apa adanya: [isi dari dashboard: jumlah video, pengikut, tayangan, dan hasil monetisasi selama tiga puluh hari]. Akun ini sudah monetisasi sejak hari pertama, dan selama challenge ini statusnya saya jaga dengan konten orisinal. Yang terbangun bukan cuma angka, tapi kebiasaan dan akun yang sehat. Besok lanjut seri berikutnya. Terima kasih sudah mengikuti. Pelan tapi jalan."
 ];
 var SAFE=[
- 'Catatan jujur seri ini: challenge ini bukan janji FYP atau penghasilan. Monetisasi Konten Facebook bersifat undangan, jadi fokus saya akun yang patuh dan konten yang orisinal.',
- 'Pengingat dari hari pertama: tidak ada angka ajaib untuk monetisasi konten karena sifatnya undangan. Yang bisa dikendalikan hanya konsistensi, hook yang jujur, dan keaslian konten.',
- 'Seri ini tetap di jalur aman: rekaman sendiri, tanpa reupload, tanpa engagement bait, dan tanpa janji penghasilan. Hasil adalah bonus dari akun yang sehat.',
- 'Fakta yang selalu saya pegang: Stars mensyaratkan 500 pengikut selama 30 hari berturut-turut plus kepatuhan, sedangkan Monetisasi Konten bersifat undangan. Sisanya adalah proses.'
+ 'Catatan jujur seri ini: akun ini sudah monetisasi dan challenge ini untuk menjaganya, bukan janji FYP atau penghasilan. Fokus saya akun yang patuh, konten yang orisinal, dan laporan apa adanya dari dashboard.',
+ 'Pengingat dari hari pertama: sudah monetisasi bukan berarti aman selamanya. Statusnya dijaga dengan konten orisinal, kepatuhan pada kebijakan, dan konsistensi setiap hari.',
+ 'Seri ini tetap di jalur aman: rekaman sendiri, tanpa reupload, tanpa engagement bait, dan tanpa janji penghasilan. Hasil tiap akun berbeda dan dilaporkan sesuai data asli.',
+ 'Fakta yang selalu saya pegang: monetisasi yang sudah terbuka tetap dinilai dari kepatuhan dan keaslian konten. Rutin cek status akun di dashboard profesionalmu sendiri.'
 ];
 function genDay(d){
   var it=DAYS[d-1],next=DAYS[d]||null,tags=tagsFor(d);
@@ -739,7 +747,7 @@ function checklistFor(d){
   return[
    ['Sebelum rekam',['Wajah menghadap cahaya, bukan membelakangi jendela atau lampu.',
      'Kamera sejajar mata, format vertikal 9:16, background rapi.',
-     'Naskah 20–30 detik sudah dipilih suaranya: Ardi atau Gadis.']],
+     'Naskah 20–30 detik, suaranya konsisten: rekomendasi Ava Multilingual, atau Gadis bila itu pilihanmu.']],
    ['Buat voice & rekam',['Putar Voice sekali untuk dengar hasil dan durasinya.',
      'Upload video rekaman ke Render Video HD di atas, voice otomatis digabung.',
      DAYS[d-1].c,
@@ -748,7 +756,8 @@ function checklistFor(d){
      'Hook besar 3 detik, subtitle karaoke, badge hari, dan outro sudah otomatis tampil di hasil render.',
      'Caption ditempel, hashtag 3–5 saja.',
      'Komentar isi lengkap diposting langsung setelah video terbit.',
-     'Catat jam posting dan hasil 24 jam pertama: tayangan, komentar, pengikut baru.']]
+     'Catat jam posting dan hasil 24 jam pertama: tayangan, komentar, pengikut baru.',
+     'Cek status monetisasi dan kepatuhan akun di dashboard profesional.']]
   ];
 }
 
@@ -1130,9 +1139,11 @@ function edgeSynthesizeOnce(text,preset,useNew,plain){
       var ts=edgeTimestamp();
       ws.send("X-Timestamp:"+ts+"\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n"+
         '{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"true"},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}}\r\n');
+      var inner=plain?escXml(text):ssmlText(text);
+      if(preset.speakLang)inner="<lang xml:lang='"+preset.speakLang+"'>"+inner+"</lang>";
       var ssml="<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='"+preset.lang+"'>"+
         "<voice name='"+edgeFullVoiceName(preset.voice)+"'><prosody pitch='"+(plain?'+0Hz':preset.pitch)+"' rate='"+(plain?'+0%':preset.rate)+"' volume='+0%'>"+
-        (plain?escXml(text):ssmlText(text))+"</prosody></voice></speak>";
+        inner+"</prosody></voice></speak>";
       ws.send("X-RequestId:"+uuidHex()+"\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:"+ts+"Z\r\nPath:ssml\r\n\r\n"+ssml);
     };
     ws.onmessage=function(ev){
@@ -1180,7 +1191,7 @@ function voiceAttemptPlan(preset){
     {kind:'edge',useNew:true,plain:true,preset:preset,label:'jalur utama, format polos'},
     {kind:'edge',useNew:false,plain:true,preset:preset,label:'jalur utama, format polos server lain'}
   ];
-  if(preset.lang!=='id-ID'){
+  if(preset.voice!=='id-ID-GadisNeural'){
     plan.push({kind:'edge',useNew:true,plain:false,
       preset:{name:'Gadis Natural',voice:'id-ID-GadisNeural',lang:'id-ID',rate:'-4%',pitch:'+2Hz'},
       label:'suara pengganti Gadis Natural'});
@@ -1234,15 +1245,14 @@ function encodeWavMono(buffers){
   return new Blob([out.buffer],{type:'audio/wav'});
 }
 /* Cadangan terakhir: TTS publik Bahasa Indonesia (suara wanita). Langsung
-   dulu, kalau browser memblokir CORS baru lewat proxy publik. Potongan
+   langsung dari browser. Potongan
    digabung jadi satu WAV agar render bisa decode dengan utuh. */
 function googleSynthesize(text){
   var chunks=splitTtsChunks(text);
+  /* Langsung ke penyedia TTS saja, tanpa perantara pihak ketiga:
+     naskah tidak dikirim ke proxy publik mana pun. */
   var routes=[
-    function(u){return u;},
-    function(u){return 'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u);},
-    function(u){return 'https://api.allorigins.win/raw?url='+encodeURIComponent(u);},
-    function(u){return 'https://corsproxy.io/?url='+encodeURIComponent(u);}
+    function(u){return u;}
   ];
   var routeIdx=0,blobs=[];
   function fetchChunk(chunk){
@@ -1301,18 +1311,25 @@ function edgeSynthesize(text,preset,onStatus){
   }
   return go(0);
 }
-/* Preset suara: Indonesia neural hanya Ardi & Gadis, jadi varian natural
-   dibuat dari tempo sedikit lebih pelan + pitch halus + jeda kalimat.
-   Suara serumpun (Melayu/Jawa/Sunda) neural lain yang tersedia di jalur
-   yang sama — logatnya beda, karena itu dilabeli "coba dengar dulu". */
+/* Preset suara. Rekomendasi utama: suara multilingual Microsoft (Ava dkk.)
+   yang membaca Bahasa Indonesia (speakLang id-ID) dengan intonasi
+   percakapan — lebih natural/ekspresif daripada Gadis, yang tetap ada
+   sebagai suara Indonesia asli. Semua lewat jalur online gratis tidak
+   resmi yang sama; Google Indonesia lewat TTS publik. */
 var VOICE_PRESETS={
-  'gadis-natural':{name:'Gadis Natural',voice:'id-ID-GadisNeural',lang:'id-ID',rate:'-4%',pitch:'+2Hz',desc:'paling natural, hangat dan tidak buru-buru'},
-  'ardi-natural':{name:'Ardi Natural',voice:'id-ID-ArdiNeural',lang:'id-ID',rate:'-4%',pitch:'-2Hz',desc:'paling natural, santai dan jelas'},
+  'ava-natural':{name:'Ava Multilingual',voice:'en-US-AvaMultilingualNeural',lang:'en-US',speakLang:'id-ID',rate:'-2%',pitch:'+0Hz',desc:'rekomendasi utama — wanita multilingual, paling natural dan ekspresif membaca Bahasa Indonesia'},
+  'emma-natural':{name:'Emma Multilingual',voice:'en-US-EmmaMultilingualNeural',lang:'en-US',speakLang:'id-ID',rate:'-2%',pitch:'+0Hz',desc:'wanita multilingual, ceria dan ringan'},
+  'andrew-natural':{name:'Andrew Multilingual',voice:'en-US-AndrewMultilingualNeural',lang:'en-US',speakLang:'id-ID',rate:'-2%',pitch:'+0Hz',desc:'pria multilingual, hangat dan santai'},
+  'brian-natural':{name:'Brian Multilingual',voice:'en-US-BrianMultilingualNeural',lang:'en-US',speakLang:'id-ID',rate:'-2%',pitch:'+0Hz',desc:'pria multilingual, tenang dan jelas'},
+  'william-natural':{name:'William Multilingual',voice:'en-AU-WilliamMultilingualNeural',lang:'en-AU',speakLang:'id-ID',rate:'-2%',pitch:'+0Hz',desc:'pria multilingual, logat Australia'},
+  'gadis-natural':{name:'Gadis Natural',voice:'id-ID-GadisNeural',lang:'id-ID',rate:'-4%',pitch:'+2Hz',desc:'wanita Indonesia asli, hangat dan tidak buru-buru'},
+  'ardi-natural':{name:'Ardi Natural',voice:'id-ID-ArdiNeural',lang:'id-ID',rate:'-4%',pitch:'-2Hz',desc:'pria Indonesia asli, santai dan jelas'},
   'gadis-lembut':{name:'Gadis Lembut',voice:'id-ID-GadisNeural',lang:'id-ID',rate:'-9%',pitch:'-2Hz',desc:'lebih pelan dan tenang'},
   'ardi-tegas':{name:'Ardi Tegas',voice:'id-ID-ArdiNeural',lang:'id-ID',rate:'-1%',pitch:'-6Hz',desc:'tegas, cocok hook yang kuat'},
   'gadis-ceria':{name:'Gadis Ceria',voice:'id-ID-GadisNeural',lang:'id-ID',rate:'+2%',pitch:'+6Hz',desc:'lebih hidup dan ceria'},
   'gadis-asli':{name:'Gadis',voice:'id-ID-GadisNeural',lang:'id-ID',rate:'+0%',pitch:'+0Hz',desc:'tempo asli'},
   'ardi-asli':{name:'Ardi',voice:'id-ID-ArdiNeural',lang:'id-ID',rate:'+0%',pitch:'+0Hz',desc:'tempo asli'},
+  'google-id':{name:'Google Indonesia',kind:'google',voice:'',lang:'id-ID',rate:'+0%',pitch:'+0Hz',desc:'wanita dari TTS publik Google, jalur cadangan yang bisa dipilih langsung'},
   'yasmin':{name:'Yasmin',voice:'ms-MY-YasminNeural',lang:'ms-MY',rate:'-3%',pitch:'+1Hz',desc:'wanita Melayu, lembut — logat Melayu'},
   'osman':{name:'Osman',voice:'ms-MY-OsmanNeural',lang:'ms-MY',rate:'-3%',pitch:'-2Hz',desc:'pria Melayu — logat Melayu'},
   'siti':{name:'Siti',voice:'jv-ID-SitiNeural',lang:'jv-ID',rate:'-4%',pitch:'+1Hz',desc:'wanita Jawa — logat Jawa halus'},
@@ -1320,14 +1337,14 @@ var VOICE_PRESETS={
   'tuti':{name:'Tuti',voice:'su-ID-TutiNeural',lang:'su-ID',rate:'-4%',pitch:'+1Hz',desc:'wanita Sunda — logat Sunda'},
   'jajang':{name:'Jajang',voice:'su-ID-JajangNeural',lang:'su-ID',rate:'-4%',pitch:'-2Hz',desc:'pria Sunda — logat Sunda'}
 };
-var LS_VOICE='fbpro30-voice-v1';
+var LS_VOICE='fbpro30-voice-v2';
 var voiceCache={},voiceBusy=false,importVoice=null;
 try{var savedVoice=localStorage.getItem(LS_VOICE);
   if(savedVoice==='id-ID-ArdiNeural')savedVoice='ardi-natural';
   if(savedVoice==='id-ID-GadisNeural')savedVoice='gadis-natural';
   if(savedVoice&&(VOICE_PRESETS[savedVoice]||savedVoice==='import'))$('voiceSel').value=savedVoice;}catch(e){}
 function isImportVoice(){return $('voiceSel').value==='import';}
-function currentPreset(){return VOICE_PRESETS[$('voiceSel').value]||VOICE_PRESETS['gadis-natural'];}
+function currentPreset(){return VOICE_PRESETS[$('voiceSel').value]||VOICE_PRESETS['ava-natural'];}
 function voiceName(){return isImportVoice()?'Import Sendiri':currentPreset().name;}
 function voiceKey(){
   if(isImportVoice())return 'import|'+(importVoice?importVoice.id:'none');
@@ -1407,7 +1424,10 @@ function generateVoice(){
   if(clean.hadBracket)toast('Bagian [kurung] dilewati voice — isi dulu kalau mau disebut.');
   setVoiceBusy(true,'Membuat voice '+voiceName()+'…');
   setVoiceStatus('Membuat voice '+voiceName()+' ('+currentPreset().desc+')… biasanya beberapa detik.');
-  return edgeSynthesize(clean.text,currentPreset(),function(msg){setVoiceStatus(msg);}).then(function(res){
+  var synthP=currentPreset().kind==='google'
+    ? googleSynthesize(clean.text)
+    : edgeSynthesize(clean.text,currentPreset(),function(msg){setVoiceStatus(msg);});
+  return synthP.then(function(res){
     var blob=res.blob||res;
     var entry={blob:blob,words:res.words||[],url:URL.createObjectURL(blob),dur:0,via:res.via||''};
     voiceCache[key]=entry;
