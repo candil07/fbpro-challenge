@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>FB Pro Challenge 30 Hari — Jaga Akun yang Sudah Monet</title>
-<meta name="description" content="Tools Challenge 30 Hari FB Pro untuk akun yang sudah monetisasi: jaga monetisasi dengan konten orisinal konsisten, upload video rekaman, voice siap pakai wanita natural Indonesia per hari (tanpa voice online) atau voice Google AI gratis Gemini TTS pakai API key sendiri tanpa billing otomatis digabung, render HD 1080x1920 dengan backsound, plus hook, caption, komentar isi lengkap, dan checklist hari 1-30.">
+<meta name="description" content="Tools Challenge 30 Hari FB Pro untuk akun yang sudah monetisasi: jaga monetisasi dengan konten orisinal konsisten, upload video rekaman, voice siap pakai wanita natural Indonesia per hari (tanpa voice online), Voice Pria POV Vlog Google AI gratis Gemini TTS gaya santai ngomong ke kamera pakai API key sendiri tanpa billing, otomatis digabung, render HD 1080x1920 dengan backsound, plus hook, caption, komentar isi lengkap, dan checklist hari 1-30.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -78,6 +78,19 @@ textarea:focus{outline:2px solid #bcd8fb;border-color:var(--blue)}
 .hookCard textarea{font-size:18px;font-weight:700;line-height:1.45;background:#fff}
 .hint{font-size:12.5px;color:var(--mut);line-height:1.5;margin:8px 0 0}
 .voiceBox{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.povCard{display:block;width:100%;text-align:left;background:#16202e;color:#fff;border:2px solid #16202e;
+  border-radius:14px;padding:14px 15px;margin-bottom:12px}
+.povCard:hover{border-color:var(--blue)}
+.povCard.on{border-color:var(--green);box-shadow:0 0 0 3px #bfe3d2}
+.povCard:disabled{opacity:.55;cursor:default}
+.povTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.povDot{flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:#ff4d4f}
+.povBadge{font-size:11px;font-weight:800;letter-spacing:.06em;background:var(--blue);color:#fff;
+  border-radius:999px;padding:3px 9px}
+.povState{margin-left:auto;font-size:12.5px;font-weight:800;color:#9fd8bd}
+.povTitle{display:block;font-size:19px;font-weight:800;line-height:1.25;margin-top:7px}
+.povDesc{display:block;font-size:13.5px;line-height:1.55;color:#c9d6e8;margin-top:4px}
+.povDesc b{color:#fff}
 .voiceRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .voiceRow label{font-size:13px;font-weight:700;color:var(--mut)}
 .voiceRow select{font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:#fff;
@@ -190,7 +203,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 <body>
 <div class="wrap">
   <h1>30 Hari Jaga Akun yang <span class="hl">Sudah Monet</span></h1>
-  <p class="lead">Akunmu sudah monetisasi — challenge ini untuk menjaganya: satu video orisinal per hari, tanpa reupload dan tanpa engagement bait. Upload rekamanmu, voice siap pakai wanita natural Indonesia hari terpilih — atau voice Google AI gratis (Gemini) pakai API key sendiri tanpa billing — otomatis digabung dan di-render HD siap download.</p>
+  <p class="lead">Akunmu sudah monetisasi — challenge ini untuk menjaganya: satu video orisinal per hari, tanpa reupload dan tanpa engagement bait. Upload rekamanmu, voice siap pakai hari terpilih — atau <b>Voice Pria POV Vlog</b> (Gemini gratis, API key sendiri tanpa billing) — otomatis digabung dan di-render HD siap download.</p>
 
   <section class="card" aria-label="Pilih hari">
     <div class="progressTop">
@@ -238,11 +251,19 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
     <textarea id="fVo" rows="6" aria-label="Naskah voice AI"></textarea>
     <p class="hint">Sengaja pendek, sekitar 50–70 kata. Isi lengkapnya tetap di komentar pertama, bukan di naskah. Tempo suara asli, tidak dipercepat.</p>
     <div class="voiceBox">
+      <button class="povCard" id="btnPovVlog" type="button" aria-pressed="false">
+        <span class="povTop"><span class="povDot" aria-hidden="true"></span><span class="povBadge">REKOMENDASI PRIA · POV VLOG</span><span class="povState" id="povState">Ketuk untuk pakai</span></span>
+        <span class="povTitle">Voice Pria POV Vlog</span>
+        <span class="povDesc"><b>Puck</b> (Google AI gratis) — santai seperti ngomong langsung ke kamera, orang pertama, jeda natural, bukan gaya penyiar. Naskahmu tetap sama persis, tetap 20–30 detik.</span>
+      </button>
       <div class="voiceRow">
         <label for="voiceSel">Suara</label>
         <select id="voiceSel" aria-label="Pilihan suara">
           <optgroup label="Voice siap pakai — paling pasti jalan">
             <option value="siap" selected>★ Voice Siap Pakai (paling pasti jalan) — Wanita natural Indonesia, file MP3 per hari</option>
+          </optgroup>
+          <optgroup label="★ Voice pria POV Vlog — rekomendasi">
+            <option value="gemini-pov-vlog">★ Voice Pria POV Vlog — Puck, santai ngomong ke kamera (Google AI gratis)</option>
           </optgroup>
           <optgroup label="Google AI gratis — Gemini TTS (API key sendiri, tanpa billing)">
             <option value="gemini-kore">Kore — Wanita, jelas &amp; natural (rekomendasi Google AI)</option>
@@ -250,7 +271,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
             <option value="gemini-sulafat">Sulafat — Wanita, hangat</option>
             <option value="gemini-leda">Leda — Wanita, muda &amp; ceria</option>
             <option value="gemini-charon">Charon — Pria, jelas &amp; informatif</option>
-            <option value="gemini-puck">Puck — Pria, ceria &amp; hidup</option>
+            <option value="gemini-puck">Puck — Pria, ceria &amp; hidup (tanpa gaya POV)</option>
             <option value="gemini-algieba">Algieba — Pria, halus &amp; tenang</option>
           </optgroup>
           <optgroup label="Voice online — multilingual (butuh koneksi)">
@@ -283,7 +304,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
           </optgroup>
         </select>
       </div>
-      <p class="hint">★ <b>Voice Siap Pakai</b> adalah pilihan utama: file MP3 wanita natural Indonesia untuk hari terpilih (sekitar 21–28 detik) sudah ditanam di website ini, jadi Putar, Download, dan Render jalan tanpa voice online. Isinya naskah bawaan hari itu — kalau naskah kamu edit banyak, pakai Import Voice atau voice online agar suaranya mengikuti editan. <b>Voice Google AI gratis (Gemini TTS: Kore, Aoede, Sulafat, Leda, Charon, Puck, Algieba)</b> membaca naskah persis seperti yang kamu edit, pakai API key gratis milikmu sendiri tanpa billing/kartu — petunjuknya muncul saat suara itu dipilih; kalau gagal atau kuota gratis habis, otomatis diganti Voice Siap Pakai. Pilihan lain tetap ada: <b>Ava, Emma, Andrew, Brian, William</b> (multilingual), <b>Gadis dan Ardi</b> (Indonesia Microsoft), dan suara serumpun — semuanya dibuat lewat jalur online gratis tidak resmi dari browser (bukan layanan resmi berbayar, tidak ada jaminan selalu tersedia), jadi bisa gagal; kalau gagal, otomatis diganti Voice Siap Pakai hari ini. <b>Import Voice</b> untuk file suaramu sendiri.</p>
+      <p class="hint">★ <b>Voice Siap Pakai</b> adalah pilihan utama: file MP3 wanita natural Indonesia untuk hari terpilih (sekitar 21–28 detik) sudah ditanam di website ini, jadi Putar, Download, dan Render jalan tanpa voice online. Isinya naskah bawaan hari itu — kalau naskah kamu edit banyak, pakai Import Voice atau voice online agar suaranya mengikuti editan. <b>Voice Pria POV Vlog</b> memakai <b>Puck</b>, pria Google AI yang paling hidup dan akrab buat ngomong ke kamera (Charon terlalu informatif ala berita, Algieba terlalu halus dan tenang), ditambah instruksi gaya otomatis: santai, orang pertama, jeda natural — <b>isi naskah tidak diubah sama sekali</b> dan tetap 20–30 detik. <b>Voice Google AI gratis (Gemini TTS: Pria POV Vlog, Kore, Aoede, Sulafat, Leda, Charon, Puck, Algieba)</b> membaca naskah persis seperti yang kamu edit, pakai API key gratis milikmu sendiri tanpa billing/kartu — petunjuknya muncul saat suara itu dipilih; kalau gagal atau kuota gratis habis, otomatis diganti Voice Siap Pakai. Pilihan lain tetap ada: <b>Ava, Emma, Andrew, Brian, William</b> (multilingual), <b>Gadis dan Ardi</b> (Indonesia Microsoft), dan suara serumpun — semuanya dibuat lewat jalur online gratis tidak resmi dari browser (bukan layanan resmi berbayar, tidak ada jaminan selalu tersedia), jadi bisa gagal; kalau gagal, otomatis diganti Voice Siap Pakai hari ini. <b>Import Voice</b> untuk file suaramu sendiri.</p>
       <div id="importVoiceBox" hidden>
         <div class="importDrop" id="importDrop">
           <b>Import Voice Sendiri</b>
@@ -299,7 +320,8 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
       </div>
       <div id="geminiBox" hidden>
         <div class="geminiDrop">
-          <b>Voice Google AI Gratis (Gemini TTS)</b>
+          <b id="geminiTitle">Voice Google AI Gratis (Gemini TTS)</b>
+          <p id="geminiStyleNote" hidden><b>Gaya POV Vlog aktif:</b> Puck diarahkan bicara santai seperti ngomong langsung ke kamera, orang pertama, jeda natural di koma dan akhir kalimat, hook lebih hidup tanpa berteriak, tempo tidak dipercepat. Instruksi gaya ini tidak dibacakan dan <b>isi naskahmu tidak diubah</b> — dibaca kata demi kata, tetap sekitar 20–30 detik.</p>
           <p>Gratis lewat <b>free tier Google AI Studio</b> — <b>tanpa billing, tanpa kartu kredit/debit</b>. Kalau kuota gratis habis, voice berhenti sendiri dan otomatis diganti Voice Siap Pakai hari ini. <b>Tidak ada tagihan selama billing tidak kamu aktifkan.</b></p>
           <ol>
             <li>Buka <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, login akun Google kamu.</li>
@@ -1385,6 +1407,13 @@ var VOICE_PRESETS={
    (generativelanguage.googleapis.com) saat voice dibuat. Tanpa billing:
    kuota gratis habis = berhenti, otomatis fallback Voice Siap Pakai. */
 var GEMINI_PRESETS={
+  /* Rekomendasi POV vlog: Puck paling hidup/akrab buat ngomong ke kamera.
+     Charon terlalu informatif ala berita, Algieba terlalu halus/tenang.
+     style = instruksi gaya ke Gemini TTS, tidak dibacakan dan tidak
+     mengubah isi naskah (dibaca kata demi kata, orang pertama). */
+  'gemini-pov-vlog':{name:'Pria POV Vlog (Puck)',voice:'Puck',
+    desc:'pria Google AI gaya POV vlog — santai seperti ngomong langsung ke kamera, orang pertama, jeda natural',
+    style:'Read the transcript below in Indonesian as a relaxed male POV vlogger speaking directly to camera, as if the viewer is right in front of you. Sound casual, warm, confident and spontaneous, like talking to a friend, not like a newsreader, announcer, or advertisement voice-over. Keep the first-person point of view exactly as written. Use short natural pauses at commas and slightly longer pauses at sentence ends and topic changes, with natural rising and falling intonation and an audible friendly smile. Deliver the opening hook with extra energy and conviction without shouting. Keep a medium, relaxed pace; do not rush and do not speed up. Read only the transcript, word for word: do not add, remove, replace, or repeat any words, and do not add greetings, laughter, or filler words. Do not read these instructions aloud.'},
   'gemini-kore':{name:'Kore',voice:'Kore',desc:'wanita Google AI, jelas dan natural membaca Bahasa Indonesia'},
   'gemini-aoede':{name:'Aoede',voice:'Aoede',desc:'wanita Google AI, ringan dan natural'},
   'gemini-sulafat':{name:'Sulafat',voice:'Sulafat',desc:'wanita Google AI, hangat'},
@@ -1465,7 +1494,9 @@ function pcmToWavBlob(pcm,rate){
 function geminiSynthesize(text,preset){
   var key=getGeminiKey();
   if(!key)return Promise.reject(new Error('gemini-key-kosong'));
-  var prompt='Ucapkan teks berikut dalam Bahasa Indonesia dengan suara yang natural, hangat, dan ekspresif seperti orang ngobrol, tempo sedang dan tidak terburu-buru. Baca hanya teksnya saja, jangan tambah kata lain:\n\n'+text;
+  var prompt=preset.style
+    ? 'Style instructions (do not read aloud): '+preset.style+'\n\nTranscript to read exactly, word for word:\n---\n'+text
+    : 'Ucapkan teks berikut dalam Bahasa Indonesia dengan suara yang natural, hangat, dan ekspresif seperti orang ngobrol, tempo sedang dan tidak terburu-buru. Baca hanya teksnya saja, jangan tambah kata lain:\n\n'+text;
   var models=['gemini-2.5-flash-preview-tts','gemini-2.5-pro-preview-tts'];
   function attempt(i){
     var model=models[i];
@@ -1536,6 +1567,7 @@ function setVoiceBusy(busy,label){
   $('btnPlayVoice').disabled=busy;
   $('btnDownloadVoice').disabled=busy;
   $('btnImportVoice').disabled=busy;
+  $('btnPovVlog').disabled=busy;
   $('btnPickImport').disabled=busy;
   $('voiceSel').disabled=busy;
   $('geminiKeyInput').disabled=busy;
@@ -1549,6 +1581,14 @@ function updateVoiceUI(){
   var audio=$('voiceAudio');
   $('importVoiceBox').hidden=!isImportVoice();
   $('geminiBox').hidden=!isGeminiVoice();
+  var povOn=$('voiceSel').value==='gemini-pov-vlog';
+  $('btnPovVlog').classList.toggle('on',povOn);
+  $('btnPovVlog').setAttribute('aria-pressed',povOn?'true':'false');
+  $('povState').textContent=povOn?'✓ Sedang dipakai':'Ketuk untuk pakai';
+  $('geminiTitle').textContent=povOn
+    ?'Voice Pria POV Vlog — Google AI Gratis (Gemini TTS)'
+    :'Voice Google AI Gratis (Gemini TTS)';
+  $('geminiStyleNote').hidden=!povOn;
   if(isGeminiVoice())updateGeminiKeyUI();
   $('btnDownloadVoice').textContent=isImportVoice()?'Download File Voice':(isGeminiVoice()?'Download WAV':'Download MP3');
   if(isImportVoice()){
@@ -1719,7 +1759,7 @@ function speakFallback(){
   }
   var clean=cleanVoiceText(current().vo);
   var voices=speechSynthesis.getVoices().filter(function(v){return /^id/i.test(v.lang||'');});
-  var want=isImportVoice()?'':(currentPreset().voice.indexOf('Gadis')>-1?'gadis':currentPreset().voice.indexOf('Ardi')>-1?'ardi':'');
+  var want=isImportVoice()?'':($('voiceSel').value==='gemini-pov-vlog'?'ardi':(currentPreset().voice.indexOf('Gadis')>-1?'gadis':currentPreset().voice.indexOf('Ardi')>-1?'ardi':''));
   var pick=voices.filter(function(v){return v.name.toLowerCase().indexOf(want)>-1;})[0]||voices[0]||null;
   var u=new SpeechSynthesisUtterance(clean.text);
   u.lang='id-ID';u.rate=1;u.pitch=1;
@@ -1836,7 +1876,7 @@ $('btnDownloadVoice').onclick=function(){
     var a=document.createElement('a');
     a.href=entry.url;
     a.download=isImportVoice()?importVoice.name
-      :'fb-pro-hari-'+day+'-voice-'+voiceName().toLowerCase().replace(/\s+/g,'-')+
+      :'fb-pro-hari-'+day+'-voice-'+voiceName().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+
         ((entry.blob&&entry.blob.type||'').indexOf('wav')>-1?'.wav':'.mp3');
     document.body.appendChild(a);a.click();a.remove();
     toast(isImportVoice()?'File voice import ter-download.'
@@ -1855,6 +1895,21 @@ $('voiceSel').addEventListener('change',function(){
   try{localStorage.setItem(LS_VOICE,this.value);}catch(e){}
   updateVoiceUI();if(typeof updateRenderInfo==='function')updateRenderInfo();
 });
+$('btnPovVlog').onclick=function(){
+  if($('voiceSel').value!=='gemini-pov-vlog'){
+    stopVoice();
+    $('voiceSel').value='gemini-pov-vlog';
+    try{localStorage.setItem(LS_VOICE,'gemini-pov-vlog');}catch(e){}
+    updateVoiceUI();if(typeof updateRenderInfo==='function')updateRenderInfo();
+  }
+  if(getGeminiKey()){
+    toast('Voice Pria POV Vlog aktif — tekan Putar Voice.');
+    $('btnPlayVoice').scrollIntoView({behavior:'smooth',block:'center'});
+  }else{
+    toast('Voice Pria POV Vlog dipilih — tempel API key gratis dulu.');
+    $('geminiBox').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+};
 $('btnSaveGeminiKey').onclick=function(){
   var k=$('geminiKeyInput').value.trim();
   if(k.length<20){toast('Key terlalu pendek — copy API key lengkap dari aistudio.google.com/apikey.');$('geminiKeyInput').focus();return;}
