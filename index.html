@@ -403,7 +403,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 
   <section class="card" aria-label="Render video HD">
     <div class="secHead"><h3>Render Video Profesional — Upload Rekaman + Voice Otomatis</h3><span class="meta">1080×1920 • 30fps</span></div>
-    <p class="hint" style="margin-top:0">Upload video rekaman pribadi, hasilnya video profesional siap posting: <b>teks penasaran BESAR 3 detik pertama</b>, lalu subtitle karaoke per kata mengikuti voice, badge Hari ke-X/30, progress bar tipis, dan outro 2 detik bertuliskan besar <b>👇 CEK KOMENTAR PERTAMA</b> plus pertanyaan diskusi singkat hari ini. Bitrate HD tinggi 16 Mbps, 30fps stabil. Kalau rekaman lebih panjang, videonya yang dipercepat — voice tetap tempo asli. Render berjalan senyap di browser ini, tidak berisik.</p>
+    <p class="hint" style="margin-top:0">Upload video rekaman pribadi, hasilnya video profesional siap posting: <b>teks penasaran BESAR 3 detik pertama</b>, lalu subtitle karaoke per kata mengikuti voice, badge Hari ke-X/30, progress bar tipis, dan outro 2 detik bertuliskan besar <b>👇 CEK KOMENTAR PERTAMA</b> plus pertanyaan diskusi singkat hari ini. Bitrate HD 12 Mbps, 30fps stabil anti patah-patah. Selama render jangan pindah tab atau kunci layar. Kalau rekaman lebih panjang, videonya yang dipercepat — voice tetap tempo asli. Render berjalan senyap di browser ini, tidak berisik.</p>
 
     <div class="rvStep" style="border-top:0;padding-top:4px;margin-top:8px">
       <h4><span>1</span>Upload video rekaman</h4>
@@ -2134,7 +2134,7 @@ function updateRenderInfo(){
         :(isSiapVoice()
           ?('Voice Siap Pakai Hari '+day+' ±'+fmtSec(sp.vd)+' detik — file MP3 wanita natural Indonesia, tanpa voice online')
           :('Voice Hari '+day+' ('+voiceName()+') ±'+fmtSec(sp.vd)+' detik')))+'<br>'+how+
-      '<br>Hasil profesional: <b>1080×1920 • 30fps • 16 Mbps</b> (±'+estMB+' MB), teks penasaran besar + label jawaban di komentar pertama 3 detik pertama, subtitle karaoke per kata, badge Hari '+day+'/30, outro CEK KOMENTAR PERTAMA 2 detik.'+
+      '<br>Hasil profesional: <b>1080×1920 • 30fps • 12 Mbps</b> (±'+estMB+' MB), teks penasaran besar + label jawaban di komentar pertama 3 detik pertama, subtitle karaoke per kata, badge Hari '+day+'/30, outro CEK KOMENTAR PERTAMA 2 detik.'+
       '<br><button class="linkBtn danger" id="btnRemoveVideo" type="button">Hapus video ini</button>';
     var rm=$('btnRemoveVideo');
     if(rm)rm.onclick=function(){
@@ -2317,7 +2317,7 @@ function roundRect(ctx,x,y,w,h,r){
 /* --- Grafis profesional: teks penasaran besar, karaoke per kata, badge, outro ---
    Semua layout teks dihitung sekali sebelum render (prepareGraphics),
    blur latar memakai canvas kecil, tanpa shadowBlur — render tetap ringan. */
-var OUTRO_SEC=2,VIDEO_BPS=16000000,AUDIO_BPS=256000,RENDER_FPS=30;
+var OUTRO_SEC=2,VIDEO_BPS=12000000,AUDIO_BPS=256000,RENDER_FPS=30;
 function slugify(t){
   return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'');
@@ -2412,22 +2412,156 @@ function prepareGraphics(ctx,snap){
     outroNext:fitLines(ctx,outroNext,[41,39,37],820,2)
   };
 }
-var blurCanvas=null,gradCache=null;
+/* --- Anti patah-patah ---
+   Penyebab lama: tiap frame menggambar ulang gradien layar penuh, blur,
+   badge, panel teks & semua kata karaoke di canvas 1080x1920, sambil
+   encoder merekam realtime — HP kewalahan, frame drop tidak beraturan.
+   Sekarang: semua elemen statis/teks dirender SEKALI jadi sprite lalu
+   tinggal ditempel (drawImage); blur latar diperbarui maks 10x/detik
+   dari canvas kecil; per frame hanya video + tempelan sprite. */
+function makeSprite(w,h){
+  var c=document.createElement('canvas');c.width=w;c.height=h;return c;
+}
+function buildStaticSprites(W,H,snap){
+  var gfx=snap.gfx,cache=snap.cache;
+  /* gradien atas+bawah + badge hari: satu sprite layar penuh */
+  var ov=makeSprite(W,H),o=ov.getContext('2d');
+  var gr=o.createLinearGradient(0,H*0.5,0,H);
+  gr.addColorStop(0,'rgba(4,10,22,0)');gr.addColorStop(0.55,'rgba(4,10,22,0.34)');
+  gr.addColorStop(1,'rgba(4,10,22,0.74)');
+  o.fillStyle=gr;o.fillRect(0,H*0.5,W,H*0.5);
+  var gt=o.createLinearGradient(0,0,0,H*0.15);
+  gt.addColorStop(0,'rgba(4,10,22,0.42)');gt.addColorStop(1,'rgba(4,10,22,0)');
+  o.fillStyle=gt;o.fillRect(0,0,W,H*0.15);
+  o.fillStyle='#1877f2';
+  roundRect(o,48,54,gfx.badgeW,66,33);o.fill();
+  o.fillStyle='#ffffff';o.textAlign='center';o.textBaseline='middle';
+  o.font='800 37px "Plus Jakarta Sans", Arial, sans-serif';
+  o.fillText(gfx.badge,48+gfx.badgeW/2,54+35);
+  cache.overlay=ov;
+
+  /* panel teks penasaran (tanpa offset animasi; offset saat menempel) */
+  var hk=gfx.penasaran,lh=hk.size*1.18;
+  var ph=hk.lines.length*lh+76+66;
+  var pc=makeSprite(W-112,ph),q=pc.getContext('2d');
+  q.fillStyle='rgba(5,13,28,0.80)';
+  roundRect(q,0,0,W-112,ph,36);q.fill();
+  q.fillStyle='#ffd60a';
+  roundRect(q,(W-112)/2-90,30,180,13,7);q.fill();
+  q.textAlign='center';q.textBaseline='middle';
+  q.font='800 '+hk.size+'px "Plus Jakarta Sans", Arial, sans-serif';
+  hk.lines.forEach(function(ln,j){q.fillText(ln,(W-112)/2,58+lh*(j+0.5));});
+  var pillY=58+hk.lines.length*lh+8;
+  q.fillStyle='#1877f2';
+  roundRect(q,(W-112)/2-392,pillY,784,54,27);q.fill();
+  q.fillStyle='#ffffff';
+  q.font='800 33px "Plus Jakarta Sans", Arial, sans-serif';
+  q.fillText('👇 JAWABANNYA DI KOMENTAR PERTAMA',(W-112)/2,pillY+29);
+  cache.penasaran={c:pc,y:H-348-ph};
+
+  /* outro: sprite layar penuh (gelap + panel) */
+  var ot=gfx.outroTitle,os=gfx.outroSub,on=gfx.outroNext;
+  var oh=64+ot.lines.length*88+26+os.lines.length*54+22+on.lines.length*52+52;
+  var oy=H-300-oh;
+  var oc=makeSprite(W,H),r=oc.getContext('2d');
+  r.fillStyle='rgba(4,10,22,0.34)';r.fillRect(0,0,W,H);
+  r.fillStyle='rgba(5,13,28,0.84)';
+  roundRect(r,56,oy,W-112,oh,38);r.fill();
+  r.fillStyle='#1877f2';
+  roundRect(r,W/2-59,oy+34,118,11,6);r.fill();
+  r.textAlign='center';r.textBaseline='middle';
+  var cy=oy+64;
+  r.fillStyle='#ffd60a';
+  r.font='800 '+ot.size+'px "Plus Jakarta Sans", Arial, sans-serif';
+  ot.lines.forEach(function(ln){r.fillText(ln,W/2,cy+44);cy+=88;});
+  cy+=26;
+  r.font='700 '+os.size+'px "Plus Jakarta Sans", Arial, sans-serif';
+  os.lines.forEach(function(ln){r.fillText(ln,W/2,cy+27);cy+=54;});
+  cy+=22;
+  r.fillStyle='rgba(255,255,255,0.86)';
+  r.font='700 '+on.size+'px "Plus Jakarta Sans", Arial, sans-serif';
+  on.lines.forEach(function(ln){r.fillText(ln,W/2,cy+26);cy+=52;});
+  cache.outro={c:oc};
+}
+function karaokeSprite(W,H,snap,phraseIdx,phrase,elapsed){
+  var cache=snap.cache;
+  var past=0,active=-1,idx=0;
+  phrase.lines.forEach(function(ln){ln.forEach(function(wd){
+    if(elapsed>=wd.start&&elapsed<wd.end+0.06)active=idx;
+    if(elapsed>=wd.end)past++;
+    idx++;
+  });});
+  var key=phraseIdx+':'+past+':'+active;
+  if(cache.karaKey===key)return cache.kara;
+  var klh=74,kh=phrase.lines.length*klh+42;
+  var kw=Math.max.apply(null,phrase.widths)+76;
+  var c=makeSprite(Math.ceil(kw),kh),q=c.getContext('2d');
+  q.fillStyle='rgba(5,13,28,0.74)';
+  roundRect(q,0,0,kw,kh,32);q.fill();
+  q.font='800 56px "Plus Jakarta Sans", Arial, sans-serif';
+  q.textAlign='left';q.textBaseline='middle';
+  phrase.lines.forEach(function(ln,j){
+    var x=(kw-phrase.widths[j])/2,y=21+klh*(j+0.5);
+    ln.forEach(function(wd){
+      var isActive=elapsed>=wd.start&&elapsed<wd.end+0.06;
+      if(isActive){
+        q.fillStyle='#ffd60a';
+        roundRect(q,x-13,y-36,wd.width+26,72,18);q.fill();
+        q.fillStyle='#10203a';
+      }else q.fillStyle=elapsed>=wd.end?'rgba(255,255,255,0.78)':'#ffffff';
+      q.fillText(wd.w,x,y+2);
+      x+=wd.width+phrase.spaceW;
+    });
+  });
+  cache.karaKey=key;
+  cache.kara={c:c,x:(W-kw)/2,y:H-330-kh};
+  return cache.kara;
+}
+function layarSprite(W,snap,seg){
+  var cache=snap.cache;
+  if(cache.layarSeg===seg)return cache.layar;
+  var lay=snap.gfx.layar[seg];
+  if(!lay||seg===0){cache.layarSeg=seg;cache.layar=null;return null;}
+  var llh=lay.size*1.22,lhh=lay.lines.length*llh+34;
+  var lww=Math.max.apply(null,lay.widths)+64;
+  var c=makeSprite(Math.ceil(lww),Math.ceil(lhh)),q=c.getContext('2d');
+  q.fillStyle='rgba(5,13,28,0.56)';
+  roundRect(q,0,0,lww,lhh,26);q.fill();
+  q.fillStyle='#ffffff';q.textAlign='center';q.textBaseline='middle';
+  q.font='800 '+lay.size+'px "Plus Jakarta Sans", Arial, sans-serif';
+  lay.lines.forEach(function(ln,j){q.fillText(ln,lww/2,17+llh*(j+0.5));});
+  cache.layarSeg=seg;
+  cache.layar={c:c,x:(W-lww)/2,h:lhh};
+  return cache.layar;
+}
 function drawFrame(ctx,vid,W,H,elapsed,total,snap){
   if(!snap.gfx)prepareGraphics(ctx,snap);
-  var gfx=snap.gfx,voiceDur=snap.voiceDur||total;
+  if(!snap.cache){
+    snap.cache={karaKey:'',layarSeg:-1,phraseIdx:0,blurAt:-1,blurVidT:-1};
+    buildStaticSprites(W,H,snap);
+  }
+  var gfx=snap.gfx,cache=snap.cache,voiceDur=snap.voiceDur||total;
   ctx.fillStyle='#0b1220';ctx.fillRect(0,0,W,H);
   var vw=vid.videoWidth||W,vh=vid.videoHeight||H;
   if(vid.readyState>=2){
     if(vw/vh>0.78){
-      /* landscape/square: latar blur murah dari canvas kecil + video utuh */
-      if(!blurCanvas){blurCanvas=document.createElement('canvas');blurCanvas.width=54;blurCanvas.height=96;}
-      var bctx=blurCanvas.getContext('2d');
-      var bs=Math.max(54/vw,96/vh);
-      bctx.drawImage(vid,(54-vw*bs)/2,(96-vh*bs)/2,vw*bs,vh*bs);
-      ctx.imageSmoothingEnabled=true;
-      ctx.drawImage(blurCanvas,0,0,W,H);
-      ctx.fillStyle='rgba(4,10,22,0.38)';ctx.fillRect(0,0,W,H);
+      /* landscape/square: latar blur di-cache, diperbarui maks 10x/detik
+         (blur tidak perlu 30fps) dari canvas mungil 36x64 -> 270x480 */
+      if(!cache.blurSmall){
+        cache.blurSmall=makeSprite(36,64);
+        cache.blurBg=makeSprite(270,480);
+      }
+      if(elapsed-cache.blurAt>=0.1&&Math.abs(vid.currentTime-cache.blurVidT)>0.001){
+        cache.blurAt=elapsed;cache.blurVidT=vid.currentTime;
+        var bctx=cache.blurSmall.getContext('2d');
+        var bs=Math.max(36/vw,64/vh);
+        bctx.drawImage(vid,(36-vw*bs)/2,(64-vh*bs)/2,vw*bs,vh*bs);
+        var bgx=cache.blurBg.getContext('2d');
+        bgx.imageSmoothingEnabled=true;
+        bgx.drawImage(cache.blurSmall,0,0,270,480);
+        bgx.fillStyle='rgba(4,10,22,0.38)';bgx.fillRect(0,0,270,480);
+      }
+      ctx.drawImage(cache.blurBg,0,0,W,H);
       var fs=W/vw,fh=vh*fs;
       ctx.drawImage(vid,0,(H-fh)/2,W,fh);
     }else{
@@ -2435,123 +2569,42 @@ function drawFrame(ctx,vid,W,H,elapsed,total,snap){
       ctx.drawImage(vid,(W-vw*sc)/2,(H-vh*sc)/2,vw*sc,vh*sc);
     }
   }
-  if(!gradCache){
-    var gr=ctx.createLinearGradient(0,H*0.5,0,H);
-    gr.addColorStop(0,'rgba(4,10,22,0)');gr.addColorStop(0.55,'rgba(4,10,22,0.34)');
-    gr.addColorStop(1,'rgba(4,10,22,0.74)');
-    var gt=ctx.createLinearGradient(0,0,0,H*0.15);
-    gt.addColorStop(0,'rgba(4,10,22,0.42)');gt.addColorStop(1,'rgba(4,10,22,0)');
-    gradCache={b:gr,t:gt};
-  }
-  ctx.fillStyle=gradCache.b;ctx.fillRect(0,H*0.5,W,H*0.5);
-  ctx.fillStyle=gradCache.t;ctx.fillRect(0,0,W,H*0.15);
+  ctx.drawImage(cache.overlay,0,0);
 
-  /* badge hari */
-  ctx.fillStyle='#1877f2';
-  roundRect(ctx,48,54,gfx.badgeW,66,33);ctx.fill();
-  ctx.fillStyle='#ffffff';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.font='800 37px "Plus Jakarta Sans", Arial, sans-serif';
-  ctx.fillText(gfx.badge,48+gfx.badgeW/2,54+35);
-
-  var i,alpha;
+  var alpha;
   if(elapsed<3.2){
-    /* TEKS PENASARAN besar 3 detik pertama, di sepertiga bawah — wajah bebas */
     alpha=Math.min(elapsed/0.25,1);
     if(elapsed>2.85)alpha=Math.max(0,1-(elapsed-2.85)/0.35);
-    var hk=gfx.penasaran,lh=hk.size*1.18;
-    var ph=hk.lines.length*lh+76+66,py=H-348-ph+(1-alpha)*26;
     ctx.globalAlpha=alpha;
-    ctx.fillStyle='rgba(5,13,28,0.80)';
-    roundRect(ctx,56,py,W-112,ph,36);ctx.fill();
-    ctx.fillStyle='#ffd60a';
-    roundRect(ctx,W/2-90,py+30,180,13,7);ctx.fill();
-    ctx.fillStyle='#ffd60a';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.font='800 '+hk.size+'px "Plus Jakarta Sans", Arial, sans-serif';
-    hk.lines.forEach(function(ln,j){ctx.fillText(ln,W/2,py+58+lh*(j+0.5));});
-    /* label ajakan cek komentar di bawah teks penasaran */
-    var pillY=py+58+hk.lines.length*lh+8;
-    ctx.fillStyle='#1877f2';
-    roundRect(ctx,W/2-392,pillY,784,54,27);ctx.fill();
-    ctx.fillStyle='#ffffff';
-    ctx.font='800 33px "Plus Jakarta Sans", Arial, sans-serif';
-    ctx.fillText('👇 JAWABANNYA DI KOMENTAR PERTAMA',W/2,pillY+29);
+    ctx.drawImage(cache.penasaran.c,56,cache.penasaran.y+(1-alpha)*26);
     ctx.globalAlpha=1;
   }else if(elapsed<voiceDur){
     alpha=Math.min((elapsed-3.2)/0.3+1,1);
-    /* subtitle karaoke per kata */
-    var phrase=null;
-    for(i=0;i<gfx.phrases.length;i++){
+    /* cari frasa karaoke dari posisi terakhir (waktu selalu maju) */
+    var phrase=null,phraseIdx=-1,i=cache.phraseIdx;
+    if(i>=gfx.phrases.length||(gfx.phrases[i]&&elapsed<gfx.phrases[i].start-0.5))i=0;
+    for(;i<gfx.phrases.length;i++){
       var phr=gfx.phrases[i];
-      if(elapsed>=phr.start-0.06&&elapsed<=phr.end){phrase=phr;break;}
-      if(phr.start>elapsed){if(phr.start-elapsed<0.35)phrase=phr;break;}
+      if(elapsed>=phr.start-0.06&&elapsed<=phr.end){phrase=phr;phraseIdx=i;break;}
+      if(phr.start>elapsed){if(phr.start-elapsed<0.35){phrase=phr;phraseIdx=i;}break;}
     }
+    cache.phraseIdx=Math.max(0,phraseIdx);
     var karaTop=H-348;
+    ctx.globalAlpha=alpha;
     if(phrase){
-      var klh=74,kh=phrase.lines.length*klh+42;
-      var kw=Math.max.apply(null,phrase.widths)+76;
-      var kx=(W-kw)/2,ky=H-330-kh;
-      karaTop=ky;
-      ctx.globalAlpha=alpha;
-      ctx.fillStyle='rgba(5,13,28,0.74)';
-      roundRect(ctx,kx,ky,kw,kh,32);ctx.fill();
-      ctx.font='800 56px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.textAlign='left';ctx.textBaseline='middle';
-      phrase.lines.forEach(function(ln,j){
-        var x=(W-phrase.widths[j])/2,y=ky+21+klh*(j+0.5);
-        ln.forEach(function(wd){
-          var active=elapsed>=wd.start&&elapsed<wd.end+0.06;
-          if(active){
-            ctx.fillStyle='#ffd60a';
-            roundRect(ctx,x-13,y-36,wd.width+26,72,18);ctx.fill();
-            ctx.fillStyle='#10203a';
-          }else ctx.fillStyle=elapsed>=wd.end?'rgba(255,255,255,0.78)':'#ffffff';
-          ctx.fillText(wd.w,x,y+2);
-          x+=wd.width+phrase.spaceW;
-        });
-      });
-      ctx.globalAlpha=1;
+      var ks=karaokeSprite(W,H,snap,phraseIdx,phrase,elapsed);
+      karaTop=ks.y;
+      ctx.drawImage(ks.c,ks.x,ks.y);
     }
-    /* teks layar bersih: chip kecil di atas subtitle, tidak menutupi wajah */
     var seg=Math.min(snap.layar.length-1,Math.floor(elapsed/Math.max(voiceDur,0.1)*snap.layar.length));
-    var lay=gfx.layar[seg];
-    if(lay&&seg>0){
-      var llh=lay.size*1.22,lhh=lay.lines.length*llh+34;
-      var lww=Math.max.apply(null,lay.widths)+64;
-      var lxx=(W-lww)/2,lyy=karaTop-22-lhh;
-      ctx.globalAlpha=alpha;
-      ctx.fillStyle='rgba(5,13,28,0.56)';
-      roundRect(ctx,lxx,lyy,lww,lhh,26);ctx.fill();
-      ctx.fillStyle='#ffffff';ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.font='800 '+lay.size+'px "Plus Jakarta Sans", Arial, sans-serif';
-      lay.lines.forEach(function(ln,j){ctx.fillText(ln,W/2,lyy+17+llh*(j+0.5));});
-      ctx.globalAlpha=1;
-    }
+    var ls=layarSprite(W,snap,seg);
+    if(ls)ctx.drawImage(ls.c,ls.x,karaTop-22-ls.h);
+    ctx.globalAlpha=1;
   }else{
-    /* outro 2 detik: CEK KOMENTAR PERTAMA besar + diskusi + besok bahas apa */
     var oe=elapsed-voiceDur;
     alpha=Math.min(oe/0.35,1);
     ctx.globalAlpha=alpha;
-    ctx.fillStyle='rgba(4,10,22,0.34)';ctx.fillRect(0,0,W,H);
-    var ot=gfx.outroTitle,os=gfx.outroSub,on=gfx.outroNext;
-    var oh=64+ot.lines.length*88+26+os.lines.length*54+22+on.lines.length*52+52;
-    var oy=H-300-oh+(1-alpha)*30;
-    ctx.fillStyle='rgba(5,13,28,0.84)';
-    roundRect(ctx,56,oy,W-112,oh,38);ctx.fill();
-    ctx.fillStyle='#1877f2';
-    roundRect(ctx,W/2-59,oy+34,118,11,6);ctx.fill();
-    ctx.textAlign='center';ctx.textBaseline='middle';
-    var cy=oy+64;
-    ctx.fillStyle='#ffd60a';
-    ctx.font='800 '+ot.size+'px "Plus Jakarta Sans", Arial, sans-serif';
-    ot.lines.forEach(function(ln){ctx.fillText(ln,W/2,cy+44);cy+=88;});
-    cy+=26;
-    ctx.fillStyle='#ffd60a';
-    ctx.font='700 '+os.size+'px "Plus Jakarta Sans", Arial, sans-serif';
-    os.lines.forEach(function(ln){ctx.fillText(ln,W/2,cy+27);cy+=54;});
-    cy+=22;
-    ctx.fillStyle='rgba(255,255,255,0.86)';
-    ctx.font='700 '+on.size+'px "Plus Jakarta Sans", Arial, sans-serif';
-    on.lines.forEach(function(ln){ctx.fillText(ln,W/2,cy+26);cy+=52;});
+    ctx.drawImage(cache.outro.c,0,(1-alpha)*30);
     ctx.globalAlpha=1;
   }
 
@@ -2670,15 +2723,28 @@ $('btnRender').onclick=function(){
     var dur=prep.dur,total=prep.total;
     var rate=recDur?recDur/total:1;
     rate=Math.max(0.25,Math.min(10,rate));
-    vid.playbackRate=rate;vid.loop=true;vid.currentTime=0;
+    vid.playbackRate=rate;vid.loop=true;
+    /* jangan seek (currentTime=0) sesaat sebelum play: decoder stall
+       dan frame awal patah. Elemen video ini baru, posisinya sudah 0.
+       Pause preview lain agar tidak rebutan decoder. */
+    try{$('rvPreview').pause();}catch(e){}
+    try{$('rvResultVideo').pause();}catch(e){}
 
     var W=1080,H=1920,canvas=document.createElement('canvas');
     canvas.width=W;canvas.height=H;
-    var ctx=canvas.getContext('2d',{alpha:false});
+    var ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='low';
     prepareGraphics(ctx,snap);
     drawFrame(ctx,vid,W,H,0,total,snap);
 
-    var stream=canvas.captureStream(RENDER_FPS);
+    /* Frame pacing manual: captureStream(0) + requestFrame() tiap frame
+       yang benar-benar selesai digambar pada grid tepat 30fps.
+       captureStream(30) menyampling canvas dengan jamnya sendiri,
+       sehingga frame dobel/drop tidak beraturan = patah-patah. */
+    var stream=canvas.captureStream(0);
+    var vTrack=stream.getVideoTracks()[0];
+    var manualFrames=!!(vTrack&&typeof vTrack.requestFrame==='function');
+    if(!manualFrames){stream=canvas.captureStream(RENDER_FPS);vTrack=stream.getVideoTracks()[0];}
     var dest=actx.createMediaStreamDestination();
     var comp=actx.createDynamicsCompressor();
     comp.threshold.value=-16;comp.knee.value=18;comp.ratio.value=5;
@@ -2710,11 +2776,27 @@ $('btnRender').onclick=function(){
 
     var speedTxt=rate>1.03?('video dipercepat '+fmtSec(rate)+'×')
       :(rate<0.97?('video diperlambat '+fmtSec(rate)+'×'):'kecepatan video normal');
+    var wakeLock=null;
+    if(navigator.wakeLock&&navigator.wakeLock.request){
+      navigator.wakeLock.request('screen').then(function(wl){wakeLock=wl;}).catch(function(){});
+    }
     return actx.resume().then(function(){
+      /* panaskan decoder: play dulu, tunggu frame pertama benar-benar
+         tampil, baru recorder + voice jalan — awal video tidak membeku */
       return vid.play().catch(function(){});
     }).then(function(){
-      var t0=actx.currentTime+0.08;
-      recorder.start(250);
+      return new Promise(function(res){
+        var done=false;
+        function fin(){if(!done){done=true;res();}}
+        if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback(fin);
+        else if(vid.readyState>=3)fin();
+        else vid.addEventListener('playing',fin,{once:true});
+        setTimeout(fin,600);
+      });
+    }).then(function(){
+      var vidOffset=vid.currentTime||0;
+      var t0=actx.currentTime+0.06;
+      recorder.start(1000);
       voiceSrc.start(t0);
       if(bsSrc){
         bsSrc.start(t0);
@@ -2723,18 +2805,47 @@ $('btnRender').onclick=function(){
           liveBsGain.gain.linearRampToValueAtTime(0.0001,t0+total-0.05);
         }
       }
-      setRenderProgress(10,'Render profesional berjalan — '+speedTxt+', karaoke sinkron voice, 30fps…');
+      drawFrame(ctx,vid,W,H,0,total,snap);
+      if(manualFrames)vTrack.requestFrame();
+      setRenderProgress(10,'Render berjalan mulus 30fps — '+speedTxt+', karaoke sinkron voice. Jangan pindah tab / kunci layar sampai selesai…');
       return new Promise(function(resolve){
-        var lastDrawAt=0,frameMs=1000/RENDER_FPS;
+        var frameDur=1/RENDER_FPS,nextFrameAt=frameDur,lastDrawAt=performance.now();
+        var lastPct=-1,lastDriftCheck=0,curRate=rate;
+        function finish(how){
+          if(wakeLock){try{wakeLock.release();}catch(e){}wakeLock=null;}
+          resolve(how);
+        }
         function tick(){
           var el=actx.currentTime-t0;
-          if(renderCancel){resolve('cancel');return;}
-          if(el>=total+0.2){resolve('done');return;}
-          var now=performance.now();
-          if(now-lastDrawAt>=frameMs-1){
-            lastDrawAt=now;
+          if(renderCancel){finish('cancel');return;}
+          if(el>=total+0.2){finish('done');return;}
+          if(el>=nextFrameAt){
+            /* gambar tepat pada grid 30fps; kalau sempat tertinggal,
+               lompat ke slot berikutnya — jangan burst menggambar
+               frame susulan yang membuat encoder tersedak */
             drawFrame(ctx,vid,W,H,Math.max(el,0),total,snap);
-            setRenderProgress(10+Math.max(el,0)/total*86);
+            if(manualFrames)vTrack.requestFrame();
+            lastDrawAt=performance.now();
+            nextFrameAt=(Math.floor(el/frameDur)+1)*frameDur;
+            var pct=Math.round(10+Math.max(el,0)/total*86);
+            if(pct!==lastPct){lastPct=pct;setRenderProgress(pct);}
+            /* sinkron video<->voice tanpa seek: geser playbackRate
+               sedikit saja; seek hanya kalau meleset jauh (>1,2 dtk) */
+            if(el-lastDriftCheck>=0.5&&recDur>0){
+              lastDriftCheck=el;
+              var expected=(vidOffset+el*rate)%recDur;
+              var diff=expected-vid.currentTime;
+              if(diff>recDur/2)diff-=recDur;
+              if(diff<-recDur/2)diff+=recDur;
+              if(Math.abs(diff)>1.2){
+                try{vid.currentTime=expected;}catch(e){}
+                if(curRate!==rate){curRate=rate;vid.playbackRate=rate;}
+              }else{
+                var adj=Math.abs(diff)>0.12
+                  ? rate*(1+Math.max(-0.08,Math.min(0.08,diff*0.5))) : rate;
+                if(Math.abs(adj-curRate)>0.005){curRate=adj;vid.playbackRate=adj;}
+              }
+            }
           }
           rafId=requestAnimationFrame(tick);
         }
@@ -2742,10 +2853,11 @@ $('btnRender').onclick=function(){
         /* penjaga: render tetap selesai walau tab tidak fokus / rAF melambat */
         ivId=setInterval(function(){
           var el=actx.currentTime-t0;
-          if(renderCancel||el>=total+0.2){clearInterval(ivId);cancelAnimationFrame(rafId);resolve(renderCancel?'cancel':'done');}
+          if(renderCancel||el>=total+0.2){clearInterval(ivId);cancelAnimationFrame(rafId);finish(renderCancel?'cancel':'done');}
           else if(performance.now()-lastDrawAt>450){
             lastDrawAt=performance.now();
             drawFrame(ctx,vid,W,H,Math.max(el,0),total,snap);
+            if(manualFrames)vTrack.requestFrame();
             setRenderProgress(10+Math.max(el,0)/total*86);
           }
         },400);
@@ -2776,7 +2888,7 @@ $('btnRender').onclick=function(){
     dl.download=fileName;
     dl.textContent='Download Video ('+fmtMB(out.blob.size)+')';
     $('rvSpecChips').innerHTML='<span><b>1080×1920</b> HD</span><span><b>30fps</b></span>'+
-      '<span><b>16 Mbps</b></span><span>'+fmtSec(out.dur)+' detik</span>'+
+      '<span><b>12 Mbps</b></span><span>'+fmtSec(out.dur)+' detik</span>'+
       '<span><b>'+fmtMB(out.blob.size)+'</b></span><span>.'+ext+'</span>';
     $('rvResultInfo').innerHTML='Hari '+snap.day+'/30 • voice '+snap.voice+' '+fmtSec(out.voiceDur)+
       ' detik + outro 2 detik • subtitle karaoke per kata'+
