@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>FB Pro Challenge 30 Hari — Jaga Akun yang Sudah Monet</title>
-<meta name="description" content="Tools Challenge 30 Hari FB Pro untuk akun yang sudah monetisasi: naskah pendek 13–18 detik (di atas 10, di bawah 20 detik, sekitar 35–45 kata) dengan teks penasaran besar tampil 3 detik pertama di video dan siap copy di tools, pembuka yang bikin penasaran tiap hari, yang jawabannya ada di komentar pertama, penutup naskah dan outro render mengajak cek komentar pertama plus diskusi singkat, kalender progres mingguan untuk gas konsisten 30 hari, Voice Pria POV Vlog Google AI gratis Gemini TTS tempo lebih cepat dan hidup pakai API key sendiri tanpa billing, render HD 1080x1920 dengan backsound, caption, komentar isi lengkap, dan checklist hari 1-30. Voice Siap Pakai lama membaca naskah versi sebelumnya yang lebih panjang; untuk naskah pendek baru pakai Voice Pria POV Vlog Gemini atau Import Voice.">
+<meta name="description" content="Tools Challenge 30 Hari FB Pro untuk akun yang sudah monetisasi: naskah pendek 13–18 detik (di atas 10, di bawah 20 detik, sekitar 35–45 kata) dengan teks penasaran besar tampil 3 detik pertama di video dan siap copy di tools, pembuka yang bikin penasaran tiap hari, yang jawabannya ada di komentar pertama, penutup naskah dan outro render mengajak cek komentar pertama plus diskusi singkat, kalender progres mingguan untuk gas konsisten 30 hari, Voice Pria POV Vlog Google AI gratis Gemini TTS tempo lebih cepat dan hidup pakai API key sendiri tanpa billing, render HD 1080x1920 dengan backsound, caption, komentar isi lengkap, dan checklist hari 1-30. Voice Siap Pakai lama membaca naskah versi sebelumnya yang lebih panjang; untuk naskah pendek baru pakai Voice Pria POV Vlog Gemini atau Import Voice. Progres hari selesai tersimpan per perangkat dan bisa dipindah antar HP/PC tanpa akun lewat Salin Kode Progres, Tempel Kode Progres, atau link progres terbaru yang selalu ter-update tiap hari selesai ditandai; membuka link di perangkat lain memulihkan dan menggabungkan progres tanpa menghapus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -94,6 +94,22 @@ textarea:focus{outline:2px solid #bcd8fb;border-color:var(--blue)}
 .weekChips span.full b{color:var(--green)}
 .progressActions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:11px}
 .progressActions .btn{flex:1;min-width:220px;padding:12px 10px}
+.transferBox{margin-top:12px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:13px}
+.transferBox>b{font-size:14.5px}
+.transferBox p{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--mut)}
+.transferBox p b{color:var(--ink)}
+.transferBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.transferBtns .btn{flex:1;min-width:180px;padding:12px 10px}
+.transferBox label{display:block;margin-top:11px;font-size:12.5px;font-weight:800;color:var(--mut)}
+.transferBox input{width:100%;margin-top:5px;font:inherit;font-size:14px;color:var(--ink);background:#fff;
+  border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;min-height:44px}
+.transferBox input:focus{outline:2px solid #bcd8fb;border-color:var(--blue)}
+#progressCodeOut{font-weight:700;letter-spacing:.02em}
+.transferPaste{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.transferPaste input{flex:1 1 190px;min-width:0;margin-top:0}
+.transferPaste .btn{flex:1 1 170px;padding:12px 10px}
+#progressTransferStatus{font-weight:700;color:var(--green)}
+#progressTransferStatus.err{color:#b42318}
 #streakText{font-weight:700;color:var(--ink)}
 .calList .calMain{flex:1;min-width:0}
 .calList .calMain small{display:block;font-size:11.5px;font-weight:700;color:var(--mut);margin-top:2px;line-height:1.45}
@@ -249,7 +265,24 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
     <div class="progressActions">
       <button class="btn green" id="btnNextUndone" type="button">Lanjut Hari Berikutnya yang Belum Selesai →</button>
     </div>
-    <p class="saveNote" style="margin-top:9px">Target profesional: 1 video orisinal per hari, gas konsisten 30 hari. Tanda selesai tersimpan di browser ini. <button class="linkBtn danger" id="btnResetProgress" type="button">Reset progres</button></p>
+    <p class="saveNote" style="margin-top:9px">Target profesional: 1 video orisinal per hari, gas konsisten 30 hari. Tanda selesai tersimpan <b>per perangkat/browser ini saja</b> — tidak otomatis ikut kalau dibuka di HP. Pakai kotak di bawah untuk memindahkannya. <button class="linkBtn danger" id="btnResetProgress" type="button">Reset progres</button></p>
+    <div class="transferBox" aria-label="Pindah progres antar perangkat">
+      <b>Pindah progres ke HP / perangkat lain</b>
+      <p><b>Cara termudah:</b> di perangkat yang progresnya sudah ada, tekan <b>Salin Link Progres untuk HP</b>, kirim link itu ke HP (misalnya lewat WhatsApp ke diri sendiri), lalu <b>buka linknya di HP</b> — hari yang selesai langsung pulih dan tersimpan di HP. <b>Cara kode:</b> tekan <b>Salin Kode Progres</b>, lalu di perangkat tujuan tempel kodenya di kolom bawah dan tekan <b>Tempel Kode Progres</b>. Progres dari kode/link <b>digabung</b> dengan yang sudah ada di perangkat tujuan, tidak menghapus apa pun.</p>
+      <p><b>Untuk sinkron tiap hari:</b> kode dan link di sini <b>selalu ter-update otomatis setiap ada hari yang ditandai selesai</b> — jadi tiap selesai satu hari, tekan <b>Salin Link Progres</b> lagi dan buka <b>link terbaru</b> itu di perangkat lain. Link lama hanya berisi progres sampai hari link itu disalin. Jujur saja: sinkron otomatis penuh (tanpa salin link) butuh akun/server, dan tools ini sengaja tanpa akun — cara link terbaru ini yang paling mudah tanpa akun, dan progres kedua perangkat selalu digabung, tidak saling menghapus.</p>
+      <div class="transferBtns">
+        <button class="btn ghostBlue" id="btnCopyProgressCode" type="button">Salin Kode Progres</button>
+        <button class="btn primary" id="btnCopyProgressLink" type="button">Salin Link Progres untuk HP</button>
+      </div>
+      <label for="progressCodeOut">Kode progres perangkat ini</label>
+      <input id="progressCodeOut" type="text" readonly autocomplete="off" spellcheck="false">
+      <label for="progressCodeIn">Punya kode/link dari perangkat lain? Tempel di sini</label>
+      <div class="transferPaste">
+        <input id="progressCodeIn" type="text" placeholder="Tempel kode FBPRO30:… atau link progres" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="btn green" id="btnPasteProgress" type="button">Tempel Kode Progres</button>
+      </div>
+      <p id="progressTransferStatus" role="status" aria-live="polite"></p>
+    </div>
     <div class="dayGrid" id="dayGrid" role="group" aria-label="Hari 1 sampai 30"></div>
     <details class="cal">
       <summary>Lihat kalender 30 hari — judul + teks penasaran tiap hari</summary>
@@ -1028,6 +1061,7 @@ function renderGrid(){
   $('progressText').textContent=n+' dari 30 hari selesai'+(n===30?' — challenge tuntas, selamat!':'');
   $('progressFill').style.width=(n/30*100)+'%';
   $('progressBar').setAttribute('aria-valuenow',String(n));
+  updateProgressCodeUI();
 }
 function renderChecklist(){
   var state=checks[day]||{},idx=0,html='',total=0,doneCount=0;
@@ -1138,6 +1172,121 @@ $('btnResetProgress').onclick=function(){
   }
   clearTimeout(resetTimer);resetArmed=false;this.textContent='Reset progres';
   doneSet={};saveDone();renderDay();toast('Progres direset. Mulai lagi dari hari pilihanmu.');
+};
+
+/* ---------- Pindah progres antar perangkat (kode + link, tanpa akun) ----------
+   Progres tersimpan per browser/perangkat. Kode & link dibuat ulang dari
+   doneSet setiap render, jadi selalu ter-update tiap hari selesai ditandai:
+   salin link TERBARU, buka di perangkat lain, progres digabung (union),
+   tidak pernah menghapus yang sudah ada di perangkat tujuan.
+   Format kode: FBPRO30:1,2,3.42  (angka terakhir = cek salin, 2 digit)
+   Link memakai domain publik tools ini agar bisa dibuka di HP. */
+function progressDays(){
+  return Object.keys(doneSet).map(Number).filter(function(d){return d>=1&&d<=30;})
+    .sort(function(a,b){return a-b;});
+}
+function progressChecksum(days){
+  var x=days.length*17;
+  days.forEach(function(d){x+=d*d*3+d*11;});
+  x=x%97;return (x<10?'0':'')+x;
+}
+function progressCode(){
+  var days=progressDays();
+  return 'FBPRO30:'+(days.length?days.join(','):'-')+'.'+progressChecksum(days);
+}
+function progressLink(){
+  return 'https://fbpro.candil.eu.org/#progres='+encodeURIComponent(progressCode());
+}
+function updateProgressCodeUI(){
+  var out=$('progressCodeOut');
+  if(out)out.value=progressCode();
+}
+function transferStatus(msg,isErr){
+  var el=$('progressTransferStatus');
+  if(el){el.textContent=msg;el.classList.toggle('err',!!isErr);}
+}
+function parseProgressCode(text){
+  if(text==null)return null;
+  var s=String(text).trim();
+  if(!s)return null;
+  var lm=s.match(/progres=([^&#\s]+)/i);
+  if(lm){try{s=decodeURIComponent(lm[1]);}catch(e){s=lm[1];}}
+  var m=s.match(/FBPRO30:(-|[0-9]+(?:\s*,\s*[0-9]+)*)(?:\.(\d{2}))?/i);
+  if(!m)return null;
+  var days=[];
+  if(m[1]!=='-'){
+    m[1].split(',').forEach(function(p){
+      var d=parseInt(p,10);
+      if(d>=1&&d<=30&&days.indexOf(d)<0)days.push(d);
+    });
+    days.sort(function(a,b){return a-b;});
+  }
+  if(m[2]!=null&&m[2]!==progressChecksum(days))return null;
+  return days;
+}
+function applyProgressCode(text){
+  var days=parseProgressCode(text);
+  if(!days){
+    transferStatus('Kode/link tidak terbaca atau salinannya tidak lengkap. Salin ulang kode/link terbaru dari perangkat asal, lalu tempel lagi di sini.',true);
+    toast('Kode progres tidak terbaca — salin ulang yang terbaru.');
+    return false;
+  }
+  if(!days.length){
+    transferStatus('Kode terbaca, tapi belum ada hari selesai di dalamnya — tidak ada perubahan. Tandai dulu hari yang selesai di perangkat asal, lalu salin link terbarunya.',true);
+    toast('Belum ada hari selesai di kode itu.');
+    return false;
+  }
+  var added=0;
+  days.forEach(function(d){if(!doneSet[d]){doneSet[d]=true;added++;}});
+  saveDone();
+  var total=progressDays().length;
+  var next=0;for(var d2=1;d2<=30;d2++)if(!doneSet[d2]){next=d2;break;}
+  if(next){day=next;saveDay();}
+  var msg='Progres dipulihkan & digabung: '+days.length+' hari selesai dari kode/link ('+
+    (added?added+' baru ditambahkan di perangkat ini':'sudah ada semua di perangkat ini')+
+    '). Total sekarang '+total+' dari 30 hari selesai'+
+    (next?'. Lanjut Hari '+next+': '+DAYS[next-1].t+'.':'. Challenge 30 hari tuntas!');
+  $('progressCodeIn').value='';
+  renderDay();
+  transferStatus(msg,false);
+  toast('Progres pulih: '+total+' dari 30 hari selesai.');
+  return true;
+}
+function copyProgress(kind){
+  var n=progressDays().length;
+  if(!n){
+    transferStatus('Belum ada hari selesai di perangkat ini. Tandai dulu harinya selesai (tombol “Hari Ini Selesai”), setelah itu salin link/kode terbarunya.',true);
+    toast('Belum ada hari selesai untuk dipindah.');
+    return;
+  }
+  if(kind==='link'){
+    copyText(progressLink(),'Link progres terbaru ter-copy ('+n+' hari selesai). Kirim & buka di HP.');
+    transferStatus('Link progres terbaru ter-copy: '+n+' hari selesai. Kirim link itu ke HP/perangkat lain lalu buka di sana — progres langsung pulih & digabung. Besok setelah hari berikutnya selesai, salin link terbaru lagi.',false);
+  }else{
+    copyText(progressCode(),'Kode progres ter-copy ('+n+' hari selesai). Tempel di perangkat lain.');
+    transferStatus('Kode progres ter-copy: '+n+' hari selesai. Di perangkat tujuan, tempel kode itu di kolom bawah lalu tekan “Tempel Kode Progres”.',false);
+  }
+}
+$('btnCopyProgressCode').onclick=function(){copyProgress('code');};
+$('btnCopyProgressLink').onclick=function(){copyProgress('link');};
+$('btnPasteProgress').onclick=function(){
+  var input=$('progressCodeIn'),val=input.value.trim();
+  if(val){applyProgressCode(val);return;}
+  if(navigator.clipboard&&navigator.clipboard.readText){
+    navigator.clipboard.readText().then(function(t){
+      if(t&&t.trim()){input.value=t.trim();applyProgressCode(t);}
+      else{
+        transferStatus('Clipboard kosong. Salin dulu kode/link progres dari perangkat asal, tempel di kolom ini, lalu tekan tombolnya lagi.',true);
+        input.focus();
+      }
+    },function(){
+      transferStatus('Browser tidak mengizinkan tempel otomatis. Tekan lama kolom di atas → Tempel, lalu tekan “Tempel Kode Progres” lagi.',true);
+      input.focus();
+    });
+  }else{
+    transferStatus('Tempel kode/link progres di kolom di atas dulu, lalu tekan “Tempel Kode Progres” lagi.',true);
+    input.focus();
+  }
 };
 [['fPenasaran','penasaran'],['fPembuka','pembuka'],['fVo','vo'],['fCaption','caption'],['fKomentar','komentar']].forEach(function(cfg){
   $(cfg[0]).addEventListener('input',function(){
@@ -2930,7 +3079,23 @@ $('btnRender').onclick=function(){
 };
 updateRenderInfo();
 
+/* Link progres dibuka di perangkat lain: #progres=FBPRO30:... (atau ?progres=)
+   -> pulihkan & gabung (union), lalu bersihkan kode dari alamat agar tidak
+   ter-apply ulang / ikut terkirim tanpa sengaja. */
+var incomingProgress='';
+try{
+  var pm=(window.location.hash+'&'+window.location.search).match(/progres=([^&#]+)/i);
+  if(pm){
+    try{incomingProgress=decodeURIComponent(pm[1]);}catch(e){incomingProgress=pm[1];}
+    try{window.history.replaceState(null,'',window.location.pathname);}catch(e){}
+  }
+}catch(e){}
+
 renderDay();
+if(incomingProgress){
+  applyProgressCode(incomingProgress);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 window.addEventListener('resize',function(){
   ['fPembuka','fVo','fCaption','fKomentar'].forEach(function(id){autoSize($(id));});
 });
