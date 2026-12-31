@@ -1,0 +1,1718 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>FB Pro Challenge 30 Hari — Tools Konten Harian</title>
+<meta name="description" content="Tools Challenge 30 Hari FB Pro akun pribadi: upload video rekaman, voice AI natural Bahasa Indonesia otomatis digabung, render HD 1080x1920 dengan backsound, plus hook, caption, komentar isi lengkap, dan checklist hari 1-30.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#16202e;--mut:#5d6b7d;--line:#e3e9f2;--blue:#1877f2;--blue2:#0f5fd0;
+  --blue-soft:#eef5fe;--green:#12805c;--green-soft:#e7f5ef;--amber:#b7791f;--amber-soft:#fdf6e3;
+  --bg:#ffffff;--card:#ffffff;--soft:#f6f8fb;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+button{font:inherit;cursor:pointer;min-height:38px}
+.wrap{max-width:880px;margin:0 auto;padding:16px 14px 8px}
+h1{font-size:clamp(22px,5.4vw,32px);line-height:1.18;margin:2px 0 6px;letter-spacing:-.01em}
+h1 .hl{color:var(--blue)}
+.lead{color:var(--mut);font-size:14.5px;line-height:1.55;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.progressTop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.progressTop b{font-size:15px}
+.progressTop span{color:var(--mut);font-size:13px}
+.bar{height:10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:999px;transition:width .35s ease}
+.saveNote{font-size:12.5px;color:var(--mut);margin:0}
+.linkBtn{background:none;border:0;color:var(--blue2);font-weight:700;font-size:13px;padding:6px 2px;min-height:36px}
+.linkBtn.danger{color:#b42318}
+.dayGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:12px}
+.dayBtn{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:12px;
+  font-weight:800;font-size:15px;color:var(--ink);padding:10px 0 8px;line-height:1}
+.dayBtn small{display:block;font-size:9.5px;font-weight:700;color:var(--mut);margin-top:3px;letter-spacing:.04em}
+.dayBtn.sel{border-color:var(--blue);background:var(--blue);color:#fff}
+.dayBtn.sel small{color:#cfe5fd}
+.dayBtn.done{border-color:#bfe3d2;background:var(--green-soft);color:var(--green)}
+.dayBtn.done.sel{background:var(--green);border-color:var(--green);color:#fff}
+.dayBtn.done.sel small{color:#cdeadd}
+.dayBtn .tick{position:absolute;top:3px;right:5px;font-size:10px;color:var(--green);font-weight:800}
+.dayBtn.done.sel .tick{color:#fff}
+details.cal{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
+details.cal summary{font-weight:700;font-size:14px;color:var(--blue2);cursor:pointer;padding:8px 2px;min-height:36px}
+.calList{list-style:none;margin:4px 0 0;padding:0}
+.calList li{border-top:1px solid #eef2f7}
+.calList button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;
+  padding:9px 4px;font-size:14px;color:var(--ink);min-height:40px}
+.calList .no{flex:0 0 34px;font-weight:800;color:var(--blue2)}
+.calList .st{margin-left:auto;font-size:12px;font-weight:800;color:var(--green)}
+.dayHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:.07em;color:var(--blue2);text-transform:uppercase;margin:0 0 4px}
+.dayHead h2{margin:0;font-size:clamp(20px,5vw,27px);line-height:1.22}
+.navRow{display:flex;gap:7px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;
+  padding:9px 14px;font-weight:700;font-size:14px}
+.btn:hover{border-color:#c4d4ea}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue2)}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.btn.ghostBlue{background:var(--blue-soft);border-color:#d3e5fc;color:var(--blue2)}
+.btn:disabled{opacity:.45;cursor:default}
+.hookCard{background:var(--blue-soft);border-color:#d3e5fc}
+.secHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.secHead h3{margin:0;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.secHead .meta{font-size:12.5px;color:var(--mut);font-weight:600}
+.copyBtn{flex:0 0 auto;background:var(--blue);color:#fff;border:0;border-radius:9px;
+  padding:8px 14px;font-weight:800;font-size:13.5px;min-height:38px}
+.copyBtn:active{background:var(--blue2)}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff;
+  font:inherit;font-size:15.5px;line-height:1.65;color:var(--ink);resize:none;overflow:hidden}
+textarea:focus{outline:2px solid #bcd8fb;border-color:var(--blue)}
+.hookCard textarea{font-size:18px;font-weight:700;line-height:1.45;background:#fff}
+.hint{font-size:12.5px;color:var(--mut);line-height:1.5;margin:8px 0 0}
+.voiceBox{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.voiceRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.voiceRow label{font-size:13px;font-weight:700;color:var(--mut)}
+.voiceRow select{font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:#fff;
+  border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;min-height:44px;max-width:100%}
+.voiceBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.voiceBtns .btn{flex:1;min-width:118px;padding:12px 8px}
+#voiceAudio{width:100%;margin-top:10px}
+#voiceStatus{font-weight:600}
+.layarList{list-style:none;margin:0;padding:0}
+.layarList li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #eef2f7}
+.layarList li:first-child{border-top:0;padding-top:2px}
+.timeChip{flex:0 0 64px;text-align:center;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;font-size:12px;font-weight:800;color:var(--mut);padding:5px 0;margin-top:1px}
+.layarList b{font-size:15px;line-height:1.45}
+.tags{font-size:16px;font-weight:700;color:var(--blue2);line-height:1.6;word-break:break-word}
+.checkGroup{margin-top:12px}
+.checkGroup:first-of-type{margin-top:2px}
+.checkGroup h4{margin:0 0 6px;font-size:13px;color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
+.checkItem{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;background:#fff;
+  border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:7px;
+  font-size:14.5px;line-height:1.45;color:var(--ink);min-height:44px}
+.checkItem .box{flex:0 0 21px;width:21px;height:21px;border:2px solid #c4d4ea;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;margin-top:1px}
+.checkItem.on{background:var(--green-soft);border-color:#bfe3d2;color:#3d5a4d}
+.checkItem.on .box{background:var(--green);border-color:var(--green)}
+.checkItem.on .txt{text-decoration:line-through;text-decoration-color:#9fc9b4}
+.factCard{background:var(--amber-soft);border-color:#f0e2b6}
+.factCard p{margin:0 0 7px;font-size:14px;line-height:1.6}
+.factCard p:last-child{margin-bottom:0}
+.actionRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.actionRow .btn{flex:1;min-width:140px;padding:12px 10px}
+.bottomBar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);
+  border-top:1px solid var(--line);backdrop-filter:blur(6px);z-index:20;
+  padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bottomInner{max-width:880px;margin:0 auto;display:flex;gap:9px}
+.bottomInner .btn{flex:1;padding:13px 10px;font-size:15px;border-radius:13px}
+#toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:#16202e;color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:10px 18px;
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:30;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Render video HD */
+.rvDrop{border:2px dashed #bcd8fb;background:var(--blue-soft);border-radius:14px;padding:18px 14px;text-align:center}
+.rvDrop.over{border-color:var(--blue);background:#e0eefd}
+.rvDrop b{font-size:15.5px}
+.rvDrop p{margin:5px 0 12px;color:var(--mut);font-size:13px;line-height:1.5}
+.rvPreviewWrap{display:none;gap:14px;flex-wrap:wrap;margin-top:12px}
+.rvPreviewWrap.show{display:flex}
+#rvPreview{width:150px;aspect-ratio:9/16;object-fit:cover;background:#0b1220;border-radius:12px;border:1px solid var(--line)}
+.rvInfo{flex:1;min-width:210px;font-size:13.5px;line-height:1.65;color:var(--mut)}
+.rvInfo b{color:var(--ink)}
+.rvStep{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.rvStep h4{margin:0 0 9px;font-size:14px}
+.rvStep h4 span{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;
+  background:var(--blue);color:#fff;font-size:12.5px;margin-right:7px;vertical-align:-5px}
+.rvRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rvRow select{font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:#fff;
+  border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;min-height:44px;max-width:100%;flex:1;min-width:190px}
+.volRow{display:flex;gap:10px;align-items:center;margin-top:11px;flex-wrap:wrap}
+.volRow label{flex:1 1 100%;font-size:13px;font-weight:700;color:var(--mut)}
+.volRow input[type=range]{flex:1;min-width:130px;accent-color:var(--blue);height:32px}
+.volRow output{flex:0 0 52px;text-align:right;font-weight:800;font-size:13.5px}
+#btnRender{width:100%;padding:15px 10px;font-size:16px;border-radius:13px;margin-top:4px}
+.rvProg{display:none;margin-top:13px}
+.rvProg.show{display:block}
+.rvProgTop{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700}
+.rvProgTop span:last-child{color:var(--blue2)}
+.rvBar{height:12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:7px}
+.rvBar i{display:block;height:100%;width:0;background:var(--blue);border-radius:999px;transition:width .25s ease}
+#rvResult{display:none;margin-top:14px}
+#rvResult.show{display:block}
+#rvResultVideo{width:220px;max-width:100%;aspect-ratio:9/16;object-fit:cover;background:#0b1220;border-radius:13px;border:1px solid var(--line)}
+.rvResultRow{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.mutedOn{background:#fdecec;border-color:#f3c2c2;color:#b42318}
+@media(min-width:700px){.volRow label{flex:0 0 190px}
+  .dayGrid{grid-template-columns:repeat(10,1fr)}
+  .wrap{padding:22px 18px 10px}
+  .card{padding:19px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>30 Hari Bangun Akun Pribadi <span class="hl">dari Nol</span></h1>
+  <p class="lead">Pilih hari, upload video rekamanmu, voice AI naturalnya otomatis digabung dan di-render HD vertikal siap download. Naskah pendek saja: 20–30 detik, isi lengkapnya tetap di komentar.</p>
+
+  <section class="card" aria-label="Pilih hari">
+    <div class="progressTop">
+      <b id="progressTitle">Progres challenge</b>
+      <span id="progressText">0 dari 30 hari selesai</span>
+    </div>
+    <div class="bar" role="progressbar" aria-label="Progres 30 hari" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="progressBar">
+      <i id="progressFill"></i>
+    </div>
+    <p class="saveNote">Tanda selesai tersimpan di browser ini. <button class="linkBtn danger" id="btnResetProgress" type="button">Reset progres</button></p>
+    <div class="dayGrid" id="dayGrid" role="group" aria-label="Hari 1 sampai 30"></div>
+    <details class="cal">
+      <summary>Lihat kalender 30 hari</summary>
+      <ul class="calList" id="calList"></ul>
+    </details>
+  </section>
+
+  <section class="card" aria-label="Hari terpilih">
+    <div class="dayHead">
+      <div>
+        <p class="kicker" id="dayKicker">Hari 1 dari 30</p>
+        <h2 id="dayTitle">Mulai dari Nol</h2>
+      </div>
+      <div class="navRow">
+        <button class="btn" id="btnPrev" type="button">← Kemarin</button>
+        <button class="btn" id="btnNext" type="button">Besok →</button>
+      </div>
+    </div>
+    <div class="actionRow" style="margin-top:14px">
+      <button class="btn primary" id="btnCopyAllTop" type="button">Copy Semua Paket Hari Ini</button>
+      <button class="btn ghostBlue" id="btnDownload" type="button">Download .txt</button>
+      <button class="btn" id="btnResetText" type="button">Reset Teks</button>
+    </div>
+    <p class="hint">Semua teks di bawah bisa diedit dulu sebelum di-copy. Bagian dalam tanda [kurung] isi dengan data aslimu sendiri.</p>
+  </section>
+
+  <section class="card hookCard">
+    <div class="secHead"><h3>Hook — 3 detik pertama</h3><button class="copyBtn" data-copy="hook" type="button">Copy</button></div>
+    <textarea id="fHook" rows="2" aria-label="Hook"></textarea>
+    <p class="hint">Ucapkan paling semangat, teks layar sama dengan hook ini.</p>
+  </section>
+
+  <section class="card">
+    <div class="secHead"><h3>Naskah Voice AI — 20–30 Detik</h3><span class="meta" id="voMeta"></span><button class="copyBtn" data-copy="vo" type="button">Copy</button></div>
+    <textarea id="fVo" rows="6" aria-label="Naskah voice AI"></textarea>
+    <p class="hint">Sengaja pendek, sekitar 50–70 kata. Isi lengkapnya tetap di komentar pertama, bukan di naskah. Tempo suara asli, tidak dipercepat.</p>
+    <div class="voiceBox">
+      <div class="voiceRow">
+        <label for="voiceSel">Suara AI</label>
+        <select id="voiceSel" aria-label="Pilihan suara AI">
+          <option value="id-ID-ArdiNeural">Ardi — Pria Indonesia natural</option>
+          <option value="id-ID-GadisNeural">Gadis — Wanita Indonesia natural</option>
+        </select>
+      </div>
+      <div class="voiceBtns">
+        <button class="btn primary" id="btnPlayVoice" type="button">▶ Putar Voice</button>
+        <button class="btn" id="btnStopVoice" type="button" disabled>■ Stop</button>
+        <button class="btn ghostBlue" id="btnDownloadVoice" type="button">Download MP3</button>
+      </div>
+      <p class="hint" id="voiceStatus" role="status" aria-live="polite"></p>
+      <audio id="voiceAudio" controls preload="metadata" hidden></audio>
+    </div>
+  </section>
+
+
+  <section class="card" aria-label="Render video HD">
+    <div class="secHead"><h3>Render Video HD — Upload Rekaman + Voice Otomatis</h3><span class="meta">1080×1920 vertikal</span></div>
+    <p class="hint" style="margin-top:0">Upload video rekaman pribadi, voice AI hari ini otomatis digabung. Kalau rekaman lebih panjang dari voice, videonya yang dipercepat agar pas — voice tetap tempo asli, tidak dipercepat. Suara asli rekaman dimatikan, diganti voice AI yang diperbesar. Render berjalan senyap di browser ini, tidak berisik.</p>
+
+    <div class="rvStep" style="border-top:0;padding-top:4px;margin-top:8px">
+      <h4><span>1</span>Upload video rekaman</h4>
+      <div class="rvDrop" id="rvDrop">
+        <b>Tarik video ke sini, atau pilih dari HP/PC</b>
+        <p>Format MP4, MOV, atau WebM. Vertikal 9:16 paling bagus; video landscape otomatis diberi latar blur agar wajah tidak terpotong.</p>
+        <button class="btn primary" id="btnPickVideo" type="button">Pilih Video Rekaman</button>
+        <input type="file" id="rvFile" accept="video/*,.mp4,.mov,.webm,.mkv" hidden>
+      </div>
+      <div class="rvPreviewWrap" id="rvPreviewWrap">
+        <video id="rvPreview" controls playsinline preload="metadata"></video>
+        <div class="rvInfo" id="rvInfo"></div>
+      </div>
+    </div>
+
+    <div class="rvStep">
+      <h4><span>2</span>Backsound &amp; volume</h4>
+      <div class="rvRow">
+        <select id="bsSel" aria-label="Pilihan backsound">
+          <option value="tenang" selected>Backsound: Pad Tenang (bawaan)</option>
+          <option value="hangat">Backsound: Petikan Hangat (bawaan)</option>
+          <option value="semangat">Backsound: Semangat Pagi (bawaan)</option>
+          <option value="upload">Backsound: Upload Sendiri</option>
+          <option value="none">Tanpa Backsound</option>
+        </select>
+        <button class="btn" id="btnBsPreview" type="button">▶ Dengar</button>
+        <button class="btn" id="btnBsMute" type="button" aria-pressed="false">Mute Backsound</button>
+      </div>
+      <div class="rvRow" id="bsUploadRow" style="display:none;margin-top:9px">
+        <button class="btn ghostBlue" id="btnPickBs" type="button">Upload Backsound Saya</button>
+        <span class="hint" style="margin:0" id="bsInfo">MP3, WAV, M4A, atau OGG. Otomatis di-loop dan dipotong pas durasi voice.</span>
+        <input type="file" id="bsFile" accept="audio/*,.mp3,.wav,.m4a,.ogg" hidden>
+      </div>
+      <div class="volRow">
+        <label for="voiceVol">Volume voice (diperbesar)</label>
+        <input type="range" id="voiceVol" min="60" max="220" step="5" value="160">
+        <output id="voiceVolVal">160%</output>
+      </div>
+      <div class="volRow">
+        <label for="bsVol">Volume backsound</label>
+        <input type="range" id="bsVol" min="0" max="60" step="1" value="14">
+        <output id="bsVolVal">14%</output>
+      </div>
+      <p class="hint">Voice dibuat jauh lebih keras dan jelas di depan, backsound kecil saja di bawahnya agar tidak menutupi kata-kata.</p>
+    </div>
+
+    <div class="rvStep">
+      <h4><span>3</span>Render &amp; download</h4>
+      <button class="btn primary" id="btnRender" type="button" disabled>Upload Video Dulu, Baru Render HD</button>
+      <div class="rvProg" id="rvProg">
+        <div class="rvProgTop"><span id="rvStatus" role="status" aria-live="polite">Menyiapkan…</span><span id="rvPct">0%</span></div>
+        <div class="rvBar"><i id="rvFill"></i></div>
+        <p class="hint">Render berlangsung selama durasi voice (±20–30 detik). Jangan tutup atau pindah halaman sampai selesai.</p>
+        <button class="btn" id="btnCancelRender" type="button" style="margin-top:9px">Batalkan Render</button>
+      </div>
+      <div id="rvResult">
+        <div class="rvResultRow">
+          <video id="rvResultVideo" controls playsinline></video>
+          <div class="rvInfo">
+            <b>Video jadi, siap posting.</b>
+            <div id="rvResultInfo" style="margin:5px 0 11px"></div>
+            <a class="btn green" id="btnDownloadVideo" href="#" download>Download Video HD</a>
+            <p class="hint">Setelah download: tempel caption di bawah, posting, lalu langsung posting komentar isi lengkap sebagai komentar pertama.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="secHead"><h3>Teks Layar per Segmen</h3><button class="copyBtn" data-copy="layar" type="button">Copy</button></div>
+    <ul class="layarList" id="layarList"></ul>
+    <p class="hint">Maksimal dua baris, huruf besar, taruh di sepertiga bawah layar agar tidak tertutup caption Facebook. Teks kecil pojok bawah: Challenge 30 Hari FB Pro.</p>
+  </section>
+
+  <section class="card">
+    <div class="secHead"><h3>Caption Video</h3><button class="copyBtn" data-copy="caption" type="button">Copy</button></div>
+    <textarea id="fCaption" rows="7" aria-label="Caption video"></textarea>
+  </section>
+
+  <section class="card">
+    <div class="secHead"><h3>Komentar Isi Lengkap</h3><button class="copyBtn" data-copy="komentar" type="button">Copy</button></div>
+    <textarea id="fKomentar" rows="12" aria-label="Komentar isi lengkap"></textarea>
+    <p class="hint">Posting sebagai komentar pertama, langsung setelah video terbit. Sematkan bila fitur semat tersedia di akunmu.</p>
+  </section>
+
+  <section class="card">
+    <div class="secHead"><h3>Hashtag</h3><span class="meta">3–5 saja</span><button class="copyBtn" data-copy="tags" type="button">Copy</button></div>
+    <div class="tags" id="tagsText"></div>
+  </section>
+
+  <section class="card">
+    <div class="secHead"><h3>Checklist Rekam</h3><span class="meta" id="checkMeta"></span></div>
+    <div id="checklist"></div>
+  </section>
+
+  <section class="card factCard">
+    <div class="secHead"><h3>Fakta Aman Seri Ini</h3></div>
+    <p><b>Monetisasi Konten Facebook bersifat khusus undangan.</b> Tidak ada angka pengikut atau jam tayang yang otomatis membukanya; yang dinilai antara lain kepatuhan dan orisinalitas konten.</p>
+    <p><b>Stars</b> bisa dibuka setelah 500 pengikut selama 30 hari berturut-turut, selain syarat kepatuhan lainnya.</p>
+    <p>Tanpa reupload, tanpa engagement bait, tanpa janji FYP atau penghasilan. Yang dikendalikan: konsistensi, hook jujur, dan proses yang apa adanya.</p>
+  </section>
+</div>
+
+<div class="bottomBar">
+  <div class="bottomInner">
+    <button class="btn primary" id="btnCopyAll" type="button">Copy Semua</button>
+    <button class="btn green" id="btnDone" type="button">Tandai Hari Ini Selesai</button>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+var $=function(id){return document.getElementById(id);};
+
+/* Kalender 30 hari: judul & hook dari paket Hari 1.
+   v = kalimat inti naskah, k = poin komentar isi lengkap,
+   l = teks layar (hook, tengah, inti), g = hashtag tambahan, c = checklist khusus. */
+var DAYS=[
+{t:'Mulai dari Nol',h:'Hari pertama. Akun ini masih kecil, dan saya tidak akan bohong soal itu.',
+ l:['HARI 1 — MULAI DARI NOL','30 hari • rekaman sendiri • tanpa reupload','Monetisasi konten = undangan, bukan angka ajaib'],
+ v:[],k:[],g:'#KontenOrisinal #KreatorPemula',c:'Sebut hari pertama dengan semangat penuh.'},
+{t:'Hook 3 Detik Pertama',h:'Video kamu bukan jelek. Tiga detik pertamanya saja yang tidak menahan orang.',
+ l:['VIDEO BUKAN JELEK','3 detik pertama menentukan','Satu janji jelas di awal'],
+ v:['Banyak video bagus dilewati bukan karena isinya buruk, tapi karena awalnya terlalu lama basa-basi.',
+    'Hook yang baik itu sederhana: satu kalimat yang membuat orang tahu video ini membahas apa, dan kenapa layak ditonton sampai selesai.',
+    'Hari ini saya latihan membuka video langsung ke inti, tanpa salam panjang dan tanpa berputar-putar dulu.'],
+ k:['Hook adalah kalimat pertama yang diucapkan di tiga detik pertama. Tugasnya satu: memberi alasan untuk berhenti scroll. Bukan berteriak, bukan menipu, cukup jelas dan menimbulkan penasaran yang jujur.',
+    'Pola yang aman ada tiga: sebut masalahnya, sebut fakta yang mengejutkan tapi benar, atau ajukan pertanyaan yang jawabannya memang ada di video. Hindari janji berlebihan yang tidak ditepati isi.',
+    'Praktik saya: hook ditulis sebelum rekam, lalu dibaca keras-keras. Kalau lewat dari tiga detik atau terdengar bertele-tele, saya potong sampai tinggal intinya.'],
+ g:'#BelajarKonten #KreatorPemula',c:'Hook sudah tertulis sebelum rekam, bukan improvisasi.'},
+{t:'Kenapa Harus Rekaman Sendiri',h:'Reupload itu cepat naik, tapi akunnya yang jadi taruhan.',
+ l:['REUPLOAD = TARUHAN AKUN','Rekaman & naskah sendiri','Orisinal lebih aman'],
+ v:['Video reupload memang bisa ramai sesaat, tapi itu bukan karya kita, dan risikonya ditanggung akun kita sendiri.',
+    'Rekaman sendiri memang lebih lambat di awal. Tapi penonton jadi kenal orangnya, dan akun ini punya identitas yang jelas.',
+    'Mulainya tidak perlu mewah: HP yang ada, cahaya dari jendela, dan naskah sendiri. Itu sudah cukup untuk hari ini.'],
+ k:['Konten orisinal artinya rekaman sendiri, naskah sendiri, dan sudut pandang sendiri. Voice AI di seri ini hanya membacakan naskah yang saya tulis sendiri. Inilah yang dinilai untuk monetisasi, selain kepatuhan akun pada kebijakan.',
+    'Reupload video orang lain dan konten comotan bisa membuat akun bermasalah. Sekali akun kena masalah, perjalanan membangunnya jauh lebih berat daripada mulai pelan-pelan dengan karya sendiri.',
+    'Bonusnya, wajah dan cerita sendiri membuat penonton percaya. Orang mengikuti orang, bukan sekadar video yang lewat. Identitas itu yang dibangun selama 30 hari ini.'],
+ g:'#KontenOrisinal #AkunPribadi',c:'Wajah terlihat dan suara asli terdengar jelas.'},
+{t:'Monetisasi Itu Undangan',h:'Tidak ada angka ajaib untuk monetisasi konten. Ini faktanya.',
+ l:['TIDAK ADA ANGKA AJAIB','Monetisasi konten = undangan','Fokus: patuh + orisinal'],
+ v:['Banyak yang mengejar angka seolah-olah setelah sekian pengikut, monetisasi otomatis terbuka.',
+    'Faktanya, Monetisasi Konten Facebook bersifat khusus undangan. Yang dinilai antara lain kepatuhan akun dan keaslian kontennya.',
+    'Jadi yang saya kejar bukan angka ajaib, tapi akun yang sehat dan konten asli yang terbit setiap hari.'],
+ k:['Ini fakta yang perlu diluruskan sejak awal: Monetisasi Konten Facebook saat ini bersifat khusus undangan. Tidak ada ambang pengikut atau jam tayang yang otomatis membuka monetisasi konten.',
+    'Yang dinilai antara lain kepatuhan akun pada kebijakan monetisasi dan apakah kontennya benar-benar orisinal. Karena itu jalan pintas seperti reupload atau memaksa interaksi justru menjauhkan dari undangan itu.',
+    'Kesimpulan saya sederhana: bangun akun yang sehat dulu. Kalau undangan datang, itu bonus dari konsistensi, bukan hasil mengejar angka ajaib.'],
+ g:'#MonetisasiFacebook #KontenOrisinal',c:'Tidak menyebut janji penghasilan sama sekali.'},
+{t:'Target 500 Pengikut untuk Stars',h:'Target pertama saya bukan uang. Targetnya 500 pengikut yang betah 30 hari.',
+ l:['TARGET: 500 PENGIKUT','Betah 30 hari berturut-turut','Bukan janji penghasilan'],
+ v:['Stars adalah salah satu fitur yang syarat angkanya jelas: lima ratus pengikut selama tiga puluh hari berturut-turut, selain syarat kepatuhan lainnya.',
+    'Pengikut yang betah tidak datang karena iming-iming. Mereka datang karena kontennya jujur dan serinya jelas mau ke mana.',
+    'Target saya membangun alasan orang mengikuti perjalanan ini sampai hari ketiga puluh.'],
+ k:['Berbeda dengan Monetisasi Konten yang bersifat undangan, Stars punya syarat angka yang jelas: akun perlu 500 pengikut selama 30 hari berturut-turut, selain syarat kepatuhan lainnya.',
+    'Kata kuncinya "betah". Pengikut yang datang lalu pergi tidak membantu. Yang dibutuhkan adalah orang yang benar-benar mengikuti kontennya dari hari ke hari.',
+    'Cara sehatnya: seri yang jelas, posting konsisten, dan isi yang ditepati sesuai hook. Target ini masuk akal dikejar pelan-pelan, tapi tetap bukan jaminan penghasilan.'],
+ g:'#StarsFacebook #KreatorPemula',c:'Syarat Stars disebut apa adanya, tanpa dilebihkan.'},
+{t:'Satu Video Sehari, Tanpa Drama',h:'Konsisten itu bukan soal semangat. Ini soal sistem yang kecil.',
+ l:['KONSISTEN = SISTEM KECIL','Satu video, 20–30 detik','Naskah disiapkan sebelumnya'],
+ v:['Semangat itu naik turun. Kalau menunggu semangat, video tidak akan pernah terbit.',
+    'Sistem saya kecil saja: daftar ide tiga puluh hari sudah ada, naskah disiapkan sebelum rekam, dan checklist-nya sama setiap hari.',
+    'Di hari yang sibuk, versinya dibuat lebih sederhana. Yang penting tetap rekaman sendiri dan tetap terbit.'],
+ k:['Konsistensi bukan soal motivasi besar, tapi soal mengurangi keputusan harian. Kalender topik sudah ditentukan, formatnya sama, durasinya pendek. Tinggal eksekusi.',
+    'Tiga hal yang membantu saya: ide ditulis di muka, jam rekam yang kurang lebih tetap, dan checklist yang sama supaya tidak ada langkah yang terlupa.',
+    'Dan kalau satu hari gagal posting, lanjut besoknya. Challenge ini soal kebiasaan, bukan kesempurnaan. Rantai yang putus satu hari masih bisa disambung.'],
+ g:'#KonsistenPosting #BelajarKonten',c:'Naskah besok sudah disiapkan malam ini.'},
+{t:'Laporan Minggu Pertama',h:'Tujuh hari, tujuh video. Ini hasil jujurnya, tanpa dibagus-baguskan.',
+ l:['7 HARI, 7 VIDEO','Hasil jujur minggu pertama','Data untuk belajar'],
+ v:['Hasil minggu pertama apa adanya: [sebutkan tayangan tertinggi dan terendah minggu ini, sesuai data aslimu].',
+    'Yang paling terasa berubah bukan angkanya, tapi keberanian menatap kamera dan hook yang makin singkat.',
+    'Minggu kedua saya fokus memperbaiki satu hal: [sebutkan satu hal yang mau kamu perbaiki].'],
+ k:['Laporan minggu pertama saya tulis apa adanya dari data akun sendiri: tayangan tiap video, komentar yang masuk, dan pengikut baru selama tujuh hari. Angkanya saya sebut di video sesuai data asli, tidak dibagus-baguskan.',
+    'Dari tujuh video itu saya bandingkan hook mana yang paling menahan penonton dan topik mana yang paling banyak ditanggapi. Itu bahan belajar, bukan bahan pamer.',
+    'Video yang sepi tidak saya hapus. Data minggu pertama adalah titik nol pembanding untuk minggu-minggu berikutnya. Minggu kedua, satu hal saja yang diperbaiki.'],
+ g:'#LaporanKreator #KonsistenPosting',c:'Angka yang disebut sesuai data asli akun.'},
+{t:'Kesalahan Pemula yang Saya Hindari',h:'Tiga kesalahan ini yang paling sering bikin akun pemula kena masalah.',
+ l:['3 KESALAHAN PEMULA','Reupload • bait • janji berlebihan','Hindari sejak awal'],
+ v:['Pertama, reupload video orang. Cepat ramai, tapi akunnya yang jadi taruhan.',
+    'Kedua, engagement bait: memaksa orang like, komentar, atau share dengan iming-iming.',
+    'Ketiga, janji berlebihan soal penghasilan atau FYP. Itu menipu penonton dan merusak kepercayaan sejak awal.'],
+ k:['Kesalahan pertama: reupload dan konten comotan. Konten yang bukan karya sendiri berisiko untuk akun dan tidak membangun identitas apa pun.',
+    'Kesalahan kedua: engagement bait, yaitu memaksa interaksi dengan iming-iming atau tekanan. Interaksi yang dipaksa bukan tanda kontennya bagus.',
+    'Kesalahan ketiga: janji penghasilan atau FYP. Tidak ada yang bisa menjanjikan itu. Alternatif sehatnya sederhana: konten orisinal, hook jujur, dan konsistensi.'],
+ g:'#KreatorPemula #KontenOrisinal',c:'Naskah bebas janji berlebihan.'},
+{t:'Engagement Bait Itu Apa',h:'Kalimat "wajib komen" bisa jadi bumerang buat akun kamu.',
+ l:['"WAJIB KOMEN" = BUMERANG','Jangan paksa interaksi','Ajak diskusi yang wajar'],
+ v:['Engagement bait itu memaksa orang like, komentar, atau share, biasanya dengan iming-iming atau tekanan.',
+    'Bedanya dengan pertanyaan diskusi yang tulus: yang satu memaksa, yang satu mengajak berpikir.',
+    'Saya memilih komentar isi lengkap. Orang membacanya karena butuh isinya, bukan karena dipaksa.'],
+ k:['Engagement bait adalah cara memancing interaksi secara tidak wajar: memaksa like, komentar, atau share dengan iming-iming hadiah, tekanan, atau kalimat yang membuat orang merasa wajib.',
+    'Ini berbeda dengan mengajak diskusi secara wajar. Pertanyaan tulus di akhir video itu sehat; paksaan dengan iming-iming itu yang bermasalah dan bisa berdampak ke akun.',
+    'Di seri ini, komentar dipakai untuk isi lengkap yang memang berguna dibaca. Penonton membuka komentar karena penasaran dengan isinya, bukan karena disuruh.'],
+ g:'#BelajarKonten #MonetisasiFacebook',c:'Tidak ada paksaan like, komentar, atau share.'},
+{t:'Cara Saya Menulis Naskah 20–30 Detik',h:'Naskah dua puluh sampai tiga puluh detik itu cukup tiga bagian.',
+ l:['NASKAH PENDEK = 3 BAGIAN','Hook • isi • penutup','Sekitar 50–70 kata'],
+ v:['Bagian pertama, hook: satu kalimat yang menahan orang di tiga detik pertama.',
+    'Bagian kedua, isi: dua sampai tiga poin saja, jangan semua hal dimasukkan sekaligus.',
+    'Bagian ketiga, penutup: satu kalimat kesimpulan, lalu sebut besok kita bahas apa. Ditulis seperti cara kita bicara, bukan bahasa pengumuman.'],
+ k:['Struktur naskah pendek yang saya pakai: hook satu kalimat, isi dua poin, lalu penutup yang menyebut besok bahas apa. Totalnya sekitar 50 sampai 70 kata untuk durasi 20 sampai 30 detik. Di atas 10 detik, tapi tidak kepanjangan.',
+    'Kuncinya menulis seperti bicara. Kalimat pendek, kata sehari-hari, dan satu benang merah dari hook sampai penutup. Kalau dibaca keras-keras terdengar kaku, tulis ulang.',
+    'Kalau naskahnya lewat 30 detik, yang dipotong kata-katanya, bukan tempo suaranya yang dipercepat. Isi lengkapnya pindah ke komentar pertama.'],
+ g:'#BelajarKonten #NaskahVideo',c:'Durasi voice tampil 20–30 detik sebelum download.'},
+{t:'Voice AI Natural, Bukan Kaku',h:'Voice AI bisa terdengar natural, asal naskahnya ditulis seperti orang ngobrol.',
+ l:['VOICE AI NATURAL','Kalimat pendek, bahasa sehari-hari','Jeda di tiap poin'],
+ v:['Voice AI terdengar kaku biasanya karena naskahnya bahasa tulisan: kalimat panjang, kata resmi, dan tanpa jeda.',
+    'Saya memecah naskah jadi kalimat pendek dengan bahasa sehari-hari, lalu memberi jeda di tiap pergantian poin.',
+    'Temponya dibiarkan asli, tidak dipercepat. Kalau kepanjangan, naskahnya yang dipendekkan.'],
+ k:['Voice over natural dimulai dari naskahnya: bahasa sehari-hari, kalimat pendek, dan tanda jeda di setiap pergantian poin. Naskah yang enak dibaca belum tentu enak didengar.',
+    'Saat rekam, bayangkan sedang menjelaskan ke satu orang di depanmu, bukan mengumumkan ke kerumunan. Senyum tipis sebelum mulai juga mengubah nada suara jadi lebih hangat.',
+    'Rekam beberapa kali dan pilih take paling natural. Salah ucap di tengah cukup ulangi kalimat itu saja, lalu potong saat edit.'],
+ g:'#VoiceOver #BelajarKonten',c:'Voice AI sudah didengar sekali, temponya asli tidak dipercepat.'},
+{t:'Teks Layar yang Membantu, Bukan Mengganggu',h:'Teks layar yang kebanyakan justru bikin orang pergi.',
+ l:['TEKS LAYAR SEPERLUNYA','Maksimal dua baris','Jangan tutupi wajah'],
+ v:['Teks layar membantu penonton yang menonton tanpa suara memahami inti video dengan cepat.',
+    'Tapi kalau teksnya memenuhi layar, mata capek dan wajah kita tertutup. Orang justru pergi.',
+    'Aturan saya: hook besar di awal, poin pendek di tengah, dan semuanya di sepertiga bawah layar.'],
+ k:['Banyak orang menonton video tanpa suara, jadi teks layar yang ringkas membantu mereka menangkap inti. Hook tampil sejak detik pertama, sama dengan yang diucapkan.',
+    'Batasnya jelas: maksimal dua baris per tampilan, huruf besar dan kontras, dan jangan menutupi wajah. Taruh di sepertiga bawah layar, di atas area caption Facebook.',
+    'Satu tampilan teks untuk satu poin. Kalau poinnya berganti, teksnya ikut berganti. Sederhana, terbaca, dan tidak mengganggu.'],
+ g:'#BelajarKonten #KreatorPemula',c:'Teks layar tidak tertutup caption Facebook.'},
+{t:'Jam Posting: Mitos dan Data Sendiri',h:'Jam posting terbaik itu bukan kata orang. Ini cara saya mengujinya.',
+ l:['JAM POSTING TERBAIK?','Uji dengan data sendiri','Catat, jangan menebak'],
+ v:['Tidak ada jam ajaib yang berlaku untuk semua akun. Penonton tiap akun punya kebiasaan sendiri.',
+    'Cara saya: posting di jam yang berbeda selama beberapa hari, lalu catat hasilnya setelah dua puluh empat jam.',
+    'Yang dicari bukan jam kata orang, tapi pola penonton akun ini sendiri.'],
+ k:['Klaim jam posting terbaik sering beredar, tapi penonton setiap akun berbeda. Jam yang ramai untuk akun lain belum tentu ramai untuk akun kita.',
+    'Uji sederhana yang saya lakukan: beberapa hari posting di jam berbeda dengan format yang sama, lalu catat tayangan dan komentar setelah 24 jam. Satu hal saja yang diubah, yaitu jamnya.',
+    'Setelah polanya terlihat, jam itu dipakai konsisten. Data sendiri yang kecil tapi nyata lebih berguna daripada mitos yang terdengar meyakinkan.'],
+ g:'#KonsistenPosting #BelajarKonten',c:'Jam posting hari ini dicatat untuk dibandingkan.'},
+{t:'Laporan Minggu Kedua',h:'Empat belas hari jalan. Yang berubah bukan cuma angka, tapi cara saya bikin konten.',
+ l:['14 HARI JALAN','Yang berubah: cara kerja','Lanjut minggu ketiga'],
+ v:['Dua minggu selesai. Datanya apa adanya: [sebutkan tayangan dan pengikut baru minggu ini, sesuai data aslimu].',
+    'Perubahan terbesarnya di cara kerja: naskah lebih cepat ditulis, hook lebih berani, rekaman lebih sedikit mengulang.',
+    'Minggu ketiga, fokus saya satu: [sebutkan fokus minggu ketiga].'],
+ k:['Laporan minggu kedua: angka tayangan, komentar, dan pengikut baru saya sebut di video sesuai data asli akun, lalu dibandingkan dengan minggu pertama.',
+    'Yang lebih penting dari angka adalah pola yang mulai terlihat: topik dan hook seperti apa yang ditonton lebih lama, dan jam posting mana yang paling masuk akal untuk akun ini.',
+    'Cara kerja juga berubah. Naskah lebih ringkas, take lebih sedikit, edit lebih cepat. Itu modal untuk minggu ketiga dan seterusnya.'],
+ g:'#LaporanKreator #KonsistenPosting',c:'Angka minggu ini dibandingkan dengan minggu pertama.'},
+{t:'Setengah Jalan: Evaluasi Jujur',h:'Setengah challenge selesai. Ini yang berhasil dan yang gagal.',
+ l:['SETENGAH JALAN','Yang berhasil & yang gagal','Perbaiki satu hal dulu'],
+ v:['Lima belas hari selesai. Yang berhasil: [sebutkan satu hal yang berhasil]. Yang gagal: [sebutkan satu hal yang gagal].',
+    'Saya evaluasi tiga hal: hook, topik, dan durasi. Mana yang menahan penonton, mana yang membuat mereka pergi.',
+    'Sisa lima belas hari, saya perbaiki satu hal dulu. Bukan semuanya sekaligus.'],
+ k:['Evaluasi setengah jalan saya bagi tiga: hook, topik, dan durasi. Dari data lima belas video, terlihat mana yang bekerja dan mana yang tidak, tanpa perlu menebak.',
+    'Kesalahan umum di titik ini adalah mengganti semuanya sekaligus, lalu tidak tahu perubahan mana yang berpengaruh. Saya memilih satu perbaikan terbesar untuk sisa challenge.',
+    'Yang gagal saya sebut apa adanya di video. Evaluasi jujur seperti ini yang membuat 15 hari berikutnya lebih terarah daripada 15 hari pertama.'],
+ g:'#EvaluasiKonten #KonsistenPosting',c:'Satu perbaikan dipilih, bukan semuanya sekaligus.'},
+{t:'Konten Orisinal dari Hal Sehari-hari',h:'Tidak punya ide? Kegiatan harianmu itu bahan konten yang paling aman.',
+ l:['TIDAK PUNYA IDE?','Kegiatan harian = bahan aman','Ceritakan sudut pandangmu'],
+ v:['Ide konten tidak harus jauh-jauh. Pekerjaan, perjalanan, dan hal baru yang sedang dipelajari, semuanya bahan.',
+    'Yang membuatnya orisinal adalah sudut pandang dan pengalaman kita sendiri, bukan topiknya yang harus langka.',
+    'Hari ini saya catat satu kejadian sederhana, lalu saya jadikan satu poin yang bisa diceritakan dalam dua puluh detik.'],
+ k:['Bahan konten orisinal paling aman adalah hidup kita sendiri: pekerjaan, proses belajar, kesalahan kecil, dan pelajaran dari kegiatan harian. Tidak perlu menunggu momen besar.',
+    'Topik yang sama bisa diceritakan banyak orang, tapi pengalaman dan sudut pandangnya tidak bisa dicomot. Di situlah nilai orisinalnya.',
+    'Satu batas yang saya jaga: privasi orang lain. Wajah, data, dan urusan pribadi orang tidak dijadikan bahan tanpa izin. Aman untuk akun, sopan untuk sesama.'],
+ g:'#KontenOrisinal #AkunPribadi',c:'Tidak menampilkan privasi orang lain.'},
+{t:'Menjawab Komentar dengan Video',h:'Komentar penonton itu naskah gratis, kalau kamu mau membacanya.',
+ l:['KOMENTAR = NASKAH GRATIS','Pertanyaan penonton jadi topik','Jawab dengan video berikutnya'],
+ v:['Pertanyaan yang muncul berulang di komentar adalah tanda topik itu memang dibutuhkan penonton.',
+    'Jawabannya saya buat jadi video berikutnya: sebut pertanyaannya, jawab singkat, tetap dengan rekaman sendiri.',
+    'Penonton merasa didengar, dan seri ini terasa hidup, bukan monolog satu arah.'],
+ k:['Komentar penonton adalah riset topik yang paling jujur. Pertanyaan yang berulang menunjukkan hal yang benar-benar ingin diketahui orang, bukan tebakan kita.',
+    'Cara saya memakainya: pilih satu pertanyaan yang relevan dengan seri ini, sebutkan pertanyaannya di awal video, lalu jawab dengan pengalaman dan data sendiri.',
+    'Tetap jaga batasnya: jawab dengan sopan, jangan membuka data pribadi penanya, dan jangan memancing komentar dengan iming-iming. Diskusi yang wajar saja.'],
+ g:'#BelajarKonten #AkunPribadi',c:'Pertanyaan penonton dipilih yang relevan dengan seri.'},
+{t:'Kenapa Video Sepi Bukan Berarti Gagal',h:'Video sepi hari ini bisa jadi video yang dicari orang bulan depan.',
+ l:['VIDEO SEPI BUKAN GAGAL','Data, bukan vonis','Tetap lanjut besok'],
+ v:['Video sepi bisa karena hook-nya kurang menahan, topiknya kurang tepat, atau jamnya kurang pas. Bukan karena kita gagal.',
+    'Saya tidak buru-buru menghapusnya. Saya catat, lalu perbaiki satu hal di video berikutnya.',
+    'Akun dibangun dari banyak video yang konsisten, bukan dari satu video yang ramai.'],
+ k:['Video sepi adalah data. Dari situ kita belajar hook mana yang lemah, topik mana yang kurang dicari, dan jam mana yang kurang tepat untuk penonton kita.',
+    'Menghapus video sepi menghilangkan bahan belajar itu. Selama kontennya orisinal dan tidak melanggar, biarkan ia tetap ada; video lama kadang ditemukan penonton baru belakangan.',
+    'Yang menentukan akun bertumbuh adalah rangkaian video yang terus terbit dan terus diperbaiki, bukan satu video yang kebetulan ramai.'],
+ g:'#KreatorPemula #KonsistenPosting',c:'Video sepi dicatat, tidak dihapus.'},
+{t:'Kebijakan Monetisasi, Bahasa Manusia',h:'Aturan monetisasi itu panjang, tapi intinya cuma beberapa hal ini.',
+ l:['ATURAN, BAHASA MANUSIA','Orisinal • patuh • jujur','Hindari jalan pintas'],
+ v:['Intinya tiga: kontennya asli buatan kita, tidak melanggar aturan, dan tidak menipu penonton.',
+    'Reupload, engagement bait, dan janji palsu adalah jalan pintas yang berisiko untuk akun.',
+    'Kalau ragu soal satu ide konten, saya pilih jalan yang aman. Akun ini dibangun untuk jangka panjang.'],
+ k:['Kebijakan monetisasi memang panjang, tapi intinya bisa diringkas: konten harus orisinal, akun harus patuh pada kebijakan, dan penonton tidak boleh ditipu dengan janji atau pancingan.',
+    'Monetisasi Konten bersifat undangan, jadi kepatuhan dan orisinalitas adalah modal utamanya. Stars pun mensyaratkan kepatuhan selain 500 pengikut selama 30 hari berturut-turut.',
+    'Untuk detail resminya, selalu cek kebijakan dan status akun di dasbor profesional akunmu sendiri, karena aturan bisa diperbarui. Kalau ragu, pilih yang aman.'],
+ g:'#MonetisasiFacebook #KontenOrisinal',c:'Tidak ada klaim kebijakan di luar fakta aman.'},
+{t:'Membangun Pengikut yang Betah',h:'Pengikut yang betah lebih berharga daripada pengikut yang cuma lewat.',
+ l:['PENGIKUT YANG BETAH','Lebih berharga dari sekadar lewat','Beri alasan kembali besok'],
+ v:['Angka pengikut yang naik cepat tapi pergi lagi tidak membangun apa-apa untuk akun ini.',
+    'Pengikut betah karena serinya jelas, dan janji di hook selalu ditepati isinya.',
+    'Fokus saya: satu tema yang konsisten, komentar dijawab wajar, dan video terbit setiap hari.'],
+ k:['Pengikut yang betah adalah orang yang kembali menonton karena percaya isinya. Mereka juga yang membuat syarat Stars masuk akal: 500 pengikut selama 30 hari berturut-turut.',
+    'Betah dibangun dari janji yang ditepati. Hook menjanjikan satu hal, isi video dan komentar lengkapnya memberikan hal itu. Sekali penonton merasa ditipu, mereka sulit kembali.',
+    'Seri 30 hari ini memberi alasan untuk kembali besok: ada kelanjutannya. Konsistensi tema dan jadwal membuat penonton tahu apa yang mereka ikuti.'],
+ g:'#AkunPribadi #KonsistenPosting',c:'Janji isi di hook ditepati di video dan komentar.'},
+{t:'Laporan Minggu Ketiga',h:'Dua puluh satu hari. Akun ini belum besar, tapi sudah punya arah.',
+ l:['21 HARI','Belum besar, sudah punya arah','Satu minggu terakhir'],
+ v:['Tiga minggu selesai. Datanya apa adanya: [sebutkan tayangan dan pengikut baru minggu ini, sesuai data aslimu].',
+    'Akun ini memang belum besar. Tapi arahnya sudah jelas: tema apa yang jalan, hook apa yang menahan, jam apa yang pas.',
+    'Satu minggu terakhir saya pakai untuk menguatkan yang sudah terbukti bekerja.'],
+ k:['Laporan minggu ketiga saya sampaikan dengan data asli akun: tayangan, komentar, dan pengikut baru, dibandingkan dengan dua minggu sebelumnya.',
+    'Arah akun mulai terbentuk dari pola tiga minggu: topik yang paling ditanggapi, gaya hook yang paling menahan, dan jam posting yang paling masuk akal.',
+    'Minggu terakhir bukan waktunya coba-coba hal baru yang besar. Fokusnya menguatkan yang terbukti bekerja, lalu menyiapkan kelanjutan setelah hari ke-30.'],
+ g:'#LaporanKreator #KonsistenPosting',c:'Angka minggu ini dibandingkan dengan minggu sebelumnya.'},
+{t:'Peralatan Sederhana yang Saya Pakai',h:'Semua video ini direkam pakai alat yang mungkin sudah kamu punya.',
+ l:['ALAT SEDERHANA SAJA','HP + cahaya + suara jelas','Mulai dari yang ada'],
+ v:['Alat saya sederhana: [sebutkan HP dan alat yang benar-benar kamu pakai], cahaya dari jendela, dan penopang kamera seadanya.',
+    'Yang paling penting bukan kameranya, tapi suara yang jelas dan wajah yang terang.',
+    'Alat bisa naik kelas belakangan. Kebiasaan postingnya yang harus jalan duluan.'],
+ k:['Peralatan seri ini memang sederhana: HP yang sudah ada, cahaya alami dari jendela atau lampu di depan wajah, dan penopang kamera supaya gambar tidak goyang.',
+    'Urutan prioritasnya: suara jelas dulu, lalu cahaya, baru kualitas gambar. Penonton lebih cepat pergi karena suara tidak terdengar daripada karena gambar kurang tajam.',
+    'Menunggu alat mahal adalah cara paling halus untuk tidak pernah mulai. Mulai dari yang ada, naik kelas dari hasil dan kebiasaan yang sudah terbentuk.'],
+ g:'#KreatorPemula #BelajarKonten',c:'Alat yang disebut memang yang dipakai merekam.'},
+{t:'Menghindari Konten Comotan',h:'Konten comotan itu utang. Suatu hari ditagih platform.',
+ l:['KONTEN COMOTAN = UTANG','Cepat naik, berisiko','Buat versi sendiri'],
+ v:['Konten comotan adalah memakai karya orang lain seolah-olah itu karya kita.',
+    'Kalau terinspirasi dari konten orang, buat ulang dengan rekaman, suara, dan sudut pandang sendiri.',
+    'Lebih lambat memang, tapi aman untuk akun dan jujur kepada penonton.'],
+ k:['Bedanya inspirasi dan comotan ada di eksekusinya. Terinspirasi itu wajar; mengambil video, suara, atau naskah orang lalu mengunggahnya sebagai karya sendiri itu comotan.',
+    'Menyebut sumber tidak sama dengan punya izin. Kredit tidak mengubah karya orang menjadi karya kita, dan risikonya tetap ditanggung akun yang mengunggah.',
+    'Jalan amannya: rekam sendiri, tulis sendiri, ceritakan dari pengalaman sendiri. Itulah yang dinilai untuk monetisasi yang bersifat undangan.'],
+ g:'#KontenOrisinal #MonetisasiFacebook',c:'Semua visual dan suara adalah rekaman sendiri.'},
+{t:'Hook yang Jujur vs Hook Menipu',h:'Hook boleh menarik, tapi jangan menipu. Ini bedanya.',
+ l:['HOOK BOLEH MENARIK','Tapi jangan menipu','Janji hook = isi video'],
+ v:['Hook yang jujur membuat orang penasaran, lalu isi videonya menepati penasaran itu.',
+    'Hook yang menipu judulnya heboh, isinya kosong. Penonton pergi, dan kepercayaan ikut turun.',
+    'Tes saya sederhana: kalau saya jadi penonton, setelah menonton ini saya merasa ditipu atau tidak?'],
+ k:['Hook yang jujur dan hook yang menipu sama-sama menarik perhatian di tiga detik pertama. Bedanya ada di detik berikutnya: yang jujur menepati janjinya, yang menipu tidak.',
+    'Penonton yang merasa ditipu jarang kembali. Untuk akun yang sedang membangun pengikut yang betah, kepercayaan jauh lebih berharga daripada satu video yang ramai sesaat.',
+    'Tes praktisnya: baca hook, lalu tonton videonya sampai selesai. Kalau isinya menjawab janji hook, lanjut. Kalau tidak, perbaiki hook-nya, bukan penontonnya yang disalahkan.'],
+ g:'#HookVideo #BelajarKonten',c:'Isi video menepati janji hook.'},
+{t:'Membaca Data Tanpa Stres',h:'Angka tayangan itu informasi, bukan vonis.',
+ l:['ANGKA = INFORMASI','Bukan vonis','Lihat pola, bukan satu video'],
+ v:['Yang saya catat sederhana saja: tayangan, komentar, dan pengikut baru, lalu saya lihat seminggu sekali.',
+    'Satu video yang turun bukan berarti harus berhenti. Yang dicari polanya, bukan vonis dari satu angka.',
+    'Dari pola itu saya pilih satu perbaikan untuk minggu berikutnya.'],
+ k:['Data yang saya pantau cukup tiga: tayangan, komentar, dan pengikut baru. Dicatat per video, lalu dibaca sebagai pola mingguan, bukan dihakimi per hari.',
+    'Pola yang dicari: topik dan hook mana yang ditonton lebih lama dan ditanggapi, serta jam posting mana yang paling masuk akal untuk penonton akun ini.',
+    'Membaca data seminggu sekali membuat keputusan lebih tenang. Angka adalah informasi untuk perbaikan berikutnya, bukan vonis atas kemampuan kita.'],
+ g:'#EvaluasiKonten #BelajarKonten',c:'Data hari ini dicatat, bukan ditebak.'},
+{t:'Kalau Ingin Menyerah di Tengah Jalan',h:'Hari ini saya hampir tidak posting. Ini alasan saya tetap lanjut.',
+ l:['HAMPIR TIDAK POSTING','Alasan tetap lanjut','Versi sederhana pun jalan'],
+ v:['Hari yang berat itu nyata. Semangat tidak selalu ada, dan itu manusiawi.',
+    'Di hari seperti ini saya turunkan standarnya: satu video sederhana, tetap rekaman sendiri, tetap jujur.',
+    'Yang dijaga adalah rantai kebiasaannya, bukan kesempurnaan tiap video.'],
+ k:['Keinginan menyerah di tengah challenge biasanya datang bukan karena kontennya gagal, tapi karena lelah dan membandingkan diri dengan akun yang sudah besar.',
+    'Strategi hari sulit saya: turunkan standar produksi, bukan berhenti. Satu video sederhana dengan naskah pendek tetap dihitung sebagai konsistensi.',
+    'Istirahat itu perlu, tapi bedakan istirahat dengan berhenti. Rantai kebiasaan yang dijaga pelan-pelan lebih kuat daripada semangat besar yang meledak lalu hilang.'],
+ g:'#KonsistenPosting #AkunPribadi',c:'Versi sederhana tetap direkam sendiri.'},
+{t:'Menyiapkan 30 Hari Berikutnya',h:'Challenge selesai bukan berarti berhenti. Ini rencana lanjutannya.',
+ l:['SETELAH CHALLENGE?','Rencana 30 hari berikutnya','Tema tetap, kualitas naik'],
+ v:['Tiga puluh hari selesai bukan garis akhir. Itu fondasi untuk tiga puluh hari berikutnya.',
+    'Tema lanjutannya saya pilih dari data: topik yang paling ditanggapi selama challenge ini.',
+    'Lalu satu kualitas saya naikkan: naskah, suara, atau teks layar. Bukan semuanya sekaligus.'],
+ k:['Rencana 30 hari berikutnya disiapkan sebelum challenge ini selesai: tema lanjutan dipilih dari topik yang terbukti ditanggapi penonton selama seri ini.',
+    'Targetnya tetap target proses, bukan janji penghasilan: satu video orisinal per hari, hook jujur, isi lengkap di komentar, dan evaluasi mingguan.',
+    'Satu kualitas dinaikkan bertahap, misalnya suara lebih jernih atau naskah lebih tajam. Akun yang sehat dibangun berlapis, bukan melompat.'],
+ g:'#KonsistenPosting #BelajarKonten',c:'Daftar ide lanjutan sudah dibuat.'},
+{t:'Apa yang Berubah dari Hari Pertama',h:'Bandingkan video hari pertama dan hari ini. Bedanya terasa di sini.',
+ l:['HARI 1 vs HARI INI','Bedanya terasa di sini','Prosesnya nyata'],
+ v:['Kalau dibandingkan dengan hari pertama, bedanya terasa di [sebutkan perubahan paling terasa: keberanian kamera, hook, atau tempo bicara].',
+    'Angkanya mungkin belum besar, tapi keterampilannya berubah. Dan itu tidak bisa dicomot dari siapa pun.',
+    'Inilah hasil yang tidak terlihat di statistik, tapi terasa setiap kali menekan tombol rekam.'],
+ k:['Perbandingan hari pertama dan hari ini saya lakukan apa adanya: cara membuka video, tempo bicara, keberanian menatap kamera, dan kecepatan menulis naskah.',
+    'Data akun juga dibandingkan dari titik nol hari pertama. Berapa pun angkanya, itu hasil proses yang nyata, bukan hasil comotan atau jalan pintas.',
+    'Keterampilan yang terbentuk selama 28 hari ini adalah modal yang tetap tinggal, apa pun yang terjadi dengan angka. Itu alasan seri ini layak dijalani.'],
+ g:'#AkunPribadi #KreatorPemula',c:'Perbandingan disampaikan jujur, tidak dilebihkan.'},
+{t:'Pelajaran Terbesar Selama Challenge',h:'Pelajaran terbesarnya bukan soal algoritma. Ini soal kebiasaan.',
+ l:['PELAJARAN TERBESAR','Bukan algoritma','Soal kebiasaan'],
+ v:['Algoritma bisa berubah kapan saja. Kebiasaan membuat konten orisinal adalah milik kita sendiri.',
+    'Tiga hal yang bisa dikendalikan: hook yang jujur, konten yang asli, dan konsistensi setiap hari.',
+    'Akun yang sehat dibangun harian, bukan dari satu video yang kebetulan ramai.'],
+ k:['Pelajaran terbesar 29 hari ini: yang bisa dikendalikan kreator pemula adalah prosesnya. Hook yang jujur, konten orisinal, dan konsistensi adalah tiga hal yang selalu di tangan kita.',
+    'Faktanya tetap sama sejak hari pertama: Monetisasi Konten bersifat undangan, Stars mensyaratkan 500 pengikut selama 30 hari berturut-turut plus kepatuhan, dan tidak ada janji FYP atau penghasilan.',
+    'Di dalam fakta itu, kebiasaan harian adalah strategi yang paling masuk akal. Akun sehat dulu, hasil mengikuti belakangan.'],
+ g:'#BelajarKonten #KontenOrisinal',c:'Pelajaran diambil dari pengalaman sendiri.'},
+{t:'Penutup dan Hasil Akhir',h:'Tiga puluh hari selesai. Ini hasil akhirnya, apa adanya.',
+ l:['30 HARI SELESAI','Hasil akhir, apa adanya','Pelan tapi jalan'],
+ v:['Hasil akhirnya apa adanya: [sebutkan jumlah video, pengikut, dan tayangan selama 30 hari, sesuai data aslimu].',
+    'Monetisasi konten itu undangan, jadi tidak saya janjikan apa-apa. Yang terbangun adalah kebiasaan dan akun yang orisinal.',
+    'Besok lanjut seri berikutnya: [sebutkan tema seri berikutnya]. Terima kasih sudah mengikuti perjalanan ini.'],
+ k:['Laporan akhir 30 hari saya sampaikan apa adanya di video: jumlah video yang terbit, pengikut yang terkumpul, dan tayangan selama challenge, semuanya dari data asli akun.',
+    'Sejak hari pertama seri ini tidak menjanjikan FYP atau penghasilan. Monetisasi Konten Facebook bersifat undangan, Stars mensyaratkan 500 pengikut selama 30 hari berturut-turut selain kepatuhan, dan kontennya harus orisinal.',
+    'Yang terbangun selama 30 hari adalah kebiasaan, keterampilan, dan akun yang sehat. Besok seri berikutnya dimulai dengan fondasi yang sama: rekaman sendiri, hook jujur, isi lengkap di komentar.'],
+ g:'#KreatorPemula #KonsistenPosting',c:'Angka akhir sesuai data asli akun.'}
+];
+
+/* Paket Hari 1 persis dari file paket */
+var DAY1={
+vo:"Hari pertama. Akun ini masih kecil, dan saya tidak akan bohong soal itu. Selama tiga puluh hari, saya bangun akun pribadi ini pakai rekaman sendiri dan naskah yang saya tulis sendiri, tanpa reupload video orang. Monetisasi konten itu undangan, bukan angka ajaib. Jadi target saya cuma konsisten dan orisinal. Isi lengkapnya ada di komentar pertama. Besok hari kedua, pelan tapi jalan.",
+layar:[['0–3 dtk','HARI 1 — MULAI DARI NOL'],['4–11 dtk','30 hari • rekaman sendiri • tanpa reupload'],['12–20 dtk','Monetisasi konten = undangan, bukan angka ajaib'],['21–28 dtk','Isi lengkap di komentar pertama • Besok hari ke-2']],
+caption:'Hari 1 dari 30.\n\nAkun ini masih kecil, dan saya mulai dari nol, pakai rekaman sendiri dan naskah yang saya tulis sendiri. Tanpa reupload, tanpa janji penghasilan.\n\nIsi lengkap hari ini saya tulis di komentar pertama.\n\nBesok lanjut hari ke-2. Pelan tapi jalan.\n\n#FBPro #KontenOrisinal #Challenge30Hari #KreatorPemula',
+komentar:'ISI LENGKAP HARI 1 — Kenapa saya mulai dari konten orisinal\n\nBanyak yang mengira monetisasi Facebook itu tinggal kejar angka: sekian pengikut, sekian jam tayang, lalu uang masuk. Kenyataannya tidak sesederhana itu.\n\nMonetisasi Konten Facebook saat ini bersifat khusus undangan. Artinya, tidak ada ambang angka yang otomatis membuka monetisasi. Facebook menilai antara lain kepatuhan akun pada kebijakan monetisasi dan apakah kontennya benar-benar orisinal.\n\nYang masih punya syarat angka yang jelas salah satunya Stars: akun perlu 500 pengikut selama 30 hari berturut-turut, selain syarat kepatuhan lainnya. Itu target yang masuk akal untuk dikejar pelan-pelan, tapi tetap bukan jaminan penghasilan.\n\nKarena itu, selama 30 hari ini saya memilih jalan yang aman: rekaman pribadi, naskah yang saya tulis sendiri, dan voice AI natural yang membacakannya. Tanpa reupload video orang, tanpa konten comotan, dan tanpa engagement bait seperti memaksa orang like, komentar, atau share dengan iming-iming.\n\nTarget 30 hari ini bukan FYP dan bukan angka penghasilan. Targetnya kebiasaan: satu video orisinal setiap hari, hook yang jujur di awal, dan isi lengkap di komentar seperti ini.\n\nKalau kamu juga sedang membangun akun dari nol, kita jalan bareng. Besok hari ke-2: saya bahas kenapa hook 3 detik pertama menentukan orang lanjut nonton atau scroll lewat.\n\n— Hari 1 selesai. Pelan tapi jalan.',
+tags:'#FBPro #KontenOrisinal #Challenge30Hari #KreatorPemula'
+};
+
+var ANGKA={'3':'tiga','7':'tujuh','14':'empat belas','15':'lima belas','21':'dua puluh satu','28':'dua puluh delapan','29':'dua puluh sembilan','30':'tiga puluh','45':'empat puluh lima','60':'enam puluh','500':'lima ratus'};
+function ucap(s){return String(s).replace(/\b(500|60|45|30|29|28|21|15|14|7|3)\b/g,function(m){return ANGKA[m];});}
+function tagsFor(d){
+  var base=['#FBPro','#Challenge30Hari'];
+  DAYS[d-1].g.split(' ').forEach(function(t){if(base.indexOf(t)<0)base.push(t);});
+  return base.slice(0,5).join(' ');
+}
+var SHORT_VO=[
+"Hari pertama. Akun ini masih kecil, dan saya tidak akan bohong soal itu. Selama tiga puluh hari, saya bangun akun pribadi ini pakai rekaman sendiri dan naskah yang saya tulis sendiri, tanpa reupload video orang. Monetisasi konten itu undangan, bukan angka ajaib. Jadi target saya cuma konsisten dan orisinal. Isi lengkapnya ada di komentar pertama. Besok hari kedua, pelan tapi jalan.",
+"Video kamu bukan jelek. Tiga detik pertamanya saja yang tidak menahan orang. Hook yang baik langsung menyebut masalahnya, tanpa salam panjang dan tanpa basa-basi. Satu kalimat yang jelas di awal, lalu isi videonya menepati janji itu. Ini hari kedua dari challenge tiga puluh hari saya. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Reupload itu cepat naik, tapi akunnya yang jadi taruhan. Rekaman sendiri memang lebih lambat di awal, tapi penonton jadi kenal orangnya, dan akun ini punya identitas yang jelas. Mulainya cukup pakai HP yang ada dan cahaya dari jendela. Penonton mengikuti orangnya, bukan cuma videonya yang lewat. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Tidak ada angka ajaib untuk monetisasi konten. Ini faktanya. Monetisasi Konten Facebook bersifat khusus undangan, dan yang dinilai antara lain kepatuhan akun serta keaslian kontennya. Jadi yang saya kejar bukan angka ajaib, tapi akun yang sehat dan konten asli setiap hari. Akun sehat dulu, hasil mengikuti belakangan. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Target pertama saya bukan uang. Targetnya lima ratus pengikut yang betah tiga puluh hari. Stars mensyaratkan lima ratus pengikut selama tiga puluh hari berturut-turut, selain syarat kepatuhan lainnya. Pengikut yang betah datang karena kontennya jujur dan serinya jelas. Bukan iming-iming, tapi alasan untuk kembali besok. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Konsisten itu bukan soal semangat. Ini soal sistem yang kecil. Daftar ide tiga puluh hari sudah ada, naskah disiapkan sebelum rekam, dan checklist-nya sama setiap hari. Di hari yang sibuk, versinya dibuat lebih sederhana. Yang penting tetap terbit. Kecil, tapi jalan terus setiap hari. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Tujuh hari, tujuh video. Ini hasil jujurnya, tanpa dibagus-baguskan. Angka tayangan dan pengikut barunya saya tampilkan apa adanya di layar, sesuai data akun saya sendiri. Yang paling terasa berubah adalah keberanian tampil dan hook yang makin singkat. Minggu kedua saya perbaiki satu hal saja. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Tiga kesalahan ini yang paling sering bikin akun pemula kena masalah. Pertama, reupload video orang. Kedua, engagement bait, memaksa orang like dan komentar dengan iming-iming. Ketiga, janji berlebihan soal penghasilan atau FYP. Tiga-tiganya saya hindari sejak awal. Jalan aman memang pelan, tapi akunnya tenang. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Kalimat wajib komen bisa jadi bumerang buat akun kamu. Engagement bait itu memaksa orang like, komentar, atau share dengan iming-iming dan tekanan. Beda dengan pertanyaan diskusi yang tulus. Saya memilih komentar isi lengkap, dibaca karena butuh isinya. Penonton membuka komentar karena penasaran dengan isinya. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Naskah dua puluh sampai tiga puluh detik itu cukup tiga bagian. Hook satu kalimat, isi dua poin saja, lalu penutup yang menyebut besok bahas apa. Totalnya sekitar lima puluh sampai tujuh puluh kata. Pendek, padat, dan tidak bertele-tele. Yang penting hook-nya kuat dan isinya jelas. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Voice AI bisa terdengar natural, asal naskahnya ditulis seperti orang ngobrol. Kalimatnya pendek, bahasanya sehari-hari, dan ada jeda di tiap poin. Jangan dipercepat demi mengejar durasi. Pendekkan naskahnya, bukan temponya. Suara Ardi dan Gadis sama-sama bisa dipakai, pilih yang cocok dengan akunmu. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Teks layar yang kebanyakan justru bikin orang pergi. Teks membantu penonton tanpa suara memahami inti video, tapi kalau memenuhi layar, wajah kita tertutup. Aturan saya: hook besar di awal, poin pendek di tengah, maksimal dua baris. Satu tampilan teks untuk satu poin saja. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Jam posting terbaik itu bukan kata orang. Ini cara saya mengujinya. Beberapa hari saya posting di jam berbeda dengan format yang sama, lalu hasilnya saya catat setelah dua puluh empat jam. Yang dicari pola penonton akun ini sendiri. Data sendiri lebih berguna daripada mitos jam posting. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Empat belas hari jalan. Yang berubah bukan cuma angka, tapi cara saya bikin konten. Datanya saya tampilkan apa adanya di layar. Naskah lebih cepat ditulis, hook lebih berani, dan rekaman lebih sedikit mengulang. Itu modal besar untuk minggu ketiga dan seterusnya. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Setengah challenge selesai. Ini yang berhasil dan yang gagal. Saya evaluasi tiga hal: hook, topik, dan durasi. Mana yang menahan penonton, mana yang membuat mereka pergi. Sisa lima belas hari, saya perbaiki satu hal dulu. Bukan semuanya diganti sekaligus tanpa arah yang jelas. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Tidak punya ide? Kegiatan harianmu itu bahan konten yang paling aman. Pekerjaan, perjalanan, dan hal baru yang sedang dipelajari, semuanya bisa diceritakan. Yang membuatnya orisinal adalah sudut pandang kita sendiri. Satu kejadian sederhana cukup untuk satu video pendek setiap hari. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Komentar penonton itu naskah gratis, kalau kamu mau membacanya. Pertanyaan yang muncul berulang adalah tanda topik itu memang dibutuhkan. Jawabannya saya buat jadi video berikutnya, tetap dengan rekaman sendiri. Penonton merasa didengar, seri ini terasa hidup, bukan monolog satu arah saja. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Video sepi hari ini bisa jadi video yang dicari orang bulan depan. Sepi bisa karena hook-nya lemah, topiknya kurang tepat, atau jamnya kurang pas. Bukan karena kita gagal. Saya catat, lalu perbaiki satu hal berikutnya. Akun dibangun dari rangkaian video, bukan satu video ramai. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Aturan monetisasi itu panjang, tapi intinya cuma beberapa hal ini. Kontennya asli buatan kita, tidak melanggar aturan, dan tidak menipu penonton. Reupload, engagement bait, dan janji palsu adalah jalan pintas yang berisiko. Kalau ragu, saya selalu pilih jalan yang aman. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Pengikut yang betah lebih berharga daripada pengikut yang cuma lewat. Angka yang naik cepat tapi pergi lagi tidak membangun apa-apa. Pengikut betah karena serinya jelas dan janji di hook selalu ditepati isinya. Kepercayaan itu dibangun dari janji yang ditepati setiap hari. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Dua puluh satu hari. Akun ini belum besar, tapi sudah punya arah. Datanya saya tampilkan apa adanya di layar. Tema apa yang jalan, hook apa yang menahan, dan jam apa yang pas, mulai terlihat polanya. Minggu terakhir saya kuatkan yang sudah terbukti bekerja. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Semua video ini direkam pakai alat yang mungkin sudah kamu punya. HP biasa, cahaya dari jendela, dan penopang kamera seadanya. Yang paling penting suara yang jelas dan wajah yang terang, bukan kameranya. Alat bisa naik kelas belakangan, kebiasaan jalan duluan. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Konten comotan itu utang. Suatu hari ditagih platform. Kalau terinspirasi dari konten orang, buat ulang dengan rekaman, naskah, dan sudut pandang sendiri. Lebih lambat memang, tapi aman untuk akun dan jujur kepada penonton. Menyebut sumber tidak sama dengan punya izin. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Hook boleh menarik, tapi jangan menipu. Ini bedanya. Hook yang jujur membuat orang penasaran, lalu isi videonya menepati penasaran itu. Hook yang menipu judulnya heboh, isinya kosong, penonton pun pergi. Kepercayaan penonton jauh lebih berharga daripada video ramai sesaat saja. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Angka tayangan itu informasi, bukan vonis. Yang saya catat sederhana saja: tayangan, komentar, dan pengikut baru, lalu saya lihat polanya seminggu sekali. Satu video yang turun bukan berarti harus berhenti. Dari pola itu saya pilih satu perbaikan berikutnya untuk minggu depan. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Hari ini saya hampir tidak posting. Ini alasan saya tetap lanjut. Di hari yang berat, saya turunkan standarnya: satu video sederhana, tetap rekaman sendiri, tetap jujur. Yang dijaga rantai kebiasaannya, bukan kesempurnaannya. Istirahat itu perlu, tapi jangan sampai berhenti total di tengah jalan. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Challenge selesai bukan berarti berhenti. Ini rencana lanjutannya. Tema berikutnya saya pilih dari data, topik yang paling ditanggapi selama challenge ini. Lalu satu kualitas saya naikkan, bukan semuanya sekaligus. Targetnya tetap proses, bukan janji penghasilan apa pun kepada penonton. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Bandingkan video hari pertama dan hari ini. Bedanya terasa di sini. Hook lebih singkat, tempo bicara lebih tenang, dan naskah lebih cepat ditulis. Angkanya mungkin belum besar, tapi keterampilannya berubah nyata. Itu hasil proses nyata, bukan jalan pintas yang berisiko untuk akun. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Pelajaran terbesarnya bukan soal algoritma. Ini soal kebiasaan. Algoritma bisa berubah kapan saja, tapi kebiasaan membuat konten orisinal adalah milik kita sendiri. Hook jujur, konten asli, dan konsistensi setiap hari. Akun yang sehat dibangun harian, pelan tapi pasti dari hari pertama. Isi lengkapnya ada di komentar pertama. Besok kita lanjut, pelan tapi jalan.",
+"Tiga puluh hari selesai. Ini hasil akhirnya, apa adanya. Jumlah video, pengikut, dan tayangannya saya tampilkan di layar sesuai data asli akun ini. Monetisasi itu undangan, jadi tidak saya janjikan apa-apa. Yang terbangun adalah kebiasaan dan akun yang orisinal selama tiga puluh hari ini. Besok lanjut seri berikutnya. Terima kasih sudah mengikuti. Pelan tapi jalan."
+];
+var SAFE=[
+ 'Catatan jujur seri ini: challenge ini bukan janji FYP atau penghasilan. Monetisasi Konten Facebook bersifat undangan, jadi fokus saya akun yang patuh dan konten yang orisinal.',
+ 'Pengingat dari hari pertama: tidak ada angka ajaib untuk monetisasi konten karena sifatnya undangan. Yang bisa dikendalikan hanya konsistensi, hook yang jujur, dan keaslian konten.',
+ 'Seri ini tetap di jalur aman: rekaman sendiri, tanpa reupload, tanpa engagement bait, dan tanpa janji penghasilan. Hasil adalah bonus dari akun yang sehat.',
+ 'Fakta yang selalu saya pegang: Stars mensyaratkan 500 pengikut selama 30 hari berturut-turut plus kepatuhan, sedangkan Monetisasi Konten bersifat undangan. Sisanya adalah proses.'
+];
+function genDay(d){
+  var it=DAYS[d-1],next=DAYS[d]||null,tags=tagsFor(d);
+  if(d===1)return{hook:it.h,vo:DAY1.vo,layar:DAY1.layar,caption:DAY1.caption,komentar:DAY1.komentar,tags:DAY1.tags};
+  var vo=SHORT_VO[d-1];
+  var layar=[['0–3 dtk',it.l[0]],['4–11 dtk',it.l[1]],['12–20 dtk',it.l[2]],
+    ['21–28 dtk',next?('Isi lengkap di komentar pertama • Besok hari ke-'+(d+1)):'Isi lengkap di komentar pertama • 30 hari selesai']];
+  var caption='Hari '+d+' dari 30 — '+it.t+'.\n\n'+it.h+'\n\nIsi lengkap hari ini saya tulis di komentar pertama.\n\n'+
+    (next?('Besok lanjut hari ke-'+(d+1)+': '+next.t+'. Pelan tapi jalan.'):'Challenge 30 hari selesai. Besok lanjut seri berikutnya. Pelan tapi jalan.')+
+    '\n\n'+tags;
+  var komentar='ISI LENGKAP HARI '+d+' — '+it.t+'\n\n'+it.k[0]+'\n\n'+it.k[1]+'\n\n'+it.k[2]+'\n\n'+SAFE[(d-2)%4]+'\n\n'+
+    (next?('Besok hari ke-'+(d+1)+': '+next.t+'.'):'Besok seri berikutnya dimulai, dengan fondasi yang sama.')+
+    '\n\n— Hari '+d+' selesai. Pelan tapi jalan.';
+  return{hook:it.h,vo:vo,layar:layar,caption:caption,komentar:komentar,tags:tags};
+}
+function checklistFor(d){
+  return[
+   ['Sebelum rekam',['Wajah menghadap cahaya, bukan membelakangi jendela atau lampu.',
+     'Kamera sejajar mata, format vertikal 9:16, background rapi.',
+     'Naskah 20–30 detik sudah dipilih suaranya: Ardi atau Gadis.']],
+   ['Buat voice & rekam',['Putar Voice sekali untuk dengar hasil dan durasinya.',
+     'Upload video rekaman ke Render Video HD di atas, voice otomatis digabung.',
+     DAYS[d-1].c,
+     'Rekam bebas, tahan tatapan 1 detik di akhir. Video kepanjangan otomatis dipercepat saat render.']],
+   ['Edit & posting',['Render HD, dengar hasil akhirnya sekali: voice jelas, backsound kecil di bawahnya.',
+     'Teks hook dan teks layar sudah otomatis tampil di video hasil render.',
+     'Caption ditempel, hashtag 3–5 saja.',
+     'Komentar isi lengkap diposting langsung setelah video terbit.',
+     'Catat jam posting dan hasil 24 jam pertama: tayangan, komentar, pengikut baru.']]
+  ];
+}
+
+/* ---------- State ---------- */
+var LS_DONE='fbpro30-done-v1',LS_DAY='fbpro30-day-v1';
+var doneSet={};
+try{(JSON.parse(localStorage.getItem(LS_DONE)||'[]')).forEach(function(d){doneSet[d]=true;});}catch(e){}
+var day=1;
+try{var savedDay=parseInt(localStorage.getItem(LS_DAY),10);if(savedDay>=1&&savedDay<=30)day=savedDay;}catch(e){}
+var edits={},checks={};
+function saveDone(){try{localStorage.setItem(LS_DONE,JSON.stringify(Object.keys(doneSet).map(Number)));}catch(e){}}
+function saveDay(){try{localStorage.setItem(LS_DAY,String(day));}catch(e){}}
+function current(){
+  var g=genDay(day),e=edits[day]||{};
+  return{hook:e.hook!=null?e.hook:g.hook,vo:e.vo!=null?e.vo:g.vo,layar:g.layar,
+    caption:e.caption!=null?e.caption:g.caption,komentar:e.komentar!=null?e.komentar:g.komentar,tags:g.tags};
+}
+function layarText(c){return c.layar.map(function(r){return r[0]+': '+r[1];}).join('\n');}
+function allText(){
+  var c=current();
+  return 'CHALLENGE 30 HARI FB PRO — HARI '+day+': '+DAYS[day-1].t.toUpperCase()+'\n\n'+
+   'HOOK (3 DETIK PERTAMA)\n'+c.hook+'\n\n'+
+   'NASKAH VOICE AI (20–30 DETIK)\n'+c.vo+'\n\n'+
+   'TEKS LAYAR\n'+layarText(c)+'\nTeks kecil pojok bawah: Challenge 30 Hari FB Pro\n\n'+
+   'CAPTION VIDEO\n'+c.caption+'\n\n'+
+   'KOMENTAR ISI LENGKAP (KOMENTAR PERTAMA)\n'+c.komentar+'\n\n'+
+   'HASHTAG\n'+c.tags+'\n\n'+
+   'CHECKLIST REKAM\n'+checklistFor(day).map(function(g){
+     return g[0]+':\n'+g[1].map(function(i){return '[ ] '+i;}).join('\n');
+   }).join('\n');
+}
+
+/* ---------- Render ---------- */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function autoSize(el){el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px';}
+function renderGrid(){
+  var html='';
+  for(var d=1;d<=30;d++){
+    html+='<button type="button" class="dayBtn'+(d===day?' sel':'')+(doneSet[d]?' done':'')+'" data-day="'+d+'" aria-label="Hari '+d+': '+esc(DAYS[d-1].t)+(doneSet[d]?' (selesai)':'')+'">'+
+      (doneSet[d]?'<span class="tick">✓</span>':'')+d+'<small>HARI</small></button>';
+  }
+  $('dayGrid').innerHTML=html;
+  Array.prototype.forEach.call($('dayGrid').querySelectorAll('.dayBtn'),function(b){
+    b.onclick=function(){setDay(parseInt(b.getAttribute('data-day'),10));};
+  });
+  $('calList').innerHTML=DAYS.map(function(it,i){
+    var d=i+1;
+    return '<li><button type="button" data-day="'+d+'"><span class="no">'+d+'</span><span>'+esc(it.t)+'</span>'+
+      (doneSet[d]?'<span class="st">✓ Selesai</span>':'')+'</button></li>';
+  }).join('');
+  Array.prototype.forEach.call($('calList').querySelectorAll('button'),function(b){
+    b.onclick=function(){setDay(parseInt(b.getAttribute('data-day'),10));window.scrollTo({top:0,behavior:'smooth'});};
+  });
+  var n=Object.keys(doneSet).length;
+  $('progressText').textContent=n+' dari 30 hari selesai'+(n===30?' — challenge tuntas, selamat!':'');
+  $('progressFill').style.width=(n/30*100)+'%';
+  $('progressBar').setAttribute('aria-valuenow',String(n));
+}
+function renderChecklist(){
+  var state=checks[day]||{},idx=0,html='',total=0,doneCount=0;
+  checklistFor(day).forEach(function(g){
+    html+='<div class="checkGroup"><h4>'+esc(g[0])+'</h4>';
+    g[1].forEach(function(item){
+      var on=!!state[idx];total++;if(on)doneCount++;
+      html+='<button type="button" class="checkItem'+(on?' on':'')+'" data-idx="'+idx+'" aria-pressed="'+on+'">'+
+        '<span class="box">'+(on?'✓':'')+'</span><span class="txt">'+esc(item)+'</span></button>';
+      idx++;
+    });
+    html+='</div>';
+  });
+  $('checklist').innerHTML=html;
+  $('checkMeta').textContent=doneCount+'/'+total+' beres';
+  Array.prototype.forEach.call($('checklist').querySelectorAll('.checkItem'),function(b){
+    b.onclick=function(){
+      var i=b.getAttribute('data-idx');
+      checks[day]=checks[day]||{};checks[day][i]=!checks[day][i];
+      renderChecklist();
+    };
+  });
+}
+function voWords(){return $('fVo').value.trim().split(/\s+/).filter(Boolean).length;}
+function voEstSec(){return voWords()/2.4;}
+function voMeta(){
+  var words=voWords(),sec=Math.round(voEstSec());
+  $('voMeta').textContent=words+' kata • ±'+sec+' detik'+(sec>32?' — kepanjangan, potong kata-katanya':(sec<12?' — terlalu pendek':''));
+}
+function renderDay(){
+  var c=current();
+  $('dayKicker').textContent='Hari '+day+' dari 30'+(doneSet[day]?' • ✓ selesai':'');
+  $('dayTitle').textContent=DAYS[day-1].t;
+  $('btnPrev').disabled=day<=1;$('btnNext').disabled=day>=30;
+  $('fHook').value=c.hook;$('fVo').value=c.vo;$('fCaption').value=c.caption;$('fKomentar').value=c.komentar;
+  $('layarList').innerHTML=c.layar.map(function(r){
+    return '<li><span class="timeChip">'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></li>';
+  }).join('');
+  $('tagsText').textContent=c.tags;
+  $('btnDone').textContent=doneSet[day]?'✓ Hari Ini Sudah Selesai — Ketuk untuk Batal':'Tandai Hari Ini Selesai';
+  ['fHook','fVo','fCaption','fKomentar'].forEach(function(id){autoSize($(id));});
+  voMeta();renderGrid();renderChecklist();updateVoiceUI();if(typeof updateRenderInfo==='function')updateRenderInfo();
+}
+function setDay(d){if(d<1||d>30)return;stopVoice();day=d;saveDay();renderDay();updateVoiceUI();}
+
+/* ---------- Copy & download ---------- */
+var toastTimer=null;
+function toast(msg){
+  var t=$('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2200);
+}
+function copyText(text,msg){
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    ta.remove();
+    toast(ok?msg:'Copy gagal — blok teksnya lalu copy manual.');
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast(msg);},fallback);
+  }else fallback();
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'),function(b){
+  b.onclick=function(){
+    var c=current(),kind=b.getAttribute('data-copy');
+    var map={hook:[c.hook,'Hook ter-copy.'],vo:[c.vo,'Naskah voice over ter-copy.'],
+      layar:[layarText(c),'Teks layar ter-copy.'],caption:[c.caption,'Caption ter-copy.'],
+      komentar:[c.komentar,'Komentar isi lengkap ter-copy.'],tags:[c.tags,'Hashtag ter-copy.']};
+    copyText(map[kind][0],map[kind][1]);
+  };
+});
+function copyAll(){copyText(allText(),'Semua paket Hari '+day+' ter-copy.');}
+$('btnCopyAll').onclick=copyAll;
+$('btnCopyAllTop').onclick=copyAll;
+$('btnDownload').onclick=function(){
+  var blob=new Blob([allText()],{type:'text/plain;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='fb-pro-challenge-hari-'+day+'.txt';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  toast('Paket Hari '+day+' ter-download.');
+};
+$('btnResetText').onclick=function(){delete edits[day];renderDay();toast('Teks Hari '+day+' kembali ke bawaan.');};
+$('btnPrev').onclick=function(){setDay(day-1);};
+$('btnNext').onclick=function(){setDay(day+1);};
+$('btnDone').onclick=function(){
+  if(doneSet[day]){delete doneSet[day];toast('Tanda selesai Hari '+day+' dibatalkan.');}
+  else{
+    doneSet[day]=true;
+    var n=Object.keys(doneSet).length;
+    toast(n===30?'30 hari tuntas. Pelan tapi jalan, sampai juga.':'Hari '+day+' selesai. '+n+' dari 30 beres.');
+  }
+  saveDone();renderDay();
+};
+var resetArmed=false,resetTimer=null;
+$('btnResetProgress').onclick=function(){
+  if(!resetArmed){
+    resetArmed=true;this.textContent='Yakin reset semua progres? Ketuk lagi.';
+    var btn=this;resetTimer=setTimeout(function(){resetArmed=false;btn.textContent='Reset progres';},3500);
+    return;
+  }
+  clearTimeout(resetTimer);resetArmed=false;this.textContent='Reset progres';
+  doneSet={};saveDone();renderDay();toast('Progres direset. Mulai lagi dari hari pilihanmu.');
+};
+[['fHook','hook'],['fVo','vo'],['fCaption','caption'],['fKomentar','komentar']].forEach(function(cfg){
+  $(cfg[0]).addEventListener('input',function(){
+    edits[day]=edits[day]||{};edits[day][cfg[1]]=this.value;
+    autoSize(this);if(cfg[1]==='vo'){voMeta();updateVoiceUI();if(typeof updateRenderInfo==='function')updateRenderInfo();}
+  });
+});
+
+/* ---------- Voice AI natural Bahasa Indonesia ----------
+   Jalur utama: Edge TTS Ardi/Gadis langsung dari browser (sama seperti
+   tools Karyawan Konten Bola), tempo asli +0% tidak dipercepat, hasil MP3
+   bisa di-download. Cadangan putar: speechSynthesis id-ID perangkat. */
+function pad(n){return (n<10?"0":"")+n;}
+function escXml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");}
+/* Edge TTS lewat WebSocket langsung dari browser */
+var EDGE_TOKEN="6A5AA1D4EAFF4E9FB37E23D68491D6F4";
+function uuidHex(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID().replace(/-/g,"");
+  var a=new Uint8Array(16);crypto.getRandomValues(a);
+  return Array.prototype.map.call(a,function(b){return pad(b.toString(16))}).join("");
+}
+function edgeTimestamp(){
+  var d=new Date(),days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+      mons=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return days[d.getUTCDay()]+" "+mons[d.getUTCMonth()]+" "+pad(d.getUTCDate())+" "+d.getUTCFullYear()+" "+
+    pad(d.getUTCHours())+":"+pad(d.getUTCMinutes())+":"+pad(d.getUTCSeconds())+" GMT+0000 (Coordinated Universal Time)";
+}
+/* Sec-MS-GEC v2 (format yang diwajibkan endpoint sejak Okt 2026, sama seperti
+   edge-tts 7.3): token "<16 hex>-<64 hex>" dari ticks Windows yang dibulatkan
+   ke bawah ke kelipatan 5 menit + TrustedClientToken, dihitung murni di
+   browser tanpa crypto.subtle agar jalan di semua konteks. */
+var EDGE_GEC_VERSION="2-143.0.3650.75";
+var GEC_SHA256_INITIAL=[0x6A09E667,0xBB67AE85,0x3C6EF372,0xA54FF53A,0x510E527F,0x9B05688C,0x1F83D9AB,0x5BE0CD19];
+var GEC_SHA256_STATE=[0xFD9FBEA2,0x91243CE7,0xBE499094,0xCD2E1E0A,0x6C006F49,0x04BD35AB,0xFEB0A7E4,0x03EFFBD2];
+var GEC_SHA256_SCHEDULE=[0xEB24BF9E,0x1558691F,0xA0C09EE2,0x0CFA32BA,0xA622EE8C,0xD1DD9491,0xC0DD25A0,0xF9E70AB6,0xF0C31573,0x7058CE4E,0x7188E606,0x00E5AB33,0xD258B060,0x72766564];
+var GEC_SHA256_K=[0x428A2F98,0x71374491,0xB5C0FBCF,0xE9B5DBA5,0x3956C25B,0x59F111F1,0x923F82A4,0xAB1C5ED5,0xD807AA98,0x12835B01,0x243185BE,0x550C7DC3,0x72BE5D74,0x80DEB1FE,0x9BDC06A7,0xC19BF174,0xE49B69C1,0xEFBE4786,0x0FC19DC6,0x240CA1CC,0x2DE92C6F,0x4A7484AA,0x5CB0A9DC,0x76F988DA,0x983E5152,0xA831C66D,0xB00327C8,0xBF597FC7,0xC6E00BF3,0xD5A79147,0x06CA6351,0x14292967,0x27B70A85,0x2E1B2138,0x4D2C6DFC,0x53380D13,0x650A7354,0x766A0ABB,0x81C2C92E,0x92722C85,0xA2BFE8A1,0xA81A664B,0xC24B8B70,0xC76C51A3,0xD192E819,0xD6990624,0xF40E3585,0x106AA070,0x19A4C116,0x1E376C08,0x2748774C,0x34B0BCB5,0x391C0CB3,0x4ED8AA4A,0x5B9CCA4F,0x682E6FF3,0x748F82EE,0x78A5636F,0x84C87814,0x8CC70208,0x90BEFFFA,0xA4506CEB,0xBEF9A3F7,0xC67178F2];
+var GEC_SHA256_BLOCK_K=GEC_SHA256_K.slice();GEC_SHA256_BLOCK_K[14]=0xC9DC06A7;
+var GEC_CS64_COEFF=[[0xE82E91B1,0xB32700D0],[0x44DE24C6,0x88DFF51D],[0x3BEB65BC,0x29514038],[0xC89C5933,0xB328CBDF],[0x8D1EC211,0xD405B4D5],[0x314EF5D5,0x26E55F3C],[0xE92491B1,0x607801C6],[0xF0A5B9D5,0x82B2C1FB],[0x06064CF3,0xFA51A3DA],[0xDA79FA60,0x207CC464],[0xBED20560,0x3C3C74F3],[0x89F9C9F8,0xD2D14B61],[0x35FA38C6,0xBB04A2C1],[0xCB49E3C6,0xC5626167]];
+function gecRol16(v){return ((v<<16)|(v>>>16))>>>0}
+function gecSigma0(v){return (((v>>>7)|(v<<25))^((v>>>18)|(v<<14))^(v>>>3))>>>0}
+function gecSigma1(v){return (((v>>>17)|(v<<15))^((v>>>19)|(v<<13))^(v>>>10))>>>0}
+function gecCh(x,y,z){return (z^(x&(y^z)))>>>0}
+function gecMaj(x,y,z){return ((x&y)|(z&(x|y)))>>>0}
+function gecBigSigmaE(x){return (((x>>>6)|(x<<26))^((x>>>11)|(x<<21))^((x>>>25)|(x<<7)))>>>0}
+function gecBigSigmaA(x){return (((x>>>2)|(x<<30))^((x>>>13)|(x<<19))^((x>>>22)|(x<<10)))>>>0}
+function gecRounds(state,words,first,constants){
+  var a=state[0],b=state[1],c=state[2],d=state[3],e=state[4],f=state[5],g=state[6],h=state[7];
+  for(var i=first;i<64;i++){
+    var t1=(h+gecBigSigmaE(e)+gecCh(e,f,g)+constants[i]+words[i])>>>0;
+    var t2=(gecBigSigmaA(a)+gecMaj(a,b,c))>>>0;
+    h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+  }
+  return [a,b,c,d,e,f,g,h];
+}
+function gecExpand(words,first){
+  for(var i=first;i<64;i++){
+    words[i]=(gecSigma1(words[i-2])+words[i-7]+gecSigma0(words[i-15])+words[i-16])>>>0;
+  }
+}
+function gecShaInit(data){
+  var words=[],i;
+  for(i=0;i<16;i++)words.push(0);
+  words[14]=((data[0]<<16)|(data[1]<<8)|data[2])>>>0;
+  words[15]=(((data[3]<<24)|(data[4]<<16)|(data[5]<<8)|data[6])>>>0);
+  for(i=16;i<30;i++){
+    var value=GEC_SHA256_SCHEDULE[i-16];
+    if(i-2>=14){
+      var s1=gecSigma1(words[i-2]);
+      value=(value+(i===16?(s1^0x000B92C0)>>>0:s1))>>>0;
+    }
+    if(i-7>=14)value=(value+words[i-7])>>>0;
+    if(i-15>=14){
+      var s0=gecSigma0(words[i-15]);
+      value=(value+(i===29?(s0^0x059C0B80)>>>0:s0))>>>0;
+    }
+    words.push(value>>>0);
+  }
+  words.push((gecSigma1(words[28])+words[23]+gecSigma0(words[15])+words[14]+0xC9DC06A7-GEC_SHA256_K[14])>>>0);
+  gecExpand(words,31);
+  var working=gecRounds(GEC_SHA256_STATE,words,14,GEC_SHA256_BLOCK_K);
+  var state=[];
+  for(i=0;i<8;i++)state.push((GEC_SHA256_INITIAL[i]+working[i])>>>0);
+  return state;
+}
+function gecShaDigest(data){
+  var length=57+data.length;
+  var padded=data.slice(7);
+  padded.push(0x80);
+  var zeros=(((55-length)%64)+64)%64;
+  for(var i=0;i<zeros;i++)padded.push(0);
+  var bitLen=length*8;
+  for(i=7;i>=0;i--)padded.push(Math.floor(bitLen/Math.pow(2,i*8))%256);
+  var state=gecShaInit(data.slice(0,7));
+  for(var off=0;off<padded.length;off+=64){
+    var words=[];
+    for(i=0;i<16;i++){
+      var j=off+i*4;
+      words.push(((padded[j]<<24)|(padded[j+1]<<16)|(padded[j+2]<<8)|padded[j+3])>>>0);
+    }
+    gecExpand(words,16);
+    var working=gecRounds(state,words,0,GEC_SHA256_K);
+    for(i=0;i<8;i++)state[i]=(state[i]+working[i])>>>0;
+  }
+  var digest=[];
+  state.forEach(function(w){digest.push((w>>>24)&255,(w>>>16)&255,(w>>>8)&255,w&255)});
+  return digest;
+}
+function gecWordsLe4Even(data){
+  var padded=data.slice();
+  while(padded.length%4)padded.push(0);
+  var words=[];
+  for(var i=0;i<padded.length;i+=4){
+    words.push((padded[i]|(padded[i+1]<<8)|(padded[i+2]<<16)|(padded[i+3]<<24))>>>0);
+  }
+  if(words.length%2)words.push(0);
+  return words;
+}
+function gecCs64(data,digest){
+  var keyA=((digest[0]|(digest[1]<<8)|(digest[2]<<16)|(digest[3]<<24))|1)>>>0;
+  var keyB=((digest[4]|(digest[5]<<8)|(digest[6]<<16)|(digest[7]<<24))|1)>>>0;
+  var factors=[Math.imul(keyA,0x82893933)>>>0,Math.imul(keyB,0x82893933)>>>0];
+  var terms=[],offsets=[];
+  GEC_CS64_COEFF.forEach(function(pair,idx){
+    terms.push(Math.imul(pair[0],factors[idx%2])>>>0);
+    offsets.push(pair[1]>>>0);
+  });
+  var input=[0].concat(data);
+  gecWordsLe4Even(input).forEach(function(word,idx){
+    var term=Math.imul(word,idx%2===0?keyA:keyB)>>>0;
+    var offset=Math.imul(gecRol16(word),idx%2===0?0xEF0569FB:0xC31713DB)>>>0;
+    if(idx===0){
+      term=(term+Math.imul(0xF2F90B1A,factors[0]))>>>0;
+      offset=(offset+0x0B1A0000)>>>0;
+    }
+    terms.push(term);offsets.push(offset);
+  });
+  var swapAcc=0,swapLast=0,state=0,acc=0;
+  for(var i=0;i<terms.length;i+=2){
+    var x=terms[i],y=terms[i+1];
+    var t=gecRol16((offsets[i]+x)>>>0);
+    var q=Math.imul(t,0x76F50F34)>>>0;
+    swapAcc=(swapAcc+(Math.imul(gecRol16(q),0xC3EFEA97)+q))>>>0;
+    t=gecRol16((offsets[i+1]+y)>>>0);
+    q=Math.imul(t,0x1881CE3C)>>>0;
+    swapLast=(Math.imul(gecRol16(q),0x35BD1EC9)+q)>>>0;
+    swapAcc=(swapAcc+swapLast)>>>0;
+    state=(Math.imul(state,keyA)+x)>>>0;
+    state=Math.imul(gecRol16(state),0xCF98B111)>>>0;
+    state=Math.imul(gecRol16(state),0x87085B9F)>>>0;
+    state=Math.imul(gecRol16(state),0x12CEB96D)>>>0;
+    state=Math.imul(gecRol16(state),0x257E1D83)>>>0;
+    acc=(acc+state)>>>0;
+    t=(Math.imul(state,keyB)+y)>>>0;
+    t=Math.imul(gecRol16(t),0xA27416F5)>>>0;
+    t=Math.imul(gecRol16(t),0xD38396FF)>>>0;
+    state=Math.imul(gecRol16(Math.imul(gecRol16(t),0x7C932B89)>>>0),0xBFA49F69)>>>0;
+    acc=(acc+state)>>>0;
+  }
+  return [(swapLast^state)>>>0,(swapAcc^acc)>>>0];
+}
+function gecHexUpper(bytes){
+  return bytes.map(function(b){return (b<16?"0":"")+b.toString(16)}).join("").toUpperCase();
+}
+function secMsGecV2FromTicks(ticksStr){
+  var str=ticksStr+EDGE_TOKEN;
+  var data=[];
+  for(var i=0;i<str.length;i++)data.push(str.charCodeAt(i)&255);
+  var digest=gecShaDigest(data);
+  var cs64=gecCs64(data,digest);
+  var cs64Bytes=[];
+  cs64.forEach(function(w){cs64Bytes.push(w&255,(w>>>8)&255,(w>>>16)&255,(w>>>24)&255)});
+  return gecHexUpper(cs64Bytes)+"-"+gecHexUpper(digest);
+}
+function secMsGec(){
+  var sec=Math.floor(Date.now()/1000)+11644473600;
+  sec-=sec%300;
+  return secMsGecV2FromTicks(String(sec)+"0000000");
+}
+function edgeFullVoiceName(voiceId){
+  var m=/^([a-z]{2,})-([A-Z]{2,})-(.+Neural)$/.exec(voiceId);
+  if(!m)return voiceId;
+  return "Microsoft Server Speech Text to Speech Voice ("+m[1]+"-"+m[2]+", "+m[3]+")";
+}
+function edgeAttemptUrl(attempt){
+  var gec=secMsGec();
+  if(attempt>=2){
+    return {label:"endpoint baru api.msedgeservices.com",
+      url:"wss://api.msedgeservices.com/tts/cognitiveservices/websocket/v1?Ocp-Apim-Subscription-Key="+EDGE_TOKEN+
+        "&Sec-MS-GEC="+gec+"&Sec-MS-GEC-Version="+EDGE_GEC_VERSION+"&ConnectionId="+uuidHex()};
+  }
+  return {label:"endpoint speech.platform.bing.com",
+    url:"wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken="+EDGE_TOKEN+
+      "&Sec-MS-GEC="+gec+"&Sec-MS-GEC-Version="+EDGE_GEC_VERSION+"&ConnectionId="+uuidHex()};
+}
+
+function edgeSynthesizeOnce(text,voiceId,attempt){
+  return new Promise(function(resolve,reject){
+    var target=edgeAttemptUrl(attempt||0);
+    var ws,parts=[],done=false;
+    var timer=setTimeout(function(){finish(new Error("timeout 25 detik ("+target.label+")"));},25000);
+    function finish(err,val){
+      if(done)return;done=true;clearTimeout(timer);
+      try{if(ws)ws.close();}catch(e){}
+      if(err)reject(err);else resolve(val);
+    }
+    try{ws=new WebSocket(target.url);}catch(e){finish(e);return;}
+    ws.binaryType="arraybuffer";
+    ws.onopen=function(){
+      var ts=edgeTimestamp();
+      ws.send("X-Timestamp:"+ts+"\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n"+
+        '{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"false"},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}}\r\n');
+      var ssml="<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='id-ID'>"+
+        "<voice name='"+edgeFullVoiceName(voiceId)+"'><prosody pitch='+0Hz' rate='+0%' volume='+0%'>"+
+        escXml(text)+"</prosody></voice></speak>";
+      ws.send("X-RequestId:"+uuidHex()+"\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:"+ts+"Z\r\nPath:ssml\r\n\r\n"+ssml);
+    };
+    ws.onmessage=function(ev){
+      if(typeof ev.data==="string"){
+        if(ev.data.indexOf("Path:turn.end")>-1){
+          if(parts.length)finish(null,new Blob(parts,{type:"audio/mpeg"}));
+          else finish(new Error("suara online selesai tanpa audio"));
+        }
+      }else{
+        var buf=new Uint8Array(ev.data);
+        if(buf.length<2)return;
+        var hlen=(buf[0]<<8)|buf[1];
+        if(2+hlen>buf.length)return;
+        var header=new TextDecoder().decode(buf.subarray(2,2+hlen));
+        if(header.indexOf("Path:audio")>-1&&buf.length>2+hlen)parts.push(buf.subarray(2+hlen));
+      }
+    };
+    ws.onerror=function(){setTimeout(function(){if(!done)finish(new Error("koneksi suara online error"));},900);};
+    ws.onclose=function(){
+      if(done)return;
+      if(parts.length)finish(null,new Blob(parts,{type:"audio/mpeg"}));
+      else finish(new Error("koneksi suara online tertutup sebelum audio diterima"));
+    };
+  });
+}
+function edgeSynthesize(text,voiceId){
+  var attempt=0;
+  function go(){
+    return edgeSynthesizeOnce(text,voiceId,attempt).catch(function(e){
+      if(attempt>=2)throw e;
+      attempt++;
+      return new Promise(function(res){setTimeout(res,attempt===1?600:1400);}).then(go);
+    });
+  }
+  return go();
+}
+var LS_VOICE='fbpro30-voice-v1';
+var voiceCache={},voiceBusy=false;
+try{var savedVoice=localStorage.getItem(LS_VOICE);
+  if(savedVoice==='id-ID-ArdiNeural'||savedVoice==='id-ID-GadisNeural')$('voiceSel').value=savedVoice;}catch(e){}
+function voiceName(){return $('voiceSel').value.indexOf('Gadis')>-1?'Gadis':'Ardi';}
+function voiceKey(){return day+'|'+$('voiceSel').value+'|'+current().vo;}
+function cleanVoiceText(t){
+  var hadBracket=/\[[^\]]*\]/.test(t);
+  var out=String(t).replace(/\[[^\]]*\]/g,' ')
+    .replace(/#\S+/g,' ').replace(/&/g,' dan ').replace(/[—–]/g,', ')
+    .replace(/\s+/g,' ').trim();
+  return{text:ucap(out),hadBracket:hadBracket};
+}
+function fmtSec(sec){return (Math.round(sec*10)/10).toString().replace('.',',');}
+function setVoiceStatus(msg){$('voiceStatus').textContent=msg;}
+function setVoiceBusy(busy,label){
+  voiceBusy=busy;
+  $('btnPlayVoice').disabled=busy;
+  $('btnDownloadVoice').disabled=busy;
+  $('voiceSel').disabled=busy;
+  if(busy)$('btnPlayVoice').textContent=label||'Membuat voice…';
+  else $('btnPlayVoice').textContent='▶ Putar Voice';
+}
+function updateVoiceUI(){
+  if(voiceBusy)return;
+  var hit=voiceCache[voiceKey()],audio=$('voiceAudio');
+  if(hit){
+    if(audio.getAttribute('data-key')!==voiceKey()){
+      audio.src=hit.url;audio.setAttribute('data-key',voiceKey());
+    }
+    audio.hidden=false;
+    setVoiceStatus('Voice '+voiceName()+' siap'+(hit.dur?' • durasi '+fmtSec(hit.dur)+' detik':'')+' • tempo asli, tidak dipercepat. MP3 siap di-download.');
+  }else{
+    audio.hidden=true;audio.removeAttribute('data-key');
+    setVoiceStatus('Voice '+voiceName()+' natural, tempo asli tidak dipercepat. Estimasi durasi ±'+Math.round(voEstSec())+' detik. Tekan Putar Voice untuk membuat suaranya.');
+  }
+}
+function measureDuration(url){
+  return new Promise(function(resolve){
+    var a=new Audio();a.preload='metadata';a.src=url;
+    var done=false;
+    function finish(v){if(!done){done=true;resolve(v);}}
+    a.onloadedmetadata=function(){
+      if(isFinite(a.duration)&&a.duration>0)finish(a.duration);
+      else{ /* MP3 streaming kadang Infinity sampai di-seek */
+        a.ontimeupdate=function(){a.ontimeupdate=null;finish(isFinite(a.duration)?a.duration:0);};
+        try{a.currentTime=1e7;}catch(e){finish(0);}
+        setTimeout(function(){finish(isFinite(a.duration)?a.duration:0);},2500);
+      }
+    };
+    a.onerror=function(){finish(0);};
+    setTimeout(function(){finish(0);},4000);
+  });
+}
+function generateVoice(){
+  var key=voiceKey(),hit=voiceCache[key];
+  if(hit)return Promise.resolve(hit);
+  var clean=cleanVoiceText(current().vo);
+  if(!clean.text)return Promise.reject(new Error('naskah kosong'));
+  if(clean.hadBracket)toast('Bagian [kurung] dilewati voice — isi dulu kalau mau disebut.');
+  setVoiceBusy(true,'Membuat voice '+voiceName()+'…');
+  setVoiceStatus('Membuat voice '+voiceName()+' natural… biasanya beberapa detik.');
+  return edgeSynthesize(clean.text,$('voiceSel').value).then(function(blob){
+    var entry={blob:blob,url:URL.createObjectURL(blob),dur:0};
+    voiceCache[key]=entry;
+    return measureDuration(entry.url).then(function(dur){
+      entry.dur=dur;setVoiceBusy(false);updateVoiceUI();
+      return entry;
+    });
+  }).catch(function(e){
+    setVoiceBusy(false);updateVoiceUI();
+    throw e;
+  });
+}
+function speakFallback(){
+  if(!('speechSynthesis' in window)){
+    setVoiceStatus('Voice online gagal dibuat dan perangkat ini tidak punya suara cadangan. Coba lagi sebentar lagi.');
+    toast('Voice gagal dibuat, coba lagi.');
+    return;
+  }
+  var clean=cleanVoiceText(current().vo);
+  var voices=speechSynthesis.getVoices().filter(function(v){return /^id/i.test(v.lang||'');});
+  var want=voiceName().toLowerCase();
+  var pick=voices.filter(function(v){return v.name.toLowerCase().indexOf(want)>-1;})[0]||voices[0]||null;
+  var u=new SpeechSynthesisUtterance(clean.text);
+  u.lang='id-ID';u.rate=1;u.pitch=1;
+  if(pick)u.voice=pick;
+  speechSynthesis.cancel();
+  $('btnStopVoice').disabled=false;
+  setVoiceStatus('Voice online sedang gagal, yang terdengar suara Indonesia dari perangkat ini'+(pick?' ('+pick.name+')':'')+'. Untuk MP3, coba Download lagi nanti.');
+  u.onend=function(){$('btnStopVoice').disabled=true;};
+  u.onerror=function(){$('btnStopVoice').disabled=true;};
+  speechSynthesis.speak(u);
+}
+function stopVoice(){
+  var audio=$('voiceAudio');
+  try{audio.pause();audio.currentTime=0;}catch(e){}
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  $('btnStopVoice').disabled=true;
+  $('btnPlayVoice').textContent='▶ Putar Voice';
+}
+$('btnPlayVoice').onclick=function(){
+  var audio=$('voiceAudio');
+  if(!audio.hidden&&!audio.paused){audio.pause();this.textContent='▶ Putar Voice';return;}
+  if(!audio.hidden&&audio.getAttribute('data-key')===voiceKey()){
+    audio.play();$('btnStopVoice').disabled=false;this.textContent='❚❚ Jeda';return;
+  }
+  stopVoice();
+  generateVoice().then(function(entry){
+    audio.src=entry.url;audio.setAttribute('data-key',voiceKey());audio.hidden=false;
+    audio.play();
+    $('btnStopVoice').disabled=false;
+    $('btnPlayVoice').textContent='❚❚ Jeda';
+  }).catch(function(){speakFallback();});
+};
+$('btnStopVoice').onclick=stopVoice;
+$('voiceAudio').addEventListener('ended',function(){
+  $('btnStopVoice').disabled=true;$('btnPlayVoice').textContent='▶ Putar Voice';
+});
+$('btnDownloadVoice').onclick=function(){
+  generateVoice().then(function(entry){
+    var a=document.createElement('a');
+    a.href=entry.url;
+    a.download='fb-pro-hari-'+day+'-voice-'+voiceName().toLowerCase()+'.mp3';
+    document.body.appendChild(a);a.click();a.remove();
+    toast('MP3 voice Hari '+day+' ('+voiceName()+') ter-download.');
+  }).catch(function(e){
+    setVoiceStatus('Download MP3 gagal: suara online tidak terhubung ('+(e&&e.message?e.message:e)+'). Tekan Putar Voice untuk dengar suara cadangan perangkat, atau coba download lagi.');
+    toast('Download MP3 gagal, coba lagi.');
+  });
+};
+$('voiceSel').addEventListener('change',function(){
+  stopVoice();
+  try{localStorage.setItem(LS_VOICE,this.value);}catch(e){}
+  updateVoiceUI();if(typeof updateRenderInfo==='function')updateRenderInfo();
+});
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+
+
+/* ---------- Render Video HD: upload rekaman + voice AI + backsound ----------
+   Canvas 1080x1920 + WebAudio mix + MediaRecorder, semua di browser.
+   Video dipercepat/diperlambat agar pas durasi voice; voice tempo asli,
+   gain diperbesar + compressor agar jelas tanpa pecah. Backsound bawaan
+   disintesis (pad/petikan) atau upload sendiri, volume kecil di bawah voice. */
+var recUrl=null,recName='',recDur=0,recW=0,recH=0;
+var bsUploadBuf=null,bsUploadName='',bsMuted=false;
+var rendering=false,renderCancel=false,liveVoiceGain=null,liveBsGain=null;
+var bsPreviewCtx=null,bsPreviewSrc=null;
+
+function estVoiceDur(){
+  var hit=voiceCache[voiceKey()];
+  return (hit&&hit.dur)?hit.dur:voEstSec();
+}
+function speedInfo(){
+  if(!recDur)return null;
+  var vd=estVoiceDur(),rate=recDur/vd;
+  return{vd:vd,rate:rate};
+}
+function updateRenderInfo(){
+  var btn=$('btnRender');
+  if(rendering)return;
+  if(!recUrl){
+    btn.disabled=true;btn.textContent='Upload Video Dulu, Baru Render HD';
+    return;
+  }
+  btn.disabled=false;
+  btn.textContent='Render Video HD Hari '+day+' ('+voiceName()+')';
+  var sp=speedInfo(),info=$('rvInfo');
+  if(sp&&info){
+    var rateTxt=fmtSec(sp.rate)+'×';
+    var how=sp.rate>1.03?('Rekaman lebih panjang, jadi <b>video dipercepat '+rateTxt+'</b> agar pas durasi voice. Voice tidak dipercepat.')
+      :(sp.rate<0.97?('Rekaman lebih pendek, video diperlambat '+rateTxt+' agar pas durasi voice.')
+      :'Durasi rekaman sudah pas dengan voice, kecepatan normal.');
+    info.innerHTML='<b>'+esc(recName)+'</b><br>Rekaman '+fmtSec(recDur)+' detik'+
+      (recW?' • '+recW+'×'+recH:'')+'<br>Voice Hari '+day+' ('+voiceName()+') ±'+fmtSec(sp.vd)+' detik<br>'+how+
+      '<br>Hasil: <b>1080×1920 HD vertikal</b>, teks hook &amp; teks layar otomatis, suara asli rekaman dimatikan.'+
+      '<br><button class="linkBtn danger" id="btnRemoveVideo" type="button">Hapus video ini</button>';
+    var rm=$('btnRemoveVideo');
+    if(rm)rm.onclick=function(){
+      if(recUrl)URL.revokeObjectURL(recUrl);
+      recUrl=null;recDur=0;recW=0;recH=0;
+      $('rvPreview').removeAttribute('src');$('rvPreview').load();
+      $('rvPreviewWrap').classList.remove('show');
+      $('rvFile').value='';updateRenderInfo();
+    };
+  }
+}
+function setRecFile(file){
+  if(!file)return;
+  if(file.type&&file.type.indexOf('video')!==0&&!/\.(mp4|mov|webm|mkv)$/i.test(file.name)){
+    toast('File itu bukan video. Pilih video rekamanmu.');return;
+  }
+  if(recUrl)URL.revokeObjectURL(recUrl);
+  recUrl=URL.createObjectURL(file);recName=file.name;recDur=0;recW=0;recH=0;
+  var pv=$('rvPreview');pv.src=recUrl;pv.muted=true;
+  $('rvPreviewWrap').classList.add('show');
+  $('rvInfo').innerHTML='<b>'+esc(recName)+'</b><br>Membaca durasi video…';
+  pv.onloadedmetadata=function(){
+    recDur=pv.duration||0;recW=pv.videoWidth||0;recH=pv.videoHeight||0;
+    updateRenderInfo();
+    toast('Video siap. Tekan Render Video HD.');
+  };
+  pv.onerror=function(){
+    $('rvInfo').innerHTML='<b>'+esc(recName)+'</b><br>Video ini tidak bisa dibaca browser. Coba format MP4 dari kamera HP.';
+    $('btnRender').disabled=true;
+  };
+}
+$('btnPickVideo').onclick=function(){$('rvFile').click();};
+$('rvFile').addEventListener('change',function(){setRecFile(this.files&&this.files[0]);});
+['dragover','dragenter'].forEach(function(ev){
+  $('rvDrop').addEventListener(ev,function(e){e.preventDefault();this.classList.add('over');});
+});
+['dragleave','drop'].forEach(function(ev){
+  $('rvDrop').addEventListener(ev,function(e){e.preventDefault();this.classList.remove('over');});
+});
+$('rvDrop').addEventListener('drop',function(e){
+  var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  setRecFile(f);
+});
+
+/* --- Backsound --- */
+$('bsSel').addEventListener('change',function(){
+  $('bsUploadRow').style.display=this.value==='upload'?'flex':'none';
+  stopBsPreview();
+});
+$('btnPickBs').onclick=function(){$('bsFile').click();};
+$('bsFile').addEventListener('change',function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  bsUploadName=f.name;
+  $('bsInfo').textContent='Membaca '+f.name+'…';
+  f.arrayBuffer().then(function(ab){
+    bsUploadBuf=ab;
+    var AC=window.AudioContext||window.webkitAudioContext;
+    var ctx=new AC();
+    return ctx.decodeAudioData(ab.slice(0)).then(function(buf){
+      $('bsInfo').textContent=f.name+' • '+fmtSec(buf.duration)+' detik • otomatis di-loop & dipotong pas voice.';
+      ctx.close();toast('Backsound sendiri siap dipakai.');
+    });
+  }).catch(function(){
+    bsUploadBuf=null;
+    $('bsInfo').textContent='File audio itu tidak bisa dibaca. Coba MP3 atau WAV lain.';
+  });
+});
+$('btnBsMute').onclick=function(){
+  bsMuted=!bsMuted;
+  this.textContent=bsMuted?'Backsound: Mati (ketuk untuk nyalakan)':'Mute Backsound';
+  this.classList.toggle('mutedOn',bsMuted);
+  this.setAttribute('aria-pressed',String(bsMuted));
+  if(liveBsGain)liveBsGain.gain.value=bsMuted?0:($('bsVol').value/100);
+  if(bsMuted)stopBsPreview();
+};
+$('voiceVol').addEventListener('input',function(){
+  $('voiceVolVal').textContent=this.value+'%';
+  if(liveVoiceGain)liveVoiceGain.gain.value=this.value/100;
+});
+$('bsVol').addEventListener('input',function(){
+  $('bsVolVal').textContent=this.value+'%';
+  if(liveBsGain&&!bsMuted)liveBsGain.gain.value=this.value/100;
+});
+
+/* Backsound bawaan disintesis: progresi C-G-Am-F yang hangat & aman. */
+function synthBacksound(type,dur){
+  var sr=44100,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  var ctx=new OC(2,Math.ceil(sr*Math.max(dur,1)),sr);
+  var master=ctx.createGain();master.gain.value=0.85;
+  var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=type==='semangat'?3200:1800;
+  master.connect(lp);lp.connect(ctx.destination);
+  master.gain.setValueAtTime(0,0);
+  master.gain.linearRampToValueAtTime(0.85,Math.min(0.6,dur/4));
+  if(dur>2){
+    master.gain.setValueAtTime(0.85,Math.max(0.6,dur-1.6));
+    master.gain.linearRampToValueAtTime(0.0001,dur);
+  }
+  var chords=[[261.63,329.63,392.00],[196.00,246.94,293.66],[220.00,261.63,329.63],[174.61,220.00,261.63]];
+  var roots=[130.81,98.00,110.00,87.31];
+  function tone(freq,t,len,vol,wave,attack){
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=wave;o.frequency.value=freq;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol,t+(attack||0.02));
+    g.gain.exponentialRampToValueAtTime(0.0001,t+len);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+len+0.05);
+  }
+  var bar=type==='tenang'?4:2,i,t;
+  for(i=0,t=0;t<dur;i++,t+=bar){
+    var ch=chords[i%4],root=roots[i%4],j;
+    if(type==='tenang'){
+      for(j=0;j<ch.length;j++){
+        tone(ch[j],t,bar+0.4,0.16,'sine',0.9);
+        tone(ch[j]*2,t,bar+0.4,0.035,'triangle',1.1);
+      }
+      tone(root,t,bar+0.4,0.20,'sine',0.7);
+    }else if(type==='hangat'){
+      tone(root,t,bar,0.30,'sine',0.03);
+      var pat=[0,1,2,1,0,2,1,2];
+      for(j=0;j<8;j++){
+        var tt=t+j*(bar/8);if(tt>=dur)break;
+        tone(ch[pat[j]]*2,tt,0.85,0.16,'triangle',0.015);
+      }
+    }else{ /* semangat */
+      tone(root,t,bar,0.34,'triangle',0.02);
+      tone(root*2,t+bar/2,bar/2,0.16,'triangle',0.02);
+      var up=[0,1,2,0,1,2,1,2];
+      for(j=0;j<8;j++){
+        var t2=t+j*(bar/8);if(t2>=dur)break;
+        var oct=(j===3||j===5)?2:1;
+        tone(ch[up[j]]*2*oct,t2,0.5,0.14,'triangle',0.012);
+      }
+    }
+  }
+  return ctx.startRendering();
+}
+function stopBsPreview(){
+  if(bsPreviewSrc){try{bsPreviewSrc.stop();}catch(e){}bsPreviewSrc=null;}
+  if(bsPreviewCtx){try{bsPreviewCtx.close();}catch(e){}bsPreviewCtx=null;}
+  $('btnBsPreview').textContent='▶ Dengar';
+}
+$('btnBsPreview').onclick=function(){
+  if(bsPreviewSrc){stopBsPreview();return;}
+  var type=$('bsSel').value;
+  if(type==='none'){toast('Backsound sedang tanpa / mati. Pilih backsound dulu.');return;}
+  if(bsMuted){toast('Backsound sedang di-mute. Nyalakan dulu.');return;}
+  if(type==='upload'&&!bsUploadBuf){toast('Upload backsound sendiri dulu.');return;}
+  var AC=window.AudioContext||window.webkitAudioContext;
+  bsPreviewCtx=new AC();
+  this.textContent='■ Stop';
+  var self=this;
+  var bufP=type==='upload'
+    ? bsPreviewCtx.decodeAudioData(bsUploadBuf.slice(0))
+    : synthBacksound(type,9);
+  bufP.then(function(buf){
+    if(!bsPreviewCtx)return;
+    var src=bsPreviewCtx.createBufferSource();src.buffer=buf;src.loop=true;
+    var g=bsPreviewCtx.createGain();g.gain.value=Math.max($('bsVol').value/100,0.08);
+    src.connect(g);g.connect(bsPreviewCtx.destination);
+    bsPreviewSrc=src;src.start();
+    setTimeout(function(){if(bsPreviewSrc===src)stopBsPreview();},9000);
+  }).catch(function(){stopBsPreview();toast('Backsound gagal diputar.');});
+};
+
+/* --- Gambar frame + teks hook --- */
+function wrapText(ctx,text,maxW){
+  var words=String(text).split(/\s+/),lines=[],line='';
+  words.forEach(function(w){
+    var test=line?line+' '+w:w;
+    if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w;}
+    else line=test;
+  });
+  if(line)lines.push(line);
+  return lines;
+}
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function drawFrame(ctx,vid,W,H,elapsed,dur,snap){
+  ctx.fillStyle='#0b1220';ctx.fillRect(0,0,W,H);
+  var vw=vid.videoWidth||W,vh=vid.videoHeight||H;
+  if(vid.readyState>=2){
+    if(vw/vh>0.78){
+      /* landscape/square: latar blur + video utuh, wajah tidak terpotong */
+      var bs=Math.max(W/vw,H/vh)*1.15;
+      try{ctx.filter='blur(42px) brightness(0.62)';}catch(e){}
+      ctx.drawImage(vid,(W-vw*bs)/2,(H-vh*bs)/2,vw*bs,vh*bs);
+      try{ctx.filter='none';}catch(e){}
+      var fs=W/vw,fh=vh*fs;
+      ctx.drawImage(vid,0,(H-fh)/2,W,fh);
+    }else{
+      var s=Math.max(W/vw,H/vh);
+      ctx.drawImage(vid,(W-vw*s)/2,(H-vh*s)/2,vw*s,vh*s);
+    }
+  }
+  /* gradasi bawah agar teks terbaca */
+  var gr=ctx.createLinearGradient(0,H*0.52,0,H);
+  gr.addColorStop(0,'rgba(4,10,22,0)');gr.addColorStop(1,'rgba(4,10,22,0.72)');
+  ctx.fillStyle=gr;ctx.fillRect(0,H*0.52,W,H*0.48);
+  var gt=ctx.createLinearGradient(0,0,0,H*0.16);
+  gt.addColorStop(0,'rgba(4,10,22,0.45)');gt.addColorStop(1,'rgba(4,10,22,0)');
+  ctx.fillStyle=gt;ctx.fillRect(0,0,W,H*0.16);
+  /* pill hari di atas */
+  var label='HARI '+snap.day+' DARI 30  •  CHALLENGE FB PRO';
+  ctx.font='800 40px "Plus Jakarta Sans", Arial, sans-serif';
+  var tw=ctx.measureText(label).width,pw=tw+64,px=(W-pw)/2,py=64;
+  ctx.fillStyle='#1877f2';roundRect(ctx,px,py,pw,72,36);ctx.fill();
+  ctx.fillStyle='#ffffff';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(label,W/2,py+38);
+  /* teks layar per segmen (segmen pertama = hook) */
+  var seg=Math.min(snap.layar.length-1,Math.floor(elapsed/Math.max(dur,0.1)*snap.layar.length));
+  var text=snap.layar[Math.max(seg,0)][1];
+  var size=66,lines;
+  do{
+    ctx.font='800 '+size+'px "Plus Jakarta Sans", Arial, sans-serif';
+    lines=wrapText(ctx,text,900);
+    if(lines.length<=3)break;
+    size-=6;
+  }while(size>40);
+  var lh=size*1.22,bh=lines.length*lh+52,by=H-300-bh;
+  ctx.fillStyle='rgba(4,10,22,0.58)';
+  roundRect(ctx,60,by,W-120,bh,30);ctx.fill();
+  ctx.fillStyle='#ffffff';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.shadowColor='rgba(0,0,0,0.55)';ctx.shadowBlur=10;ctx.shadowOffsetY=3;
+  lines.forEach(function(ln,i){ctx.fillText(ln,W/2,by+26+lh*(i+0.5));});
+  ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.font='700 34px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.fillStyle='rgba(255,255,255,0.88)';
+  ctx.fillText('Isi lengkap di komentar pertama',W/2,H-190);
+}
+
+/* --- Render utama --- */
+function setRenderProgress(pct,msg){
+  $('rvFill').style.width=Math.min(100,Math.max(0,pct))+'%';
+  $('rvPct').textContent=Math.round(Math.min(100,Math.max(0,pct)))+'%';
+  if(msg)$('rvStatus').textContent=msg;
+}
+function pickMime(){
+  if(typeof MediaRecorder==='undefined')return null;
+  var cands=['video/mp4;codecs="avc1.640028,mp4a.40.2"','video/mp4',
+    'video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  for(var i=0;i<cands.length;i++){
+    try{if(MediaRecorder.isTypeSupported(cands[i]))return cands[i];}catch(e){}
+  }
+  return '';
+}
+$('btnCancelRender').onclick=function(){renderCancel=true;};
+$('btnRender').onclick=function(){
+  if(rendering||!recUrl)return;
+  stopBsPreview();stopVoice();
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC||typeof MediaRecorder==='undefined'||!document.createElement('canvas').captureStream){
+    toast('Browser ini belum mendukung render video. Coba Chrome terbaru.');
+    return;
+  }
+  var snap={day:day,layar:current().layar,voice:voiceName()};
+  var bsType=$('bsSel').value;
+  if(bsType==='upload'&&!bsUploadBuf&&!bsMuted){
+    toast('Upload backsound sendiri dulu, atau pilih backsound bawaan.');
+    $('bsUploadRow').style.display='flex';return;
+  }
+  rendering=true;renderCancel=false;
+  $('btnRender').disabled=true;$('btnRender').textContent='Sedang Render…';
+  $('rvProg').classList.add('show');$('rvResult').classList.remove('show');$('btnCancelRender').style.display='';
+  setRenderProgress(2,'Membuat voice AI '+snap.voice+' Hari '+snap.day+'…');
+
+  var actx=new AC();
+  var vid=document.createElement('video');
+  vid.muted=true;vid.playsInline=true;vid.preload='auto';vid.src=recUrl;
+  var recorder=null,chunks=[],rafId=0,ivId=0,voiceSrc=null,bsSrc=null;
+
+  function cleanup(){
+    cancelAnimationFrame(rafId);clearInterval(ivId);
+    try{vid.pause();}catch(e){}
+    liveVoiceGain=null;liveBsGain=null;
+    if(actx.state!=='closed')actx.close().catch(function(){});
+    rendering=false;
+    $('rvProg').classList.remove('show');
+    updateRenderInfo();
+  }
+
+  var voiceP=generateVoice();
+  Promise.all([
+    voiceP.then(function(entry){return entry.blob.arrayBuffer();})
+      .then(function(ab){return actx.decodeAudioData(ab);}),
+    new Promise(function(res,rej){
+      if(vid.readyState>=1)res();
+      else{vid.onloadedmetadata=function(){res();};
+        vid.onerror=function(){rej(new Error('video rekaman tidak bisa dibaca'));};
+        setTimeout(function(){rej(new Error('video rekaman lama dibaca, coba file lain'));},20000);}
+    })
+  ]).then(function(parts){
+    if(renderCancel)throw new Error('__cancel__');
+    var voiceBuf=parts[0],dur=voiceBuf.duration;
+    if(!dur||dur<2)throw new Error('durasi voice tidak terbaca');
+    setRenderProgress(8,'Voice siap '+fmtSec(dur)+' detik. Menyiapkan backsound…');
+    var bsP=(bsType==='none'||bsMuted)?Promise.resolve(null)
+      :(bsType==='upload'?actx.decodeAudioData(bsUploadBuf.slice(0)):synthBacksound(bsType,dur+0.5));
+    return bsP.then(function(bsBuf){return{voiceBuf:voiceBuf,dur:dur,bsBuf:bsBuf};});
+  }).then(function(prep){
+    if(renderCancel)throw new Error('__cancel__');
+    var dur=prep.dur;
+    var rate=recDur?recDur/dur:1;
+    rate=Math.max(0.25,Math.min(10,rate));
+    vid.playbackRate=rate;vid.loop=true;vid.currentTime=0;
+
+    var W=1080,H=1920,canvas=document.createElement('canvas');
+    canvas.width=W;canvas.height=H;
+    var ctx=canvas.getContext('2d');
+    drawFrame(ctx,vid,W,H,0,dur,snap);
+
+    var stream=canvas.captureStream(30);
+    var dest=actx.createMediaStreamDestination();
+    var comp=actx.createDynamicsCompressor();
+    comp.threshold.value=-16;comp.knee.value=18;comp.ratio.value=5;
+    comp.attack.value=0.004;comp.release.value=0.18;
+    var master=actx.createGain();master.gain.value=0.98;
+    comp.connect(master);master.connect(dest);
+
+    liveVoiceGain=actx.createGain();
+    liveVoiceGain.gain.value=$('voiceVol').value/100;
+    voiceSrc=actx.createBufferSource();voiceSrc.buffer=prep.voiceBuf;
+    voiceSrc.connect(liveVoiceGain);liveVoiceGain.connect(comp);
+
+    if(prep.bsBuf){
+      liveBsGain=actx.createGain();
+      liveBsGain.gain.value=bsMuted?0:($('bsVol').value/100);
+      bsSrc=actx.createBufferSource();bsSrc.buffer=prep.bsBuf;bsSrc.loop=true;
+      bsSrc.connect(liveBsGain);liveBsGain.connect(comp);
+    }
+    dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr);});
+
+    var mime=pickMime();
+    recorder=new MediaRecorder(stream,{
+      mimeType:mime||undefined,
+      videoBitsPerSecond:12000000,
+      audioBitsPerSecond:192000
+    });
+    recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
+    var stopped=new Promise(function(res){recorder.onstop=function(){res();};});
+
+    var speedTxt=rate>1.03?('video dipercepat '+fmtSec(rate)+'×')
+      :(rate<0.97?('video diperlambat '+fmtSec(rate)+'×'):'kecepatan video normal');
+    return actx.resume().then(function(){
+      return vid.play().catch(function(){});
+    }).then(function(){
+      var t0=actx.currentTime+0.08;
+      recorder.start(250);
+      voiceSrc.start(t0);
+      if(bsSrc)bsSrc.start(t0);
+      setRenderProgress(10,'Render HD berjalan — '+speedTxt+', voice tempo asli & diperbesar…');
+      return new Promise(function(resolve){
+        var lastDraw=0;
+        function tick(){
+          var el=actx.currentTime-t0;
+          if(renderCancel){resolve('cancel');return;}
+          if(el>=dur+0.3){resolve('done');return;}
+          drawFrame(ctx,vid,W,H,Math.max(el,0),dur,snap);
+          setRenderProgress(10+Math.max(el,0)/dur*86);
+          rafId=requestAnimationFrame(tick);
+        }
+        rafId=requestAnimationFrame(tick);
+        /* penjaga: render tetap selesai walau tab tidak fokus / rAF melambat */
+        ivId=setInterval(function(){
+          var el=actx.currentTime-t0;
+          if(renderCancel||el>=dur+0.3){clearInterval(ivId);cancelAnimationFrame(rafId);resolve(renderCancel?'cancel':'done');}
+          else{
+            drawFrame(ctx,vid,W,H,Math.max(el,0),dur,snap);
+            setRenderProgress(10+Math.max(el,0)/dur*86);
+          }
+        },400);
+      });
+    }).then(function(how){
+      clearInterval(ivId);cancelAnimationFrame(rafId);
+      try{voiceSrc.stop();}catch(e){}
+      if(bsSrc)try{bsSrc.stop();}catch(e){}
+      try{vid.pause();}catch(e){}
+      if(recorder.state!=='inactive')recorder.stop();
+      return stopped.then(function(){
+        if(how==='cancel')throw new Error('__cancel__');
+        var type=(recorder.mimeType||mime||'video/webm').split(';')[0];
+        var blob=new Blob(chunks,{type:type});
+        if(!blob.size)throw new Error('hasil render kosong, coba lagi');
+        return{blob:blob,type:type,dur:dur,rate:rate};
+      });
+    });
+  }).then(function(out){
+    setRenderProgress(100,'Render selesai.');
+    var ext=out.type.indexOf('mp4')>-1?'mp4':'webm';
+    var url=URL.createObjectURL(out.blob);
+    var rv=$('rvResultVideo');rv.src=url;
+    var dl=$('btnDownloadVideo');
+    dl.href=url;
+    dl.download='fb-pro-hari-'+snap.day+'-video-hd-1080x1920.'+ext;
+    dl.textContent='Download Video HD (.'+ext+')';
+    $('rvResultInfo').innerHTML='Hari '+snap.day+' • voice '+snap.voice+' • '+fmtSec(out.dur)+' detik • 1080×1920 • '+
+      (out.blob.size/1048576).toFixed(1).replace('.',',')+' MB'+
+      (out.rate>1.03?'<br>Video rekaman dipercepat '+fmtSec(out.rate)+'× agar pas voice.':'')+
+      (ext==='webm'?'<br>Browser ini menghasilkan WebM. Kalau Facebook menolak, render ulang di Chrome terbaru untuk MP4.':'');
+    $('rvResult').classList.add('show');
+    $('rvResult').scrollIntoView({behavior:'smooth',block:'nearest'});
+    toast('Video HD Hari '+snap.day+' jadi. Tinggal download.');
+    cleanup();
+  }).catch(function(e){
+    cleanup();
+    if(e&&e.message==='__cancel__'){
+      toast('Render dibatalkan.');
+    }else{
+      setRenderProgress(0);
+      $('rvProg').classList.add('show');$('btnCancelRender').style.display='none';
+      $('rvStatus').textContent='Render gagal: '+(e&&e.message?e.message:e)+'. Coba lagi, atau pakai Chrome terbaru.';
+      toast('Render gagal, lihat keterangan di bawah tombol render.');
+    }
+  });
+};
+updateRenderInfo();
+
+renderDay();
+window.addEventListener('resize',function(){
+  ['fHook','fVo','fCaption','fKomentar'].forEach(function(id){autoSize($(id));});
+});
+</script>
+</body>
+</html>
