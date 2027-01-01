@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>FB Pro Challenge 30 Hari — Jaga Akun yang Sudah Monet</title>
-<meta name="description" content="Tools Challenge 30 Hari FB Pro untuk akun yang sudah monetisasi: naskah pendek 13–18 detik (di atas 10, di bawah 20 detik, sekitar 35–45 kata) dengan teks penasaran besar tampil 3 detik pertama di video dan siap copy di tools, pembuka yang bikin penasaran tiap hari, yang jawabannya ada di komentar pertama, penutup naskah dan outro render mengajak cek komentar pertama plus diskusi singkat, kalender progres mingguan untuk gas konsisten 30 hari, Voice Pria Siap Pakai tertanam sebagai suara utama: pria Indonesia natural gaya ngobrol mengalir minim jeda seperti tanpa jeda, membaca naskah pendek persis termasuk ajakan cek komentar pertama, 11–15 detik, langsung Putar, Download, dan Render tanpa API key dan tanpa voice online. Voice Pria POV Vlog Google AI gratis Gemini TTS tetap jadi pilihan pakai API key sendiri tanpa billing, render HD 1080x1920 dengan backsound, caption, komentar isi lengkap, dan checklist hari 1-30. Progres hari selesai tersimpan per perangkat dan bisa dipindah antar HP/PC tanpa akun lewat Salin Kode Progres, Tempel Kode Progres, atau link progres terbaru yang selalu ter-update tiap hari selesai ditandai; membuka link di perangkat lain memulihkan dan menggabungkan progres tanpa menghapus.">
+<meta name="description" content="Challenge 30 Hari FB Pro: naskah pendek, teks penasaran, caption, komentar pertama, Voice Pria Siap Pakai, dan render HD 1080x1920.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@ button{font:inherit;cursor:pointer;min-height:38px;scroll-margin-bottom:170px;sc
 .wrap{max-width:880px;margin:0 auto;padding:16px 14px 8px}
 h1{font-size:clamp(22px,5.4vw,32px);line-height:1.18;margin:2px 0 6px;letter-spacing:-.01em}
 h1 .hl{color:var(--blue)}
-.lead{color:var(--mut);font-size:14.5px;line-height:1.55;margin:0 0 14px}
+.lead{color:var(--mut);font-size:14.5px;line-height:1.55;margin:0 0 12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 .progressTop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .progressTop b{font-size:15px}
@@ -124,6 +124,12 @@ textarea:focus{outline:2px solid #bcd8fb;border-color:var(--blue)}
 .voiceWarn{margin-top:11px;background:var(--green-soft);border:1.5px solid #bfe3d2;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.6;color:#1d4a38}
 .voiceWarn b{color:#0f3527}
 .hint{font-size:12.5px;color:var(--mut);line-height:1.5;margin:8px 0 0}
+details.detail{margin-top:10px}
+details.detail summary{font-weight:700;font-size:13px;color:var(--blue2);cursor:pointer;padding:6px 2px;min-height:32px}
+details.detail ul{margin:2px 0 0;padding-left:18px;color:var(--mut);font-size:13px;line-height:1.6}
+details.detail p{margin:4px 0 0;color:var(--mut);font-size:13.5px;line-height:1.6}
+.factCard details.detail{margin-top:0}
+.factCard summary{font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
 .voiceBox{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
 .povCard{display:block;width:100%;text-align:left;background:#16202e;color:#fff;border:2px solid #16202e;
   border-radius:14px;padding:14px 15px;margin-bottom:12px}
@@ -250,7 +256,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 <body>
 <div class="wrap">
   <h1>30 Hari Jaga Akun yang <span class="hl">Sudah Monet</span></h1>
-  <p class="lead">Akunmu sudah monetisasi — challenge ini menjaganya: satu video orisinal per hari, tanpa reupload dan engagement bait. Gas profesional 30 hari ke depan: pembuka tiap hari dibuat <b>bikin penasaran, dan jawabannya benar-benar ada di komentar pertama</b>, naskah <b>pendek 13–18 detik</b> (di atas 10, di bawah 20 detik) ditutup ajakan eksplisit <b>“cek komentar pertama”</b> plus pertanyaan diskusi, <b>teks penasaran besar tampil 3 detik pertama</b> dan outro render <b>CEK KOMENTAR PERTAMA</b>. Suara utamanya sekarang <b>Voice Pria Siap Pakai</b> tertanam — ngobrol mengalir minim jeda, natural, sinkron naskah ini, langsung render <b>tanpa API key</b>. <b>Voice Pria POV Vlog</b> (Gemini gratis) tetap jadi pilihan.</p>
+  <p class="lead">Satu video orisinal per hari untuk menjaga akun yang sudah monet. Naskah, caption, komentar pertama, voice, dan render HD siap pakai di bawah.</p>
 
   <section class="card" aria-label="Pilih hari">
     <div class="progressTop">
@@ -263,29 +269,33 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
     <div class="weekChips" id="weekChips" aria-label="Progres per minggu"></div>
     <p class="saveNote" id="streakText" style="margin-top:9px"></p>
     <div class="progressActions">
-      <button class="btn green" id="btnNextUndone" type="button">Lanjut Hari Berikutnya yang Belum Selesai →</button>
+      <button class="btn green" id="btnNextUndone" type="button">Lanjut Hari Berikutnya →</button>
     </div>
-    <p class="saveNote" style="margin-top:9px">Target profesional: 1 video orisinal per hari, gas konsisten 30 hari. Tanda selesai tersimpan <b>per perangkat/browser ini saja</b> — tidak otomatis ikut kalau dibuka di HP. Pakai kotak di bawah untuk memindahkannya. <button class="linkBtn danger" id="btnResetProgress" type="button">Reset progres</button></p>
+    <p class="saveNote" style="margin-top:9px">Progres tersimpan di perangkat ini. <button class="linkBtn danger" id="btnResetProgress" type="button">Reset progres</button></p>
     <div class="transferBox" aria-label="Pindah progres antar perangkat">
-      <b>Pindah progres ke HP / perangkat lain</b>
-      <p><b>Cara termudah:</b> di perangkat yang progresnya sudah ada, tekan <b>Salin Link Progres untuk HP</b>, kirim link itu ke HP (misalnya lewat WhatsApp ke diri sendiri), lalu <b>buka linknya di HP</b> — hari yang selesai langsung pulih dan tersimpan di HP. <b>Cara kode:</b> tekan <b>Salin Kode Progres</b>, lalu di perangkat tujuan tempel kodenya di kolom bawah dan tekan <b>Tempel Kode Progres</b>. Progres dari kode/link <b>digabung</b> dengan yang sudah ada di perangkat tujuan, tidak menghapus apa pun.</p>
-      <p><b>Untuk sinkron tiap hari:</b> kode dan link di sini <b>selalu ter-update otomatis setiap ada hari yang ditandai selesai</b> — jadi tiap selesai satu hari, tekan <b>Salin Link Progres</b> lagi dan buka <b>link terbaru</b> itu di perangkat lain. Link lama hanya berisi progres sampai hari link itu disalin. Jujur saja: sinkron otomatis penuh (tanpa salin link) butuh akun/server, dan tools ini sengaja tanpa akun — cara link terbaru ini yang paling mudah tanpa akun, dan progres kedua perangkat selalu digabung, tidak saling menghapus.</p>
+      <b>Pindah progres</b>
+      <p>Salin link, buka di perangkat lain. Progres digabung, tidak dihapus.</p>
+      <details class="detail"><summary>Lihat detail</summary><ul>
+        <li>Tiap hari selesai, salin <b>link terbaru</b> lalu buka di perangkat lain.</li>
+        <li>Atau salin kode, tempel di perangkat tujuan.</li>
+        <li>Tanpa akun — sinkron otomatis penuh tidak ada.</li>
+      </ul></details>
       <div class="transferBtns">
-        <button class="btn ghostBlue" id="btnCopyProgressCode" type="button">Salin Kode Progres</button>
-        <button class="btn primary" id="btnCopyProgressLink" type="button">Salin Link Progres untuk HP</button>
+        <button class="btn ghostBlue" id="btnCopyProgressCode" type="button">Salin Kode</button>
+        <button class="btn primary" id="btnCopyProgressLink" type="button">Salin Link untuk HP</button>
       </div>
-      <label for="progressCodeOut">Kode progres perangkat ini</label>
+      <label for="progressCodeOut">Kode progres ini</label>
       <input id="progressCodeOut" type="text" readonly autocomplete="off" spellcheck="false">
-      <label for="progressCodeIn">Punya kode/link dari perangkat lain? Tempel di sini</label>
+      <label for="progressCodeIn">Tempel kode/link dari perangkat lain</label>
       <div class="transferPaste">
         <input id="progressCodeIn" type="text" placeholder="Tempel kode FBPRO30:… atau link progres" autocomplete="off" autocapitalize="off" spellcheck="false">
-        <button class="btn green" id="btnPasteProgress" type="button">Tempel Kode Progres</button>
+        <button class="btn green" id="btnPasteProgress" type="button">Tempel &amp; Gabung</button>
       </div>
       <p id="progressTransferStatus" role="status" aria-live="polite"></p>
     </div>
     <div class="dayGrid" id="dayGrid" role="group" aria-label="Hari 1 sampai 30"></div>
     <details class="cal">
-      <summary>Lihat kalender 30 hari — judul + teks penasaran tiap hari</summary>
+      <summary>Kalender 30 hari</summary>
       <ul class="calList" id="calList"></ul>
     </details>
   </section>
@@ -302,123 +312,123 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
       </div>
     </div>
     <div class="actionRow" style="margin-top:14px">
-      <button class="btn primary" id="btnCopyAllTop" type="button">Copy Semua Paket Hari Ini</button>
+      <button class="btn primary" id="btnCopyAllTop" type="button">Copy Semua</button>
       <button class="btn ghostBlue" id="btnDownload" type="button">Download .txt</button>
       <button class="btn" id="btnResetText" type="button">Reset Teks</button>
     </div>
-    <p class="hint">Semua teks di bawah bisa diedit dulu sebelum di-copy. Bagian dalam tanda [kurung] isi dengan data aslimu sendiri.</p>
+    <p class="hint">Teks bisa diedit. Isi bagian [kurung] dengan datamu.</p>
   </section>
 
   <section class="card pembukaCard">
     <div class="penasaranBox">
-      <div class="penasaranHead"><b>Teks Penasaran — tampil besar 3 detik pertama</b><button class="copyBtn" data-copy="penasaran" type="button">Copy</button></div>
+      <div class="penasaranHead"><b>Teks Penasaran — 3 detik pertama</b><button class="copyBtn" data-copy="penasaran" type="button">Copy</button></div>
       <textarea id="fPenasaran" rows="2" aria-label="Teks penasaran"></textarea>
-      <p class="hint">Teks inilah yang tampil BESAR di layar video hasil render pada 3 detik pertama, lengkap dengan label “👇 JAWABANNYA DI KOMENTAR PERTAMA”, sebelum subtitle karaoke. Bisa diedit — pendek dan bikin penasaran itu kuncinya.</p>
+      <p class="hint">Tampil besar di awal video. Bisa diedit.</p>
     </div>
-    <div class="secHead"><h3>Pembuka — kalimat pertama naskah</h3><button class="copyBtn" data-copy="pembuka" type="button">Copy</button></div>
+    <div class="secHead"><h3>Pembuka</h3><button class="copyBtn" data-copy="pembuka" type="button">Copy</button></div>
     <textarea id="fPembuka" rows="2" aria-label="Pembuka"></textarea>
-    <p class="hint">Pembuka diucapkan paling semangat di kalimat pertama; yang tampil besar di layar adalah Teks Penasaran di atas. Pembuka sengaja menimbulkan penasaran — <b>jawabannya benar-benar ditulis membuka komentar pertama</b>, bukan janji kosong.</p>
+    <p class="hint">Kalimat pertama naskah; jawabannya di komentar pertama.</p>
     <div class="cekBox">
-      <div class="cekHead"><b>👇 Ajakan cek komentar — penutup naskah, caption &amp; outro</b><button class="copyBtn" data-copy="cek" type="button">Copy</button></div>
+      <div class="cekHead"><b>👇 Ajakan cek komentar</b><button class="copyBtn" data-copy="cek" type="button">Copy</button></div>
       <p id="cekText"></p>
-      <p class="hint">Sudah tertanam di penutup naskah (“cek komentar pertama”), caption, teks layar segmen terakhir, dan outro render CEK KOMENTAR PERTAMA. Ini mengajak membaca isi lengkap yang memang ada di sana — bukan memaksa like, share, follow, atau komentar, dan tanpa iming-iming.</p>
     </div>
     <div class="diskusiBox">
       <div class="diskusiHead"><b>Ajakan diskusi hari ini</b><button class="copyBtn" data-copy="diskusi" type="button">Copy</button></div>
       <p id="diskusiText"></p>
-      <p class="hint">Pertanyaan ini menutup naskah setelah ajakan cek komentar pertama, dan ada juga di caption serta komentar isi lengkap. Ajakan wajar dari pengalaman penonton — tanpa memaksa like, share, follow, atau komentar, dan tanpa iming-iming.</p>
     </div>
   </section>
 
   <section class="card">
-    <div class="secHead"><h3>Naskah Voice AI — 13–18 Detik</h3><span class="meta" id="voMeta"></span><button class="copyBtn" data-copy="vo" type="button">Copy</button></div>
+    <div class="secHead"><h3>Naskah Voice — 13–18 Detik</h3><span class="meta" id="voMeta"></span><button class="copyBtn" data-copy="vo" type="button">Copy</button></div>
     <textarea id="fVo" rows="6" aria-label="Naskah voice AI"></textarea>
-    <p class="hint">Sengaja pendek: <b>35–45 kata untuk 13–18 detik</b> — di atas 10 detik, di bawah 20 detik. Pembuka yang bikin penasaran, satu poin isi, lalu penutup eksplisit “cek komentar pertama” + pertanyaan diskusi singkat. Jawabannya dan isi lengkapnya benar-benar ada di komentar pertama. Tempo POV vlog lebih cepat dan hidup, tapi suara tidak dipercepat artifisial.</p>
-    <p class="voiceWarn"><b>Voice Pria Siap Pakai — utama, langsung jalan:</b> suara pria Indonesia natural gaya <b>ngobrol mengalir seperti tanpa jeda</b> (hanya napas sangat pendek antar kalimat, tidak berhenti-berhenti), membaca naskah pendek di atas <b>persis kata demi kata termasuk “cek komentar pertama”</b>, durasi <b>11–15 detik</b>. Sudah tertanam per hari, jadi Putar, Download, dan Render jalan <b>tanpa API key dan tanpa voice online</b>, subtitle karaoke sinkron. Mau gaya lain? <b>Voice Pria POV Vlog / Gemini</b> tetap ada sebagai pilihan di bawah.</p>
     <div class="voiceBox">
       <button class="povCard" id="btnSiapPria" type="button" aria-pressed="true">
         <span class="povTop"><span class="povDot" aria-hidden="true"></span><span class="povBadge">★ UTAMA · TANPA API KEY</span><span class="povState" id="siapState">✓ Sedang dipakai</span></span>
         <span class="povTitle">Voice Pria Siap Pakai</span>
-        <span class="povDesc">Pria Indonesia <b>natural gaya ngobrol mengalir seperti tanpa jeda</b> — kalimat nyambung terus, hanya napas sangat pendek, hasil profesional. Membaca naskah pendek hari ini persis termasuk <b>cek komentar pertama</b>, <b>11–15 detik</b>, langsung Putar, Download, dan Render.</span>
+        <span class="povDesc">Pria natural, ngobrol mengalir, 11–15 detik. Langsung Putar, Download, Render.</span>
       </button>
       <button class="povCard" id="btnPovVlog" type="button" aria-pressed="false" style="margin-top:10px">
-        <span class="povTop"><span class="povDot" aria-hidden="true"></span><span class="povBadge">PILIHAN · POV VLOG GEMINI</span><span class="povState" id="povState">Ketuk untuk pakai</span></span>
+        <span class="povTop"><span class="povDot" aria-hidden="true"></span><span class="povBadge">PILIHAN · GEMINI</span><span class="povState" id="povState">Ketuk untuk pakai</span></span>
         <span class="povTitle">Voice Pria POV Vlog</span>
-        <span class="povDesc"><b>Puck</b> (Google AI gratis, pakai API key sendiri) — ngomong langsung ke kamera, orang pertama, <b>ngobrol mengalir minim jeda, tempo hidup</b> — bukan gaya penyiar, bukan dipercepat artifisial. Membaca naskah yang kamu edit kata demi kata.</span>
+        <span class="povDesc">Puck (Gemini gratis, API key sendiri). Membaca naskah editanmu.</span>
       </button>
       <div class="voiceRow">
         <label for="voiceSel">Suara</label>
         <select id="voiceSel" aria-label="Pilihan suara">
-          <optgroup label="★ Voice pria siap pakai — utama, tanpa API key">
-            <option value="siap" selected>★ Voice Pria Siap Pakai — pria natural ngobrol mengalir minim jeda, naskah pendek + cek komentar, 11–15 detik</option>
+          <optgroup label="★ Utama — tanpa API key">
+            <option value="siap" selected>★ Voice Pria Siap Pakai (11–15 detik)</option>
           </optgroup>
-          <optgroup label="Voice pria POV Vlog — pilihan Gemini">
-            <option value="gemini-pov-vlog">Voice Pria POV Vlog — Puck, ngobrol mengalir ngomong ke kamera (Google AI gratis, API key sendiri)</option>
+          <optgroup label="Pilihan Gemini">
+            <option value="gemini-pov-vlog">Voice Pria POV Vlog — Puck</option>
           </optgroup>
-          <optgroup label="Google AI gratis — Gemini TTS (API key sendiri, tanpa billing)">
-            <option value="gemini-kore">Kore — Wanita, jelas &amp; natural (rekomendasi Google AI)</option>
-            <option value="gemini-aoede">Aoede — Wanita, ringan &amp; natural</option>
-            <option value="gemini-sulafat">Sulafat — Wanita, hangat</option>
-            <option value="gemini-leda">Leda — Wanita, muda &amp; ceria</option>
-            <option value="gemini-charon">Charon — Pria, jelas &amp; informatif</option>
-            <option value="gemini-puck">Puck — Pria, ceria &amp; hidup (tanpa gaya POV)</option>
-            <option value="gemini-algieba">Algieba — Pria, halus &amp; tenang</option>
+          <optgroup label="Gemini gratis (API key sendiri)">
+            <option value="gemini-kore">Kore — Wanita</option>
+            <option value="gemini-aoede">Aoede — Wanita</option>
+            <option value="gemini-sulafat">Sulafat — Wanita</option>
+            <option value="gemini-leda">Leda — Wanita</option>
+            <option value="gemini-charon">Charon — Pria</option>
+            <option value="gemini-puck">Puck — Pria</option>
+            <option value="gemini-algieba">Algieba — Pria</option>
           </optgroup>
-          <optgroup label="Voice online — multilingual (butuh koneksi)">
-            <option value="ava-natural">Ava Multilingual — Wanita, natural &amp; ekspresif</option>
-            <option value="emma-natural">Emma Multilingual — Wanita, ceria dan ringan</option>
-            <option value="andrew-natural">Andrew Multilingual — Pria, hangat dan santai</option>
-            <option value="brian-natural">Brian Multilingual — Pria, tenang dan jelas</option>
-            <option value="william-natural">William Multilingual — Pria, logat Australia</option>
+          <optgroup label="Voice online">
+            <option value="ava-natural">Ava — Wanita</option>
+            <option value="emma-natural">Emma — Wanita</option>
+            <option value="andrew-natural">Andrew — Pria</option>
+            <option value="brian-natural">Brian — Pria</option>
+            <option value="william-natural">William — Pria</option>
           </optgroup>
-          <optgroup label="Suara Indonesia Microsoft">
-            <option value="gadis-natural">Gadis Natural Hangat — Wanita Indonesia</option>
-            <option value="ardi-natural">Ardi Natural Santai — Pria Indonesia</option>
-            <option value="gadis-lembut">Gadis Lembut Pelan — Wanita, tenang</option>
-            <option value="ardi-tegas">Ardi Tegas Jelas — Pria, tegas</option>
-            <option value="gadis-ceria">Gadis Ceria — Wanita, lebih hidup</option>
-            <option value="gadis-asli">Gadis Tempo Asli — Wanita</option>
-            <option value="ardi-asli">Ardi Tempo Asli — Pria</option>
+          <optgroup label="Suara Indonesia">
+            <option value="gadis-natural">Gadis Natural — Wanita</option>
+            <option value="ardi-natural">Ardi Natural — Pria</option>
+            <option value="gadis-lembut">Gadis Lembut — Wanita</option>
+            <option value="ardi-tegas">Ardi Tegas — Pria</option>
+            <option value="gadis-ceria">Gadis Ceria — Wanita</option>
+            <option value="gadis-asli">Gadis Asli — Wanita</option>
+            <option value="ardi-asli">Ardi Asli — Pria</option>
           </optgroup>
-          <optgroup label="Suara serumpun &amp; publik — coba dengar dulu">
-            <option value="google-id">Google Indonesia — Wanita, TTS publik</option>
-            <option value="yasmin">Yasmin — Wanita Melayu, lembut</option>
-            <option value="osman">Osman — Pria Melayu</option>
-            <option value="siti">Siti — Wanita Jawa, logat halus</option>
-            <option value="dimas">Dimas — Pria Jawa</option>
-            <option value="tuti">Tuti — Wanita Sunda</option>
-            <option value="jajang">Jajang — Pria Sunda</option>
+          <optgroup label="Suara lain">
+            <option value="google-id">Google Indonesia — Wanita</option>
+            <option value="yasmin">Yasmin — Wanita</option>
+            <option value="osman">Osman — Pria</option>
+            <option value="siti">Siti — Wanita</option>
+            <option value="dimas">Dimas — Pria</option>
+            <option value="tuti">Tuti — Wanita</option>
+            <option value="jajang">Jajang — Pria</option>
           </optgroup>
           <optgroup label="Voice sendiri">
-            <option value="import">⬆ Import Voice Sendiri — MP3/WAV/M4A</option>
+            <option value="import">⬆ Import Voice Sendiri</option>
           </optgroup>
         </select>
       </div>
-      <p class="hint"><b>Voice Pria Siap Pakai</b> adalah file MP3 pria Indonesia natural per hari (<b>11–15 detik</b>) yang sudah ditanam di website ini sebagai <b>suara utama</b>: gaya <b>ngobrol mengalir seperti tanpa jeda</b> — antar kalimat hanya napas sangat pendek, tidak berhenti lama — membaca <b>naskah pendek di atas persis termasuk ajakan cek komentar pertama</b>, volume sudah dinormalisasi profesional. Putar, Download, dan Render jalan <b>tanpa API key dan tanpa voice online</b>, subtitle sinkron. Catatan: kalau naskah di atas kamu edit, voice tertanam tetap membaca naskah aslinya; untuk naskah editan pakai Voice Pria POV Vlog/Gemini atau Import Voice. <b>Voice Pria POV Vlog</b> memakai <b>Puck</b>, pria Google AI yang paling hidup dan akrab buat ngomong ke kamera (Charon terlalu informatif ala berita, Algieba terlalu halus dan tenang), ditambah instruksi gaya otomatis: orang pertama, <b>ngobrol mengalir seperti tanpa jeda — kalimat nyambung terus seperti ngobrol dengan teman, hanya napas sangat pendek, tempo hidup seperti vlogger energik</b> — <b>isi naskah tidak diubah sama sekali</b>, tidak dipercepat artifisial, target 13–18 detik. <b>Voice Google AI gratis (Gemini TTS: Pria POV Vlog, Kore, Aoede, Sulafat, Leda, Charon, Puck, Algieba)</b> membaca naskah persis seperti yang kamu edit, pakai API key gratis milikmu sendiri tanpa billing/kartu — petunjuknya muncul saat suara itu dipilih; kalau gagal atau kuota gratis habis, otomatis diganti Voice Pria Siap Pakai. Pilihan lain tetap ada: <b>Ava, Emma, Andrew, Brian, William</b> (multilingual), <b>Gadis dan Ardi</b> (Indonesia Microsoft), dan suara serumpun — semuanya dibuat lewat jalur online gratis tidak resmi dari browser (bukan layanan resmi berbayar, tidak ada jaminan selalu tersedia), jadi bisa gagal; kalau gagal, otomatis diganti Voice Pria Siap Pakai hari ini. <b>Import Voice</b> untuk file suaramu sendiri.</p>
+      <details class="detail"><summary>Lihat detail voice</summary><ul>
+        <li>Naskah diedit? Voice Siap Pakai tetap membaca naskah asli — pakai Gemini/Import untuk editan.</li>
+        <li>Voice online bisa gagal; otomatis diganti Voice Pria Siap Pakai.</li>
+        <li>Gemini gratis tanpa billing/kartu, pakai API key sendiri.</li>
+      </ul></details>
       <div id="importVoiceBox" hidden>
         <div class="importDrop" id="importDrop">
           <b>Import Voice Sendiri</b>
-          <p>Upload file suara rekamanmu atau hasil AI lain (MP3, WAV, M4A, OGG, AAC). File ini dipakai render menggantikan voice AI. Subtitle karaoke mengikuti durasi file dan naskah di atas, jadi isi file sebaiknya sama dengan naskahnya. Ideal 13–18 detik.</p>
+          <p>MP3/WAV/M4A/OGG/AAC, ideal 13–18 detik, isi sama dengan naskah.</p>
           <div class="importBtns">
-            <button class="btn primary" id="btnPickImport" type="button">⬆ Upload File Voice</button>
-            <button class="btn" id="btnRemoveImport" type="button" hidden>Hapus Voice Import</button>
+            <button class="btn primary" id="btnPickImport" type="button">⬆ Upload Voice</button>
+            <button class="btn" id="btnRemoveImport" type="button" hidden>Hapus</button>
           </div>
           <input type="file" id="importFile" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" hidden>
-          <p id="importInfo">Belum ada file. Tarik file ke kotak ini atau tekan Upload. File hanya di browser ini, tidak disimpan — upload ulang kalau halaman dibuka lagi.</p>
+          <p id="importInfo">Belum ada file. Hanya di browser ini, tidak disimpan.</p>
           <audio id="importAudio" controls preload="metadata" hidden></audio>
         </div>
       </div>
       <div id="geminiBox" hidden>
         <div class="geminiDrop">
-          <b id="geminiTitle">Voice Google AI Gratis (Gemini TTS)</b>
-          <p id="geminiStyleNote" hidden><b>Gaya POV Vlog aktif:</b> Puck diarahkan bicara <b>ngobrol mengalir seperti tanpa jeda</b> — kalimat nyambung terus seperti ngobrol dengan teman di depan kamera, hanya napas sangat pendek di koma dan akhir kalimat, tidak berhenti-berhenti, tempo hidup, pembuka paling semangat tanpa berteriak. <b>Tidak dipercepat artifisial</b> — cepatnya dari gaya bicara, kata tetap jelas. Instruksi gaya ini tidak dibacakan dan <b>isi naskahmu tidak diubah</b> — dibaca kata demi kata, target 13–18 detik.</p>
-          <p>Gratis lewat <b>free tier Google AI Studio</b> — <b>tanpa billing, tanpa kartu kredit/debit</b>. Kalau kuota gratis habis, voice berhenti sendiri dan otomatis diganti Voice Pria Siap Pakai hari ini (naskah pendek yang sama, tanpa API key). <b>Tidak ada tagihan selama billing tidak kamu aktifkan.</b></p>
+          <b id="geminiTitle">Voice Gemini Gratis</b>
+          <p id="geminiStyleNote" hidden><b>Gaya POV Vlog:</b> ngobrol mengalir ke kamera, naskah dibaca persis, 13–18 detik.</p>
+          <p>Gratis <b>tanpa billing/kartu</b>. Kuota habis → otomatis Voice Pria Siap Pakai.</p>
           <ol>
-            <li>Buka <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, login akun Google kamu.</li>
-            <li>Tekan <b>Create API key</b>, lalu copy key-nya. <b>Kalau diminta kartu atau billing, berhenti</b> — itu bukan jalur gratis ini, jangan dilanjutkan.</li>
-            <li>Tempel key di bawah, tekan <b>Simpan Key</b>, lalu tekan <b>Putar Voice</b>. Suaranya mengikuti naskah yang kamu edit.</li>
+            <li>Buka <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, login Google.</li>
+            <li><b>Create API key</b>, copy. <b>Diminta kartu/billing? Berhenti.</b></li>
+            <li>Tempel key → <b>Simpan Key</b> → <b>Putar Voice</b>.</li>
           </ol>
-          <p class="gemWarn">⚠ Jangan aktifkan billing dan jangan hubungkan kartu ke project ini agar tidak ada tagihan. API key hanya disimpan di browser ini (localStorage), tidak ditanam di website, dan hanya dikirim ke Google saat voice dibuat. Jangan kirim key ke siapa pun, termasuk ke saya.</p>
+          <p class="gemWarn">⚠ Jangan aktifkan billing/kartu. Key hanya di browser ini; jangan kirim ke siapa pun.</p>
           <div class="geminiKeyRow">
             <input type="password" id="geminiKeyInput" placeholder="Tempel API key Gemini di sini" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="API key Gemini">
             <button class="btn green" id="btnSaveGeminiKey" type="button">Simpan Key</button>
@@ -440,14 +450,14 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 
 
   <section class="card" aria-label="Render video HD">
-    <div class="secHead"><h3>Render Video Profesional — Upload Rekaman + Voice Otomatis</h3><span class="meta">1080×1920 • 30fps</span></div>
-    <p class="hint" style="margin-top:0">Upload video rekaman pribadi, hasilnya video profesional siap posting: <b>teks penasaran BESAR 3 detik pertama</b>, lalu subtitle karaoke per kata mengikuti voice, badge Hari ke-X/30, progress bar tipis, dan outro 2 detik bertuliskan besar <b>👇 CEK KOMENTAR PERTAMA</b> plus pertanyaan diskusi singkat hari ini. Bitrate HD 12 Mbps, 30fps stabil anti patah-patah. Selama render jangan pindah tab atau kunci layar. Kalau rekaman lebih panjang, videonya yang dipercepat — voice tetap tempo asli. Render berjalan senyap di browser ini, tidak berisik.</p>
+    <div class="secHead"><h3>Render Video HD</h3><span class="meta">1080×1920 • 30fps</span></div>
+    <p class="hint" style="margin-top:0">Upload rekaman → teks penasaran, subtitle karaoke, outro CEK KOMENTAR PERTAMA otomatis. Jangan pindah tab saat render.</p>
 
     <div class="rvStep" style="border-top:0;padding-top:4px;margin-top:8px">
       <h4><span>1</span>Upload video rekaman</h4>
       <div class="rvDrop" id="rvDrop">
-        <b>Tarik video ke sini, atau pilih dari HP/PC</b>
-        <p>Format MP4, MOV, atau WebM. Vertikal 9:16 paling bagus; video landscape otomatis diberi latar blur agar wajah tidak terpotong.</p>
+        <b>Tarik video ke sini / pilih file</b>
+        <p>MP4/MOV/WebM, vertikal 9:16 terbaik.</p>
         <button class="btn primary" id="btnPickVideo" type="button">Pilih Video Rekaman</button>
         <input type="file" id="rvFile" accept="video/*,.mp4,.mov,.webm,.mkv" hidden>
       </div>
@@ -461,22 +471,22 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
       <h4><span>2</span>Backsound &amp; volume</h4>
       <div class="rvRow">
         <select id="bsSel" aria-label="Pilihan backsound">
-          <option value="tenang" selected>Backsound: Pad Tenang (bawaan)</option>
-          <option value="hangat">Backsound: Petikan Hangat (bawaan)</option>
-          <option value="semangat">Backsound: Semangat Pagi (bawaan)</option>
-          <option value="upload">Backsound: Upload Sendiri</option>
+          <option value="tenang" selected>Pad Tenang</option>
+          <option value="hangat">Petikan Hangat</option>
+          <option value="semangat">Semangat Pagi</option>
+          <option value="upload">Upload Sendiri</option>
           <option value="none">Tanpa Backsound</option>
         </select>
         <button class="btn" id="btnBsPreview" type="button">▶ Dengar</button>
         <button class="btn" id="btnBsMute" type="button" aria-pressed="false">Mute Backsound</button>
       </div>
       <div class="rvRow" id="bsUploadRow" style="display:none;margin-top:9px">
-        <button class="btn ghostBlue" id="btnPickBs" type="button">Upload Backsound Saya</button>
-        <span class="hint" style="margin:0" id="bsInfo">MP3, WAV, M4A, atau OGG. Otomatis di-loop dan dipotong pas durasi voice.</span>
+        <button class="btn ghostBlue" id="btnPickBs" type="button">Upload Backsound</button>
+        <span class="hint" style="margin:0" id="bsInfo">MP3/WAV/M4A/OGG, otomatis pas durasi voice.</span>
         <input type="file" id="bsFile" accept="audio/*,.mp3,.wav,.m4a,.ogg" hidden>
       </div>
       <div class="volRow">
-        <label for="voiceVol">Volume voice (diperbesar)</label>
+        <label for="voiceVol">Volume voice</label>
         <input type="range" id="voiceVol" min="60" max="220" step="5" value="160">
         <output id="voiceVolVal">160%</output>
       </div>
@@ -485,7 +495,6 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
         <input type="range" id="bsVol" min="0" max="60" step="1" value="14">
         <output id="bsVolVal">14%</output>
       </div>
-      <p class="hint">Voice dibuat jauh lebih keras dan jelas di depan, backsound kecil saja di bawahnya agar tidak menutupi kata-kata.</p>
     </div>
 
     <div class="rvStep">
@@ -494,18 +503,18 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
       <div class="rvProg" id="rvProg">
         <div class="rvProgTop"><span id="rvStatus" role="status" aria-live="polite">Menyiapkan…</span><span id="rvPct">0%</span></div>
         <div class="rvBar"><i id="rvFill"></i></div>
-        <p class="hint">Render berlangsung selama durasi voice + outro 2 detik (±15–20 detik). Jangan tutup atau pindah halaman sampai selesai.</p>
+        <p class="hint">±15–20 detik. Jangan tutup/pindah halaman.</p>
         <button class="btn" id="btnCancelRender" type="button" style="margin-top:9px">Batalkan Render</button>
       </div>
       <div id="rvResult">
         <div class="rvResultRow">
           <video id="rvResultVideo" controls playsinline></video>
           <div class="rvInfo">
-            <b>Preview hasil — putar dulu sebelum download.</b>
+            <b>Preview hasil</b>
             <div class="specChips" id="rvSpecChips"></div>
             <div id="rvResultInfo" style="margin:0 0 11px"></div>
             <a class="btn green" id="btnDownloadVideo" href="#" download>Download Video HD</a>
-            <p class="hint">Setelah download: tempel caption di bawah, posting, lalu <b>langsung posting komentar isi lengkap sebagai komentar pertama</b> dan sematkan bila bisa — outro video sudah mengajak penonton mengeceknya.</p>
+            <p class="hint">Posting + caption, lalu komentar pertama langsung.</p>
           </div>
         </div>
       </div>
@@ -515,19 +524,17 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
   <section class="card">
     <div class="secHead"><h3>Teks Layar per Segmen</h3><button class="copyBtn" data-copy="layar" type="button">Copy</button></div>
     <ul class="layarList" id="layarList"></ul>
-    <p class="hint">Segmen pertama adalah Teks Penasaran yang tampil besar 3 detik pertama di hasil render (dengan label jawaban di komentar pertama), segmen terakhir teks layar CEK KOMENTAR PERTAMA dan outro render juga begitu. Sisanya maksimal dua baris di sepertiga bawah layar agar tidak tertutup caption Facebook. Teks kecil pojok bawah: Challenge 30 Hari FB Pro.</p>
   </section>
 
   <section class="card">
     <div class="secHead"><h3>Caption Video</h3><button class="copyBtn" data-copy="caption" type="button">Copy</button></div>
     <textarea id="fCaption" rows="7" aria-label="Caption video"></textarea>
-    <p class="hint">Caption sudah memuat ajakan eksplisit <b>👇 CEK KOMENTAR PERTAMA</b> dan pertanyaan diskusi hari ini — penonton membuka komentar karena jawabannya memang di sana, lalu menjawab dari pengalamannya sendiri, tanpa paksaan interaksi.</p>
   </section>
 
   <section class="card">
-    <div class="secHead"><h3>Komentar Pertama — Jawabannya di Sini + Isi Lengkap</h3><button class="copyBtn" data-copy="komentar" type="button">Copy</button></div>
+    <div class="secHead"><h3>Komentar Pertama</h3><button class="copyBtn" data-copy="komentar" type="button">Copy</button></div>
     <textarea id="fKomentar" rows="12" aria-label="Komentar isi lengkap"></textarea>
-    <p class="hint">Posting sebagai <b>komentar pertama langsung setelah video terbit</b> — isinya langsung menjawab pembuka hari ini, jadi ajakan cek komentar di video benar-benar ditepati. Sematkan bila fitur semat tersedia, lalu balas jawaban penonton dengan wajar agar obrolannya hidup.</p>
+    <p class="hint">Posting langsung setelah video terbit, sematkan bila bisa.</p>
   </section>
 
   <section class="card">
@@ -541,11 +548,11 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
   </section>
 
   <section class="card factCard">
-    <div class="secHead"><h3>Fakta Aman Akun yang Sudah Monet</h3></div>
-    <p><b>Sudah monetisasi bukan berarti aman selamanya.</b> Status monetisasi bisa dibatasi kalau konten tidak orisinal atau akun melanggar kebijakan. Rutin cek status akun dan kepatuhan di dashboard profesionalmu sendiri.</p>
-    <p>Yang menjaga monetisasi: rekaman dan naskah sendiri, pembuka yang jujur, posting konsisten, dan laporan hasil apa adanya dari dashboard — tanpa angka karangan.</p>
-    <p>Mengajak penonton <b>cek komentar pertama</b> itu wajar selama jawabannya benar-benar ada di sana dan dibaca karena berguna. Ajakan diskusi yang wajar bertanya dari pengalaman penonton lalu dibalas dengan tulus. Keduanya berbeda dari engagement bait yang memaksa like, share, follow, atau komentar dengan iming-iming — pembuka yang bikin penasaran tidak boleh jadi janji kosong.</p>
-    <p>Tanpa reupload, tanpa engagement bait, tanpa janji FYP atau penghasilan. Hasil tiap akun berbeda; yang dikendalikan adalah proses dan kepatuhannya.</p>
+    <details class="detail"><summary>Fakta Aman Akun Monet — Lihat Detail</summary><ul>
+      <li>Sudah monet bukan berarti aman selamanya; cek status di dashboard.</li>
+      <li>Rekaman + naskah sendiri, pembuka jujur, posting konsisten.</li>
+      <li>Tanpa reupload, engagement bait, janji FYP/penghasilan.</li>
+    </ul></details>
   </section>
 </div>
 
@@ -979,20 +986,9 @@ function genDay(d){
 }
 function checklistFor(d){
   return[
-   ['Sebelum rekam',['Wajah menghadap cahaya, bukan membelakangi jendela atau lampu.',
-     'Kamera sejajar mata, format vertikal 9:16, background rapi.',
-     'Pembuka hari ini menimbulkan penasaran dan jawabannya benar-benar ada di komentar pertama — bukan janji kosong.',
-     'Naskah pendek: Voice Pria Siap Pakai (utama, ngobrol mengalir minim jeda, 11–15 detik, tanpa API key) sudah sinkron naskah ini. Voice Pria POV Vlog/Gemini tetap pilihan kalau naskah kamu edit.']],
-   ['Buat voice & rekam',['Putar Voice sekali untuk dengar hasil dan durasinya.',
-     'Upload video rekaman ke Render Video HD di atas, voice otomatis digabung.',
-     DAYS[d-1].c,
-     'Rekam bebas, tahan tatapan 1 detik di akhir. Video kepanjangan otomatis dipercepat saat render.']],
-   ['Edit & posting',['Render HD, dengar hasil akhirnya sekali: voice jelas, backsound kecil di bawahnya.',
-     'Teks penasaran besar + label JAWABANNYA DI KOMENTAR PERTAMA tampil 3 detik pertama, lalu subtitle karaoke, badge hari, dan outro CEK KOMENTAR PERTAMA otomatis di hasil render.',
-     'Caption ditempel — sudah ada ajakan CEK KOMENTAR PERTAMA + pertanyaan diskusi hari ini. Hashtag 3–5 saja.',
-     'Komentar isi lengkap diposting SEBAGAI KOMENTAR PERTAMA langsung setelah video terbit (isinya menjawab pembuka hari ini), sematkan bila fitur semat tersedia, lalu balas jawaban penonton dengan wajar.',
-     'Catat jam posting dan hasil 24 jam pertama: tayangan, komentar, pengikut baru.',
-     'Cek status monetisasi dan kepatuhan akun di dashboard profesional.']]
+   ['Sebelum rekam',['Wajah menghadap cahaya.','Kamera sejajar mata, vertikal 9:16.','Pembuka bikin penasaran, jawaban di komentar pertama.','Voice Pria Siap Pakai sinkron naskah ini.']],
+   ['Buat voice & rekam',['Putar Voice sekali.','Upload rekaman ke Render Video HD.',DAYS[d-1].c,'Tahan tatapan 1 detik di akhir.']],
+   ['Edit & posting',['Render HD, dengar hasilnya sekali.','Caption + hashtag 3–5.','Komentar pertama langsung setelah posting.','Catat hasil 24 jam pertama.','Cek status monetisasi di dashboard.']]
   ];
 }
 
@@ -1014,14 +1010,14 @@ function layarText(c){return c.layar.map(function(r){return r[0]+': '+r[1];}).jo
 function allText(){
   var c=current();
   return 'CHALLENGE 30 HARI FB PRO — HARI '+day+': '+DAYS[day-1].t.toUpperCase()+'\n\n'+
-   'TEKS PENASARAN (TAMPIL BESAR 3 DETIK PERTAMA DI VIDEO)\n'+c.penasaran+'\n\n'+
-   'PEMBUKA PENASARAN (KALIMAT PERTAMA NASKAH — JAWABANNYA DI KOMENTAR PERTAMA)\n'+c.pembuka+'\n\n'+
-   'AJAKAN CEK KOMENTAR (PENUTUP NASKAH, CAPTION, TEKS LAYAR & OUTRO)\n'+c.cekKomen+'\n\n'+
-   'AJAKAN DISKUSI (PENUTUP NASKAH, CAPTION & KOMENTAR)\n'+c.diskusi+'\n\n'+
-   'NASKAH VOICE AI (13–18 DETIK)\n'+c.vo+'\n\n'+
-   'TEKS LAYAR\n'+layarText(c)+'\nTeks kecil pojok bawah: Challenge 30 Hari FB Pro\n\n'+
+   'TEKS PENASARAN\n'+c.penasaran+'\n\n'+
+   'PEMBUKA\n'+c.pembuka+'\n\n'+
+   'AJAKAN CEK KOMENTAR\n'+c.cekKomen+'\n\n'+
+   'AJAKAN DISKUSI\n'+c.diskusi+'\n\n'+
+   'NASKAH VOICE\n'+c.vo+'\n\n'+
+   'TEKS LAYAR\n'+layarText(c)+'\n\n'+
    'CAPTION VIDEO\n'+c.caption+'\n\n'+
-   'KOMENTAR ISI LENGKAP (KOMENTAR PERTAMA)\n'+c.komentar+'\n\n'+
+   'KOMENTAR PERTAMA\n'+c.komentar+'\n\n'+
    'HASHTAG\n'+c.tags+'\n\n'+
    'CHECKLIST REKAM\n'+checklistFor(day).map(function(g){
      return g[0]+':\n'+g[1].map(function(i){return '[ ] '+i;}).join('\n');
@@ -1044,7 +1040,7 @@ function renderGrid(){
   $('calList').innerHTML=DAYS.map(function(it,i){
     var d=i+1;
     return '<li><button type="button" data-day="'+d+'"><span class="no">'+d+'</span><span class="calMain">'+esc(it.t)+
-      '<small>'+esc(it.p||'')+' 👇 jawaban di komentar pertama</small></span>'+
+      '<small>'+esc(it.p||'')+'</small></span>'+
       (doneSet[d]?'<span class="st">✓ Selesai</span>':'')+'</button></li>';
   }).join('');
   Array.prototype.forEach.call($('calList').querySelectorAll('button'),function(b){
@@ -1061,9 +1057,9 @@ function renderGrid(){
   var nextUndone=0;for(var d2=1;d2<=30;d2++)if(!doneSet[d2]){nextUndone=d2;break;}
   $('streakText').textContent=n===30
     ?'30 hari tuntas — gas seri berikutnya dengan fondasi yang sama.'
-    :'Runtutan dari Hari 1: '+streak+' hari • Sisa '+(30-n)+' hari • Berikutnya: Hari '+nextUndone+' — '+DAYS[nextUndone-1].t+'.';
-  $('btnNextUndone').textContent=n===30?'✓ 30 Hari Tuntas':'Lanjut Hari '+nextUndone+' yang Belum Selesai →';
-  $('progressText').textContent=n+' dari 30 hari selesai'+(n===30?' — challenge tuntas, selamat!':'');
+    :'Runtutan '+streak+' hari • Sisa '+(30-n)+' • Berikutnya Hari '+nextUndone+'.';
+  $('btnNextUndone').textContent=n===30?'✓ 30 Hari Tuntas':'Lanjut Hari '+nextUndone+' →';
+  $('progressText').textContent=n+' dari 30 hari selesai';
   $('progressFill').style.width=(n/30*100)+'%';
   $('progressBar').setAttribute('aria-valuenow',String(n));
   updateProgressCodeUI();
@@ -1094,7 +1090,7 @@ function voWords(){return $('fVo').value.trim().split(/\s+/).filter(Boolean).len
 function voEstSec(){return voWords()/2.65;}
 function voMeta(){
   var words=voWords(),sec=Math.round(voEstSec());
-  $('voMeta').textContent=words+' kata • ±'+sec+' detik (target 13–18)'+(sec>19?' — kepanjangan, potong kata-katanya':(sec<11?' — terlalu pendek':''));
+  $('voMeta').textContent=words+' kata • ±'+sec+' detik'+(sec>19?' — kepanjangan':(sec<11?' — terlalu pendek':''));
 }
 function renderDay(){
   var c=current();
@@ -1269,7 +1265,7 @@ function copyProgress(kind){
     transferStatus('Link progres terbaru ter-copy: '+n+' hari selesai. Kirim link itu ke HP/perangkat lain lalu buka di sana — progres langsung pulih & digabung. Besok setelah hari berikutnya selesai, salin link terbaru lagi.',false);
   }else{
     copyText(progressCode(),'Kode progres ter-copy ('+n+' hari selesai). Tempel di perangkat lain.');
-    transferStatus('Kode progres ter-copy: '+n+' hari selesai. Di perangkat tujuan, tempel kode itu di kolom bawah lalu tekan “Tempel Kode Progres”.',false);
+    transferStatus('Kode ter-copy ('+n+' hari). Tempel di perangkat tujuan.',false);
   }
 }
 $('btnCopyProgressCode').onclick=function(){copyProgress('code');};
@@ -1285,11 +1281,11 @@ $('btnPasteProgress').onclick=function(){
         input.focus();
       }
     },function(){
-      transferStatus('Browser tidak mengizinkan tempel otomatis. Tekan lama kolom di atas → Tempel, lalu tekan “Tempel Kode Progres” lagi.',true);
+      transferStatus('Tempel manual di kolom atas, lalu tekan Tempel & Gabung.',true);
       input.focus();
     });
   }else{
-    transferStatus('Tempel kode/link progres di kolom di atas dulu, lalu tekan “Tempel Kode Progres” lagi.',true);
+    transferStatus('Tempel kode/link dulu di kolom atas.',true);
     input.focus();
   }
 };
@@ -1906,9 +1902,9 @@ function updateVoiceUI(){
   if(isImportVoice()){
     audio.hidden=true;audio.removeAttribute('data-key');
     if(importVoice){
-      setVoiceStatus('Voice import siap: '+importVoice.name+(importVoice.dur?' • durasi '+fmtSec(importVoice.dur)+' detik':'')+' • file ini yang dipakai render, menggantikan voice AI.');
+      setVoiceStatus('Voice import siap: '+importVoice.name+(importVoice.dur?' • durasi '+fmtSec(importVoice.dur)+' detik':'')+' • dipakai render.');
     }else{
-      setVoiceStatus('Mode Import Voice: upload file MP3/WAV/M4A dulu, file itu yang akan dipakai render menggantikan voice AI.');
+      setVoiceStatus('Upload file voice dulu (MP3/WAV/M4A).');
     }
     return;
   }
@@ -1919,13 +1915,13 @@ function updateVoiceUI(){
         audio.src=hit.url;audio.setAttribute('data-key',voiceKey());
       }
       audio.hidden=false;
-      setVoiceStatus('Voice Pria Siap Pakai Hari '+day+' siap'+(hit.dur?' • durasi '+fmtSec(hit.dur)+' detik':'')+' • pria Indonesia natural ngobrol mengalir minim jeda, sinkron naskah pendek + cek komentar pertama, tanpa API key. Langsung bisa Putar, Download, dan Render.');
+      setVoiceStatus('Voice Pria Siap Pakai Hari '+day+' siap'+(hit.dur?' • durasi '+fmtSec(hit.dur)+' detik':'')+' • tanpa API key, siap Putar/Download/Render.');
     }else if(readyTried[day]){
       audio.hidden=true;audio.removeAttribute('data-key');
-      setVoiceStatus('File Voice Pria Siap Pakai Hari '+day+' tidak ditemukan — ini terjadi kalau halaman dibuka sebagai file lokal tanpa folder voice-nya. Buka dari website-nya, atau pilih Import Voice / voice online di daftar Suara.');
+      setVoiceStatus('Voice Hari '+day+' tidak ditemukan. Buka dari website, atau pilih Import/voice lain.');
     }else{
       audio.hidden=true;audio.removeAttribute('data-key');
-      setVoiceStatus('Memuat Voice Pria Siap Pakai Hari '+day+' dari website ini…');
+      setVoiceStatus('Memuat voice Hari '+day+'…');
       var d0=day;
       fetchReadyVoice(d0).then(function(){
         if(isSiapVoice()&&day===d0)updateVoiceUI();
@@ -1943,7 +1939,7 @@ function updateVoiceUI(){
         audio.src=hit.url;audio.setAttribute('data-key',voiceKey());
       }
       audio.hidden=false;
-      setVoiceStatus('Voice '+voiceName()+' siap'+(hit.dur?' \u2022 durasi '+fmtSec(hit.dur)+' detik':'')+' \u2022 '+geminiPreset().desc+'. Siap Putar, Download WAV, dan Render.');
+      setVoiceStatus('Voice '+voiceName()+' siap'+(hit.dur?' \u2022 durasi '+fmtSec(hit.dur)+' detik':'')+' \u2022 '+geminiPreset().desc+'. Siap dipakai.');
     }else{
       audio.hidden=true;audio.removeAttribute('data-key');
       setVoiceStatus(getGeminiKey()
@@ -1957,10 +1953,10 @@ function updateVoiceUI(){
       audio.src=hit.url;audio.setAttribute('data-key',voiceKey());
     }
     audio.hidden=false;
-    setVoiceStatus('Voice '+voiceName()+' siap'+(hit.dur?' • durasi '+fmtSec(hit.dur)+' detik':'')+' • '+currentPreset().desc+(hit.via?' • dibuat lewat '+hit.via:'')+'. Siap di-download.');
+    setVoiceStatus('Voice '+voiceName()+' siap'+(hit.dur?' • durasi '+fmtSec(hit.dur)+' detik':'')+' • '+currentPreset().desc+(hit.via?' • dibuat lewat '+hit.via:'')+'. Siap dipakai.');
   }else{
     audio.hidden=true;audio.removeAttribute('data-key');
-    setVoiceStatus('Voice '+voiceName()+' — '+currentPreset().desc+'. Estimasi durasi ±'+Math.round(voEstSec())+' detik. Tekan Putar Voice untuk membuat suaranya.');
+    setVoiceStatus('Voice '+voiceName()+' — '+currentPreset().desc+'. ±'+Math.round(voEstSec())+' detik. Tekan Putar Voice.');
   }
 }
 function measureDuration(url){
@@ -1988,7 +1984,7 @@ function generateVoice(){
   if(isSiapVoice()){
     var d0=day;
     setVoiceBusy(true,'Memuat voice siap pakai…');
-    setVoiceStatus('Memuat Voice Pria Siap Pakai Hari '+d0+' dari website ini (tanpa voice online)…');
+    setVoiceStatus('Memuat voice Hari '+d0+'…');
     return fetchReadyVoice(d0).then(function(entry){
       setVoiceBusy(false);updateVoiceUI();
       return entry;
@@ -1996,7 +1992,7 @@ function generateVoice(){
       setVoiceBusy(false);
       readyTried[d0]=true;
       if(importVoice){
-        setVoiceStatus('File Voice Pria Siap Pakai Hari '+d0+' tidak ditemukan, jadi memakai voice import kamu ('+importVoice.name+') agar render tetap jalan.');
+        setVoiceStatus('Voice tidak ditemukan, memakai import ('+importVoice.name+').');
         toast('Voice siap pakai tidak ada — memakai voice import kamu.');
         return{blob:importVoice.file,words:[],url:importVoice.url,dur:importVoice.dur,via:'import'};
       }
@@ -2006,7 +2002,7 @@ function generateVoice(){
   }
   if(isGeminiVoice()&&!getGeminiKey()){
     $('geminiBox').hidden=false;updateGeminiKeyUI();
-    setVoiceStatus('Tempel API key Gemini gratis dulu di kotak hijau di atas (tanpa billing/kartu), tekan Simpan Key, lalu Putar Voice lagi. Atau pilih Voice Pria Siap Pakai kalau tidak mau pakai key.');
+    setVoiceStatus('Isi API key Gemini dulu, atau pilih Voice Pria Siap Pakai.');
     return Promise.reject(new Error('gemini-key-kosong'));
   }
   var key=voiceKey(),hit=voiceCache[key];
@@ -2042,7 +2038,7 @@ function generateVoice(){
     }).catch(function(){
       /* File siap pakai juga tidak ada: voice import kalau sudah upload. */
       if(importVoice){
-        setVoiceStatus('Voice AI gagal di semua jalur online, jadi memakai voice import kamu ('+importVoice.name+') agar render tetap jalan.');
+        setVoiceStatus('Voice online gagal, memakai import ('+importVoice.name+').');
         toast('Voice AI gagal — memakai voice import kamu.');
         return{blob:importVoice.file,words:[],url:importVoice.url,dur:importVoice.dur,via:'import'};
       }
@@ -2054,18 +2050,18 @@ function generateVoice(){
 function speakFallback(){
   if(isGeminiVoice()&&!getGeminiKey()){
     $('geminiBox').hidden=false;updateGeminiKeyUI();
-    setVoiceStatus('Tempel API key Gemini gratis dulu di kotak hijau di atas (tanpa billing/kartu), tekan Simpan Key, lalu Putar Voice lagi. Atau pilih Voice Pria Siap Pakai kalau tidak mau pakai key.');
+    setVoiceStatus('Isi API key Gemini dulu, atau pilih Voice Pria Siap Pakai.');
     toast('Isi API key Gemini gratis dulu, atau pilih Voice Pria Siap Pakai.');
     $('geminiBox').scrollIntoView({behavior:'smooth',block:'center'});
     return;
   }
   if(isSiapVoice()){
-    setVoiceStatus('File Voice Pria Siap Pakai Hari '+day+' tidak ditemukan — ini terjadi kalau halaman dibuka sebagai file lokal tanpa folder voice-nya. Buka dari website-nya, atau pilih Import Voice / voice online di daftar Suara, lalu tekan Putar Voice lagi.');
+    setVoiceStatus('Voice Hari '+day+' tidak ditemukan. Buka dari website, atau pilih Import/voice lain.');
     toast('File voice siap pakai tidak ada — pakai Import Voice atau voice online.');
     return;
   }
   if(!('speechSynthesis' in window)){
-    setVoiceStatus('Voice online gagal dibuat dan perangkat ini tidak punya suara cadangan. Pilih Voice Pria Siap Pakai di daftar Suara, itu paling pasti jalan.');
+    setVoiceStatus('Voice online gagal. Pilih Voice Pria Siap Pakai.');
     toast('Voice gagal dibuat, coba lagi.');
     return;
   }
@@ -2279,13 +2275,13 @@ function updateRenderInfo(){
   var btn=$('btnRender');
   if(rendering)return;
   if(!recUrl){
-    btn.disabled=true;btn.textContent='Upload Video Dulu, Baru Render HD';
+    btn.disabled=true;btn.textContent='Upload Video Dulu';
     return;
   }
   if(isImportVoice()&&!importVoice){
-    btn.disabled=true;btn.textContent='Import Voice Dulu, Baru Render HD';
+    btn.disabled=true;btn.textContent='Import Voice Dulu';
   }else if(isGeminiVoice()&&!getGeminiKey()){
-    btn.disabled=true;btn.textContent='Isi API Key Gemini Dulu, Baru Render HD';
+    btn.disabled=true;btn.textContent='Isi API Key Gemini Dulu';
   }else{
     btn.disabled=false;
     btn.textContent='Render Video HD Hari '+day+' ('+voiceName()+')';
@@ -2293,18 +2289,18 @@ function updateRenderInfo(){
   var sp=speedInfo(),info=$('rvInfo');
   if(sp&&info){
     var rateTxt=fmtSec(sp.rate)+'×';
-    var how=sp.rate>1.03?('Rekaman lebih panjang, jadi <b>video dipercepat '+rateTxt+'</b> agar pas voice + outro. Voice tidak dipercepat.')
-      :(sp.rate<0.97?('Rekaman lebih pendek, video diperlambat '+rateTxt+' agar pas voice + outro.')
-      :'Durasi rekaman sudah pas, kecepatan normal.');
+    var how=sp.rate>1.03?('<b>Video dipercepat '+rateTxt+'</b> agar pas voice. Voice tetap.')
+      :(sp.rate<0.97?('Video diperlambat '+rateTxt+' agar pas voice.')
+      :'Durasi sudah pas.');
     var estMB=((VIDEO_BPS+AUDIO_BPS)*sp.total/8/1048576).toFixed(0);
     info.innerHTML='<b>'+esc(recName)+'</b><br>Rekaman '+fmtSec(recDur)+' detik'+
       (recW?' • '+recW+'×'+recH:'')+'<br>'+(isImportVoice()
-        ?('Voice import sendiri'+(importVoice?' ('+esc(importVoice.name)+')':' — belum upload')+' ±'+fmtSec(sp.vd)+' detik, menggantikan voice AI')
+        ?('Voice import'+(importVoice?' ('+esc(importVoice.name)+')':' — belum upload')+' ±'+fmtSec(sp.vd)+' detik')
         :(isSiapVoice()
-          ?('Voice Pria Siap Pakai Hari '+day+' ±'+fmtSec(sp.vd)+' detik — file MP3 pria natural ngobrol mengalir minim jeda, tanpa voice online')
+          ?('Voice Pria Siap Pakai Hari '+day+' ±'+fmtSec(sp.vd)+' detik')
           :('Voice Hari '+day+' ('+voiceName()+') ±'+fmtSec(sp.vd)+' detik')))+'<br>'+how+
-      '<br>Hasil profesional: <b>1080×1920 • 30fps • 12 Mbps</b> (±'+estMB+' MB), teks penasaran besar + label jawaban di komentar pertama 3 detik pertama, subtitle karaoke per kata, badge Hari '+day+'/30, outro CEK KOMENTAR PERTAMA 2 detik.'+
-      '<br><button class="linkBtn danger" id="btnRemoveVideo" type="button">Hapus video ini</button>';
+      '<br><b>1080×1920 • 30fps • 12 Mbps</b> (±'+estMB+' MB)'+
+      '<br><button class="linkBtn danger" id="btnRemoveVideo" type="button">Hapus video</button>';
     var rm=$('btnRemoveVideo');
     if(rm)rm.onclick=function(){
       if(recUrl)URL.revokeObjectURL(recUrl);
@@ -2363,7 +2359,7 @@ $('bsFile').addEventListener('change',function(){
     var AC=window.AudioContext||window.webkitAudioContext;
     var ctx=new AC();
     return ctx.decodeAudioData(ab.slice(0)).then(function(buf){
-      $('bsInfo').textContent=f.name+' • '+fmtSec(buf.duration)+' detik • otomatis di-loop & dipotong pas voice.';
+      $('bsInfo').textContent=f.name+' • '+fmtSec(buf.duration)+' detik.';
       ctx.close();toast('Backsound sendiri siap dipakai.');
     });
   }).catch(function(){
